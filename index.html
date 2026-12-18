@@ -273,6 +273,13 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .dphone img{border-radius:17px}
 .demo-cta{display:flex;align-items:center;gap:22px;margin-top:46px;flex-wrap:wrap}
 .demo-cta span{font-size:13px;letter-spacing:.02em;color:rgba(var(--ink-rgb),.6)}
+/* 데모 아카이브 필터 — 전체 / 세로 명함 / 1장 소개서 / 웹 명함 */
+.arch-demo + .demo-grid{margin-top:34px}
+.demo-grid.is-single{grid-template-columns:minmax(0,560px);justify-content:center}
+.demo-grid.is-single[data-arch="card"] .dfig,
+.demo-grid.is-single[data-arch="web"] .dfig{max-width:340px;margin-left:auto;margin-right:auto}
+.demo-grid.is-single[data-arch="profile"] .dfig{max-width:560px;margin-left:auto;margin-right:auto}
+.dfig.reveal{animation:archIn .34s cubic-bezier(.2,.7,.2,1)}
 
 /* ---------- process ---------- */
 .process{padding:108px 0;background:var(--bg-alt);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
@@ -363,8 +370,13 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .open-note .ob-li{flex:1 1 auto;min-width:0}
 .open-note .ob-li b{font-weight:700;color:var(--plum);white-space:nowrap}
 .open-note .ob-total{margin-top:14px;padding-top:13px;border-top:1px dashed rgba(78,39,99,.28);
-  font-family:'Hahm','Pre';font-weight:600;font-size:21px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
-.open-note .ob-total em{font-style:normal;color:var(--rose)}
+  font-family:'Hahm','Pre';font-weight:600;font-size:21px;line-height:1.6;letter-spacing:-.02em;color:var(--ink)}
+.open-note .ob-was{display:inline-block;font-size:.6em;font-weight:600;letter-spacing:-.01em;color:rgba(var(--ink-rgb),.45);white-space:nowrap;vertical-align:2px}
+.open-note .ob-was s{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(184,69,114,.55)}
+.open-note .ob-arrow{display:inline-block;font-size:.66em;color:rgba(184,69,114,.62);vertical-align:2px;margin:0 3px}
+.open-note .ob-now{display:inline-block;font-size:1.3em;font-weight:700;line-height:1.12;letter-spacing:-.02em;color:#fff;padding:.2em .42em .26em;border-radius:8px;
+  background:linear-gradient(135deg,#5C2F76 0%,#4E2763 45%,#B84572 100%);
+  box-shadow:0 14px 24px -14px rgba(78,39,99,.6), inset 0 1px 0 rgba(255,255,255,.18);vertical-align:-4px}
 .open-note .ob-plus{margin-top:13px;padding-top:12px;border-top:1px solid var(--line2);font-size:13px;line-height:1.72;color:var(--char)}
 .open-note .ob-plus-k{display:block;font-weight:700;color:var(--plum);font-size:13px}
 .open-note .ob-plus-k span{font-weight:600;color:rgba(var(--ink-rgb),.56)}
@@ -487,6 +499,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .look-grid{margin-top:22px}
   .arch{margin-top:20px;gap:4px}
   .arch-tab{font-size:12px;padding:7px 10px}
+  .arch-demo + .demo-grid{margin-top:24px}
   .vs{margin-top:56px;padding-top:30px}
   .vs-grid{grid-template-columns:1fr}
   .vs-col{padding:22px 20px 24px}
@@ -551,7 +564,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <a href="#process" data-view="process">순서</a>
       <a href="#pricing" data-view="pricing">가격</a>
     </nav>
-    <a class="btn btn-sm btn-rose" href="#order-form-guide" data-form="google-form-tbd">제작 신청</a>
+    <a class="btn btn-sm btn-rose" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청</a>
   </div>
   <nav class="mnav" aria-label="쇼룸 아카이브 탭 (모바일)">
     <a class="active" href="#top" data-view="all" aria-current="true">전체</a>
@@ -590,7 +603,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <a class="btn btn-primary" href="#lookbook">4종 룩북 바로 보기
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="btn btn-ghost-hero" href="#order-form-guide" data-form="google-form-tbd">제작 신청 · 문의</a>
+      <a class="btn btn-ghost-hero" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청 · 문의</a>
       <p class="fine">디지털 전용 — 실물 종이 명함 인쇄 미포함</p>
     </div>
   </div>
@@ -624,8 +637,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         <li>7년 · 1,500명+ 소상공인·창업자 컨설팅 · 출강</li>
         <li><span class="nw">『인스타그램 마케팅 밀착과외』</span><br><span class="nw">『1인 대표 AI 비서 실전 워크북』 저자</span></li>
         <li>자체 개발 마케팅 앱 「밀착마케터」 운영</li>
-        <li>계명대학교 글로벌창업대학원 벤처창업학과 석사과정</li>
-        <li>거상스쿨 연구원 · 교육 프로그램 기획 및 강의 주제 발굴</li>
+        <li>계명대학교 벤처창업학과 석사과정</li>
+        <li>거상스쿨 연구원 · 교육 프로그램 기획·발굴</li>
       </ul>
       <a class="maker-link" href="https://ming-card.vercel.app/?v=13" target="_blank" rel="noopener">박미희 대표 실제 명함 보기 <span aria-hidden="true">→</span></a>
     </aside>
@@ -700,7 +713,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <p>A~D호는 사진 틀부터 다릅니다. 카드를 누르면 그 톤 그대로 만든 <b>실제 웹 명함 데모</b>가 바로 열리고, 다시 쇼룸으로 <span class="nw">돌아올 수 있습니다.</span></p>
     </div>
 
-    <div class="arch" role="group" aria-label="룩북 아카이브 업종 필터">
+    <div class="arch arch-look" role="group" aria-label="룩북 아카이브 업종 필터">
       <button class="arch-tab active" type="button" data-arch="all" aria-pressed="true">전체</button>
       <button class="arch-tab" type="button" data-arch="A" aria-pressed="false">A호 컨설팅</button>
       <button class="arch-tab" type="button" data-arch="B" aria-pressed="false">B호 뷰티</button>
@@ -719,7 +732,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <div class="lk-model">대표 모델 · 이준호 (가상 예시) · A호</div>
           <div class="lk-cta">
             <a class="btn btn-ghost btn-sm" href="demo_A.html">A호 웹 명함 열어보기 →</a>
-            <a class="txt" href="#order-form-guide" data-form="google-form-tbd">이 시안으로 신청</a>
+            <a class="txt" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
           </div>
         </div>
       </article>
@@ -734,7 +747,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <div class="lk-model">대표 모델 · 김서연 원장 (가상 예시) · B호</div>
           <div class="lk-cta">
             <a class="btn btn-ghost btn-sm" href="demo_B.html">B호 웹 명함 열어보기 →</a>
-            <a class="txt" href="#order-form-guide" data-form="google-form-tbd">이 시안으로 신청</a>
+            <a class="txt" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
           </div>
         </div>
       </article>
@@ -749,7 +762,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <div class="lk-model">대표 모델 · 하린 (가상 예시) · C호</div>
           <div class="lk-cta">
             <a class="btn btn-ghost btn-sm" href="demo_C.html">C호 웹 명함 열어보기 →</a>
-            <a class="txt" href="#order-form-guide" data-form="google-form-tbd">이 시안으로 신청</a>
+            <a class="txt" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
           </div>
         </div>
       </article>
@@ -764,7 +777,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <div class="lk-model">대표 모델 · 박정민 (가상 예시) · D호</div>
           <div class="lk-cta">
             <a class="btn btn-ghost btn-sm" href="demo_D.html">D호 웹 명함 열어보기 →</a>
-            <a class="txt" href="#order-form-guide" data-form="google-form-tbd">이 시안으로 신청</a>
+            <a class="txt" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
           </div>
         </div>
       </article>
@@ -778,25 +791,32 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">LIVE DEMO — REAL PROOF</div>
-      <h2>박미희 대표의 <em>실제 명함 3종</em>을<br>직접 눌러보세요</h2>
+      <h2>박미희 대표의<br><em>실제 명함 3종</em>을<br class="br-m"> 직접 눌러보세요</h2>
       <p>실제로 발행해 쓰고 있는 명함입니다.<br class="br-m">세로 명함 · <span class="nw">1장 소개서(강사 프로필)</span> · 웹 명함이<br class="br-m">같은 그리드로 묶여 있고, <br class="br-m">웹 명함은 전용 링크로 그대로 열립니다.</p>
     </div>
 
+    <div class="arch arch-demo" role="group" aria-label="데모 아카이브 필터">
+      <button class="arch-tab active" type="button" data-darch="all" aria-pressed="true">전체</button>
+      <button class="arch-tab" type="button" data-darch="card" aria-pressed="false">세로 명함</button>
+      <button class="arch-tab" type="button" data-darch="profile" aria-pressed="false">1장 소개서</button>
+      <button class="arch-tab" type="button" data-darch="web" aria-pressed="false">웹 명함</button>
+    </div>
+
     <div class="demo-grid">
-      <figure class="dfig">
+      <figure class="dfig" data-demo="card">
         <a class="im" href="https://ming-card.vercel.app/?v=13" target="_blank" rel="noopener" aria-label="박미희 대표 실제 웹 명함 열기"><img src="img/demo_card.jpg" alt="박미희 대표 세로 모바일 명함 — 클린 네이비"></a>
         <figcaption><b>01</b>세로 모바일 명함<i>1080 × 1810</i></figcaption>
       </figure>
 
       <div class="d-mid">
-        <figure class="dfig">
+        <figure class="dfig" data-demo="profile">
           <a class="im" href="https://ming-card.vercel.app/?v=13" target="_blank" rel="noopener" aria-label="박미희 대표 실제 웹 명함 열기"><img src="img/demo_profile.jpg" alt="박미희 대표 1장 소개서(강사 프로필) — 1920 × 1080"></a>
           <figcaption><b>02</b>1장 소개서 · 강사 프로필<i>1920 × 1080</i></figcaption>
         </figure>
         <p class="ddesc">마케팅 컨설턴트 <b>박미희 대표</b>의 실제 명함입니다. 카톡으로 보내는 <b>세로 명함</b>, 출강·제안에 쓰는 <b>1장 소개서</b>, QR로 바로 열리는 <b>웹 명함</b>이 모두 같은 톤으로 맞춰져 있습니다.</p>
       </div>
 
-      <figure class="dfig">
+      <figure class="dfig" data-demo="web">
         <a class="dphone" href="https://ming-card.vercel.app/?v=13" target="_blank" rel="noopener" aria-label="박미희 대표 실제 웹 명함 열기"><img src="img/demo_web.jpg" alt="박미희 대표 실제 운영 중인 웹 명함 화면 — ming-card.vercel.app/?v=13"></a>
         <figcaption><b>03</b>웹 명함<i>390 × 844</i></figcaption>
       </figure>
@@ -815,38 +835,38 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="shead">
       <div class="eyebrow">HOW IT WORKS — 5 STEPS</div>
       <h2>신청부터 전달까지,<br><em>5단계</em>로 끝납니다</h2>
-      <p>신청서에 지금 쓰고 계신 소개와 하시는 일만 적어 주세요. 문장을 다듬는 일은 제가 합니다.</p>
+      <p>카톡으로 패키지와 시안을 고르고 결제하면, 맞춤 설문지 링크를 보내드립니다. 문장을 다듬는 일은 제가 합니다.</p>
     </div>
 
     <div class="steps">
       <div class="step">
         <div class="no">01</div>
-        <h3>신청 (구글 폼)</h3>
-        <p>구글 신청서에 하시는 일·지금 쓰는 소개·연락처를 적어 주세요. 어려우시면 <span class="nw">1:1 카톡 문의</span>로 먼저 접수해 주세요.</p>
-        <span class="badge">1:1 카톡 문의 가능</span>
+        <h3>카톡 신청 · 결제</h3>
+        <p>1:1 카카오톡으로 원하시는 패키지와 시안(A~D호)을 말씀해 주세요. 결제가 확인되면 접수가 완료됩니다.</p>
+        <span class="badge">1:1 카톡 문의</span>
       </div>
       <div class="step">
         <div class="no">02</div>
-        <h3>1:1 문장·컨셉 첨삭</h3>
-        <p>쓰고 계신 소개 문장을 업종과 강점에 맞게 1:1로 다듬고, <span class="nw">A~D호 중 컨셉을</span> 함께 정합니다.</p>
-        <span class="badge">모든 패키지 포함</span>
+        <h3>맞춤 설문지 작성</h3>
+        <p>결제 확인 후 보내드리는 맞춤 제작 설문지에 지금 쓰고 계신 소개와 하시는 일을 적어 주세요. 설문지는 <span class="nw">결제하신 분께만</span> 전달됩니다.</p>
+        <span class="badge">결제 확인 후 링크 전달</span>
       </div>
       <div class="step">
         <div class="no">03</div>
-        <h3>시안 전달</h3>
+        <h3>1:1 문장·컨셉 첨삭</h3>
+        <p>설문지에 적어 주신 소개 문장을 업종과 강점에 맞게 1:1로 다듬고, <span class="nw">A~D호 중 컨셉을</span> 함께 정합니다.</p>
+        <span class="badge">모든 패키지 포함</span>
+      </div>
+      <div class="step">
+        <div class="no">04</div>
+        <h3>3종 시안 전달</h3>
         <p><span class="nw">영업일 3~5일 이내</span>에 세로 명함·1장 소개서·웹 명함 시안을 전달드립니다.</p>
         <span class="badge">영업일 3~5일 이내</span>
       </div>
       <div class="step">
-        <div class="no">04</div>
-        <h3>수정 1회</h3>
-        <p>문구와 디테일을 한 번에 모아 주시면 <span class="nw">수정 1회</span>를 시안에 반영합니다.</p>
-        <span class="badge">수정 1회</span>
-      </div>
-      <div class="step">
         <div class="no">05</div>
-        <h3>최종 파일·웹링크 전달</h3>
-        <p><span class="nw">이미지(PNG) + 웹 명함 링크 + QR 코드</span>로 전달합니다. <span class="nw">실물 종이 명함 인쇄는</span> 포함되지 않습니다.</p>
+        <h3>수정 1회 · 최종 전달</h3>
+        <p>문구와 디테일을 한 번에 모아 주시면 <span class="nw">수정 1회</span>를 반영한 뒤, <span class="nw">이미지(PNG) + 웹 명함 링크 + QR 코드</span>로 최종 전달합니다. <span class="nw">실물 종이 명함 인쇄는</span> 포함되지 않습니다.</p>
         <span class="badge">디지털 전용</span>
       </div>
     </div>
@@ -917,7 +937,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         <li><span class="ob-chk" aria-hidden="true">✓</span><span class="ob-li">AI 프로필 보정 1컷 무료 <b>(30,000원 상당)</b></span></li>
         <li><span class="ob-chk" aria-hidden="true">✓</span><span class="ob-li">「밀착마케터」 1개월 무료 체험 <b>(29,000원 상당)</b></span></li>
       </ul>
-      <p class="ob-total">총 <em>158,000원</em> 상당 → <em>99,000원!</em></p>
+      <p class="ob-total"><span class="ob-was">총 <s>158,000원 상당</s></span> <span class="ob-arrow" aria-hidden="true">→</span> <span class="ob-now">99,000원!</span></p>
       <div class="ob-plus">
         <b class="ob-plus-k">프리미엄 전용 추가 혜택 <span>(199,000원)</span></b>
         <p class="ob-plus-b">
@@ -941,7 +961,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li><span class="nw">수정 1회</span> · <span class="nw">영업일 3~5일 이내</span></li>
           <li>디지털 전달 (이미지 + QR)</li>
         </ul>
-        <a class="btn btn-ghost btn-sm" href="#order-form-guide" data-form="google-form-tbd" data-plan="basic">이 패키지 신청하기</a>
+        <a class="btn btn-ghost btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 패키지 신청하기</a>
       </div>
 
       <div class="plan rec">
@@ -961,7 +981,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li class="ob-item"><span>오픈 혜택 · 마케팅 앱 「밀착마케터」 1개월 무료 체험</span><span class="oi-p">29,000원 상당</span></li>
           <li><span class="nw">1:1 문장·컨셉 첨삭 ·</span> <span class="nw">수정 1회 ·</span> <span class="nw">영업일 3~5일 이내</span></li>
         </ul>
-        <a class="btn btn-sm" href="#order-form-guide" data-form="google-form-tbd" data-plan="standard">제작 신청하기</a>
+        <a class="btn btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청하기</a>
       </div>
 
       <div class="plan">
@@ -979,7 +999,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li class="ob-item"><span>프리미엄 전용 · 전자책<br><span class="nw">『1인 대표 AI 비서 실전 워크북』 증정</span></span><span class="oi-p">19,000원 상당</span></li>
           <li><span class="nw">1:1 문장·컨셉 첨삭 ·</span> <span class="nw">수정 1회 ·</span> <span class="nw">영업일 3~5일 이내</span></li>
         </ul>
-        <a class="btn btn-ghost btn-sm" href="#order-form-guide" data-form="google-form-tbd" data-plan="premium">이 패키지 신청하기</a>
+        <a class="btn btn-ghost btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 패키지 신청하기</a>
       </div>
     </div>
 
@@ -1004,24 +1024,21 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="box">
       <div class="eyebrow">START — 제작 신청</div>
       <h2>소개 문장부터<br>같이 정리해 드립니다</h2>
-      <p>신청서에 지금 쓰고 계신 소개와 하시는 일만 <span class="nw">적어 주세요.</span><br>문장을 다듬는 일은 제가 합니다.</p>
+      <p>카톡으로 원하시는 패키지와 시안을 말씀해 주세요.<br>결제 확인 후 맞춤 제작 설문지 링크를 보내드리고, 문장을 다듬는 일은 제가 합니다.</p>
 
       <div class="order-grid">
-        <div class="order-card" id="google-form-card">
-          <div class="ok">01</div>
-          <h3>구글 신청서</h3>
-          <p class="os">구글 신청서에 지금 쓰고 계신 소개와 하시는 일만 <span class="nw">적어 주세요.</span> <span class="nw">영업일 3~5일 이내</span>에 시안을 보내 드립니다.</p>
-          <!-- [구글 폼 연결] 아래 a 태그는 data-form="google-form-tbd" 로 표시되어 있고,
-               페이지 하단 스크립트의 GOOGLE_FORM_URL 에 구글 신청서 주소가 들어 있습니다(2026-12-18 연결). -->
-          <a class="btn btn-light" href="#order-form-guide" id="google-form-btn" data-form="google-form-tbd">제작 신청서 작성하기</a>
-          <p class="on" id="gf-note">새 창으로 구글 신청서가 열립니다. 접수 후 <b>1:1 카톡</b>으로 안내드립니다.</p>
-        </div>
         <div class="order-card" id="kakao-card">
-          <div class="ok">02</div>
-          <h3>1:1 카카오톡 문의</h3>
-          <p class="os">'밀착 명함 신청'이라고 보내 주시면, 업종과 원하시는 컨셉을 여쭙고 바로 시작합니다.</p>
-          <a class="btn btn-outline-light" id="kakao" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡 문의</a>
+          <div class="ok">01</div>
+          <h3>1:1 카톡으로 신청</h3>
+          <p class="os">카톡으로 원하시는 패키지(베이직/스탠다드/프리미엄)와 시안(A~D호)을 말씀해 주시면 결제 안내를 드립니다. 결제 확인 후 「밀착 명함」 맞춤 제작 설문지 링크를 바로 보내드려요.</p>
+          <a class="btn btn-light" id="kakao" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡으로 신청하기</a>
           <p class="on">카카오톡 채널 <b>1:1 채팅</b>으로 연결됩니다.</p>
+        </div>
+        <div class="order-card" id="survey-card">
+          <div class="ok">02</div>
+          <h3>맞춤 제작 설문지</h3>
+          <p class="os">결제 확인 후 카톡으로 보내드리는 전용 링크에서 지금 쓰고 계신 소개와 하시는 일만 적어 주세요. 설문지 링크는 결제하신 분께만 전달됩니다.</p>
+          <p class="on">설문지 링크는 <b>결제 확인 후</b> 카톡으로 보내드립니다. 작성해 주시면 <b>영업일 3~5일 이내</b>에 시안을 보내 드립니다.</p>
         </div>
       </div>
 
@@ -1059,8 +1076,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <button type="button" class="cb-q" data-q="apply">신청 방법</button>
     </div>
     <div class="cb-actions">
-      <a class="cb-act" id="cb-form" href="#order-form-guide" data-form="google-form-tbd">제작 신청서 작성</a>
-      <a class="cb-act ghost" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">그래도 1:1 카톡 문의하기</a>
+      <a class="cb-act" id="cb-form" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡으로 신청하기</a>
     </div>
   </section>
   <button class="cb-fab" id="cb-fab" type="button" aria-expanded="false" aria-controls="cb-panel" aria-label="빠른 안내 · FAQ 챗봇 열기">
@@ -1070,56 +1086,6 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </div>
 
 <script>
-/* =========================================================
-   [구글 폼 연결]
-   아래 GOOGLE_FORM_URL 에 구글 신청서 주소를 넣으면, 이 페이지의 모든 신청 버튼(a[data-form])이 그 주소로 연결됩니다.
-   비어 있는 동안에는 신청 버튼이 이 안내 섹션(#order-form-guide)으로 이동하고,
-   구글 신청서 버튼을 누르면 '준비 중' 안내가 표시됩니다.
-   ========================================================= */
-var GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScUTLnH0NwkjDNIntQB18_j0KLQrtLdFlSqgtN4I4vj4f-mrQ/viewform";
-(function () {
-  var formBtns = document.querySelectorAll('a[data-form="google-form-tbd"]');
-  var gfBtn = document.getElementById('google-form-btn');
-  var gfCard = document.getElementById('google-form-card');
-  var kCard = document.getElementById('kakao-card');
-
-  if (GOOGLE_FORM_URL) {
-    formBtns.forEach(function (a) {
-      a.href = GOOGLE_FORM_URL;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.removeAttribute('data-form');
-    });
-    if (gfBtn) gfBtn.setAttribute('data-linked', '1');
-  } else if (gfBtn) {
-    gfBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (gfCard) {
-        gfCard.classList.remove('flash');
-        void gfCard.offsetWidth;
-        gfCard.classList.add('flash');
-      }
-      if (kCard && kCard.scrollIntoView) {
-        kCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    });
-  }
-
-  /* 신청 버튼을 누르면 안내 섹션의 카카오톡 카드를 살짝 강조 */
-  document.querySelectorAll('a[href="#order-form-guide"][data-form]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (GOOGLE_FORM_URL) return;
-      setTimeout(function () {
-        if (kCard) {
-          kCard.classList.remove('flash');
-          void kCard.offsetWidth;
-          kCard.classList.add('flash');
-        }
-      }, 420);
-    });
-  });
-})();
-
 /* =========================================================
    자동 안내 챗봇 — 자주 묻는 질문 6개 → 즉시 자동 답변
    ========================================================= */
@@ -1136,7 +1102,7 @@ var CB_QA = {
   period: {
     q: "제작 기간 3~5일",
     a: [
-      "신청서를 접수하면 영업일 3~5일 이내에 세로 명함·1장 소개서·웹 명함 시안을 보내드립니다.",
+      "맞춤 설문지를 작성해 주시면 영업일 3~5일 이내에 세로 명함·1장 소개서·웹 명함 시안을 보내드립니다.",
       "수정 1회를 반영한 뒤 최종 파일과 웹 명함 링크를 전달드립니다."
     ]
   },
@@ -1165,8 +1131,7 @@ var CB_QA = {
   apply: {
     q: "신청 방법",
     a: [
-      "구글 신청서에 하시는 일과 지금 쓰는 소개, 연락처를 적어 주세요. 문장을 다듬는 일은 제가 합니다.",
-      "구글 신청서 작성이 어려우시면 1:1 카카오톡 채널로 '밀착 명함 신청'이라고 보내 주세요."
+      "아래 '1:1 카톡으로 신청하기' 버튼을 눌러 원하시는 패키지와 시안(A~D호)을 보내 주세요. 결제 확인 후 맞춤 제작 설문지 링크를 바로 보내드려요!"
     ]
   }
 };
@@ -1234,14 +1199,20 @@ var CB_QA = {
    · 전체: 히어로 + 모든 섹션 펼침 (초기 상태)
    · 개별 탭: 선택한 섹션만 표시(나머지 탭 섹션·신뢰/후기 숨김, 히어로·신청 안내는 유지) + 해당 섹션 상단으로 스크롤
    · 룩북 4종 안의 A~D호 아카이브 필터(전체 / A호 컨설팅 / B호 뷰티 / C호 커머스 / D호 웰니스)
+   · 데모 안의 아카이브 필터(전체 / 세로 명함 / 1장 소개서 / 웹 명함)
    ========================================================= */
 (function () {
   var VIEWS = { lookbook: 1, demo: 1, process: 1, pricing: 1 };
   var viewTabs = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
   var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
   var lookCards = Array.prototype.slice.call(document.querySelectorAll('.look-card'));
-  var archTabs = Array.prototype.slice.call(document.querySelectorAll('.arch-tab'));
+  var archTabs = Array.prototype.slice.call(document.querySelectorAll('.arch-look .arch-tab'));
   var lookGrid = document.querySelector('.look-grid');
+  var demoCards = Array.prototype.slice.call(document.querySelectorAll('#demo .dfig[data-demo]'));
+  var darchTabs = Array.prototype.slice.call(document.querySelectorAll('.arch-demo .arch-tab'));
+  var demoGrid = document.querySelector('.demo-grid');
+  var demoMid = document.querySelector('#demo .d-mid');
+  var demoDesc = document.querySelector('#demo .ddesc');
   var header = document.querySelector('header.site');
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -1316,6 +1287,34 @@ var CB_QA = {
   }
   archTabs.forEach(function (t) {
     t.addEventListener('click', function () { applyArch(t.getAttribute('data-arch')); });
+  });
+
+  /* ---- 데모 아카이브 필터 (전체 / 세로 명함 / 1장 소개서 / 웹 명함) ---- */
+  function applyDemoArch(key) {
+    if (key !== 'all' && key !== 'card' && key !== 'profile' && key !== 'web') key = 'all';
+    darchTabs.forEach(function (t) {
+      var on = t.getAttribute('data-darch') === key;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    demoCards.forEach(function (card) {
+      var show = key === 'all' || card.getAttribute('data-demo') === key;
+      card.hidden = !show;
+      card.classList.remove('reveal');
+    });
+    if (demoMid) demoMid.hidden = !(key === 'all' || key === 'profile');
+    if (demoDesc) demoDesc.hidden = key !== 'all';
+    if (demoGrid) {
+      demoGrid.classList.toggle('is-single', key !== 'all');
+      demoGrid.setAttribute('data-arch', key);
+      void demoGrid.offsetWidth;
+    }
+    demoCards.forEach(function (card) {
+      if (!card.hidden && !(card.parentElement && card.parentElement.hidden)) card.classList.add('reveal');
+    });
+  }
+  darchTabs.forEach(function (t) {
+    t.addEventListener('click', function () { applyDemoArch(t.getAttribute('data-darch')); });
   });
 
   applyView('all', { scroll: false });
