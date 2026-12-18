@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박정민 · GREEN TABLE — D호 웹 명함 (밀착 명함 데모)</title>
+<meta name="description" content="「밀착 명함」 D호 · 웰니스·스튜디오형 웹 명함 데모 — 모던 올리브 차콜 × 에크루 화이트. 가상 예시입니다.">
+<style>
+@font-face{font-family:'Hahm';src:url('fonts/Hahmlet-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Pre';src:url('fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Pre';src:url('fonts/Pretendard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Pre';src:url('fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Pre';src:url('fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--page:#E4E0D5;--bg:#F5F2EB;--ink:#23271C;--sub:#2C3124;--muted:#7A7F6A;--acc:#4E5D2C}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Pre',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--page);color:var(--ink);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+
+.util{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 18px;background:rgba(245,242,235,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(35,39,28,.14);font-size:12px;color:#23271C}
+.util .back{font-weight:700}
+.util .back:hover{color:#4E5D2C}
+.util .tag{letter-spacing:.06em;color:rgba(35,39,28,.56)}
+.shell{width:100%;max-width:430px;margin:0 auto;background:var(--bg);min-height:calc(100vh - 48px);box-shadow:0 0 0 1px rgba(35,39,28,.08),0 30px 80px rgba(35,39,28,.12)}
+
+.top{padding:30px 22px 0;text-align:center}
+.mk{font-weight:500;font-size:9px;letter-spacing:.44em;color:rgba(35,39,28,.55)}
+.arch{width:166px;height:216px;margin:20px auto 0;overflow:hidden;border-radius:999px 999px 0 0;background:#D9D5CB}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+.intro{padding:22px 22px 0;text-align:center}
+.intro h1{font-family:'Hahm';font-weight:600;font-size:28px;line-height:1.12;letter-spacing:.12em;color:#23271C}
+.intro .role{margin-top:9px;font-size:12.5px;letter-spacing:.03em;color:#4E5D2C}
+.intro .hr{width:26px;height:1px;background:rgba(35,39,28,.28);margin:18px auto 0}
+.intro .phil{margin-top:16px;font-family:'Hahm';font-weight:600;font-size:16.5px;line-height:1.75;letter-spacing:.005em;color:#23271C}
+
+.lab{margin-top:30px;text-align:center;font-weight:500;font-size:10px;letter-spacing:.36em;color:#7A7F6A}
+.roast{margin-top:10px;display:flex;flex-direction:column}
+.roast li{font-size:13px;line-height:2.05;color:#2C3124;text-align:center}
+
+.contact{margin:30px 22px 0}
+.contact .lab{margin-top:0}
+.cinfo{margin-top:12px;border-top:1px solid rgba(35,39,28,.18)}
+.cinfo div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(35,39,28,.10)}
+.cinfo dt{flex:0 0 auto;font-weight:500;font-size:9.5px;letter-spacing:.2em;color:#8A8F78}
+.cinfo dd{font-size:12.5px;letter-spacing:.01em;color:#2C3124;text-align:right}
+.cinfo dd a:hover{color:#4E5D2C}
+
+.actions{margin:26px 22px 0;border-top:1px solid rgba(35,39,28,.30)}
+.actions a,.actions button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(35,39,28,.12);font-size:13.5px;letter-spacing:.02em;text-align:left;color:#23271C}
+.actions a:last-child,.actions button:last-child{border-bottom-color:rgba(35,39,28,.30)}
+.actions .al b{font-weight:700;font-size:9.5px;letter-spacing:.2em;color:#7A7F6A;margin-right:10px}
+.actions .ar{font-weight:500;font-size:13px;color:#4E5D2C}
+.actions a:hover,.actions button:hover{color:#4E5D2C}
+
+.qrow{display:flex;justify-content:space-between;align-items:flex-end;padding:24px 22px 0}
+.qrow .foot{font-weight:500;font-size:8.5px;letter-spacing:.28em;color:#969B84;padding-bottom:4px}
+.qr{text-align:center}
+.qr img{width:74px;height:74px}
+.qr span{display:block;margin-top:6px;font-weight:500;font-size:8px;letter-spacing:.3em;color:#969B84}
+.cap{padding:24px 22px 20px;text-align:center;font-size:10px;letter-spacing:.04em;color:#969B84}
+.cap b{font-weight:500;letter-spacing:.08em}
+
+.after{max-width:430px;margin:0 auto;padding:16px 18px 36px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:rgba(35,39,28,.66)}
+.after a{border-bottom:1px solid rgba(35,39,28,.3);padding:4px 0}
+.after a:hover{color:#4E5D2C;border-color:#4E5D2C}
+@media(max-width:480px){
+  .shell{max-width:none;box-shadow:none}
+  .after{max-width:none}
+}
+</style>
+</head>
+<body>
+
+<div class="util">
+  <a class="back" href="index.html">← 밀착 명함 쇼룸으로</a>
+  <span class="tag">D호 · 웰니스 / 스튜디오</span>
+</div>
+
+<div class="shell">
+  <article>
+    <header class="top">
+      <div class="mk">GREEN TABLE</div>
+      <div class="arch"><img src="img/face_D.jpg" alt="박정민 가상 모델 프로필"></div>
+    </header>
+
+    <section class="intro">
+      <h1>박정민</h1>
+      <p class="role">스페셜티 로스터리 대표</p>
+      <div class="hr"></div>
+      <p class="phil">원두의 결이, 하루의 온도가 됩니다.</p>
+    </section>
+
+    <section>
+      <h2 class="lab">ROASTERY</h2>
+      <ul class="roast">
+        <li>싱글 오리진 · 스페셜티 원두</li>
+        <li>소량 · 저온 로스팅</li>
+        <li>조용한 로스터리 공간</li>
+      </ul>
+    </section>
+
+    <section class="contact">
+      <h2 class="lab">CONTACT</h2>
+      <dl class="cinfo">
+        <div><dt>TEL</dt><dd><a href="tel:010-0000-0000">010-0000-0000</a></dd></div>
+        <div><dt>INSTAGRAM</dt><dd>@greentable.coffee</dd></div>
+        <div><dt>ADDRESS</dt><dd>서울 연남 · 1층</dd></div>
+      </dl>
+    </section>
+
+    <nav class="actions" aria-label="연락하기">
+      <a href="tel:010-0000-0000"><span class="al"><b>01</b>전화하기</span><span class="ar">↗</span></a>
+      <button type="button" id="vcf"><span class="al"><b>02</b>연락처 저장 (.vcf)</span><span class="ar">↓</span></button>
+      <a href="index.html#pricing"><span class="al"><b>03</b>이 톤으로 내 명함 만들기</span><span class="ar">→</span></a>
+    </nav>
+
+    <div class="qrow">
+      <div class="foot">GREEN TABLE — YEONNAM</div>
+      <div class="qr"><img src="img/qr_D.svg" alt="D호 웹 명함 QR 코드 (가상 예시)"><span>SCAN</span></div>
+    </div>
+    <p class="cap"><b>MODEL CASE</b> · 가상 예시 (모두 예시 정보입니다)</p>
+  </article>
+</div>
+
+<div class="after">
+  <a href="index.html#lookbook">← 쇼룸에서 다른 시안 보기</a>
+  <a href="index.html#order-form-guide">제작 신청 안내 →</a>
+</div>
+
+<script>
+document.getElementById('vcf').addEventListener('click', function () {
+  var v = ["BEGIN:VCARD","VERSION:3.0","N:박;정민;;;","FN:박정민","ORG:GREEN TABLE","TITLE:스페셜티 로스터리 대표",
+    "TEL;TYPE=CELL:010-0000-0000","EMAIL:hello@example.com","URL:https://example.com/greentable",
+    "NOTE:밀착 명함 D호 데모 — 가상 예시","END:VCARD"].join("\r\n");
+  var a = document.createElement("a");
+  a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
+  a.download = "greentable.vcf";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body>
+</html>
