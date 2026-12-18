@@ -70,12 +70,20 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
   font-family:'Hahm','Pre',serif;font-weight:600;font-size:14px;border-radius:3px;line-height:1}
 .logo b{font-family:'Hahm','Pre',serif;font-weight:600;font-size:19px;letter-spacing:-.02em;white-space:nowrap;color:#FAF6F9}
 .logo i{font-style:normal;font-weight:600;font-size:9.5px;letter-spacing:.26em;color:rgba(196,165,232,.72);margin-left:2px;white-space:nowrap}
-.navlinks{display:flex;gap:24px;font-size:14px;font-weight:500;color:rgba(250,246,249,.76)}
+.navlinks{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:rgba(250,246,249,.76)}
+.navlinks a{display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
 .navlinks a:hover{color:#F4A2BF}
-.mnav{display:none;gap:6px;padding:0 20px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.navlinks a.active{background:linear-gradient(135deg,#F3A6C1 0%,#E580A5 48%,#CF6B95 100%);color:#220F2C;font-weight:700;
+  box-shadow:0 8px 18px -8px rgba(229,128,165,.75), inset 0 1px 0 rgba(255,255,255,.42)}
+.mnav{display:none;gap:4px;padding:0 20px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .mnav::-webkit-scrollbar{display:none}
-.mnav a{flex:0 0 auto;font-size:12px;font-weight:600;padding:5px 10px;border:1px solid rgba(196,165,232,.32);border-radius:999px;color:#E7D9F7;white-space:nowrap;line-height:1.4;background:rgba(196,165,232,.05)}
-.mnav a.k{background:linear-gradient(135deg,#F3A6C1 0%,#E580A5 50%,#CF6B95 100%);color:#220F2C;border-color:transparent}
+.mnav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;padding:5px 8px;border:1px solid rgba(196,165,232,.32);border-radius:999px;color:#E7D9F7;white-space:nowrap;line-height:1.4;background:rgba(196,165,232,.05);transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
+.mnav a:hover{color:#F4A2BF;border-color:rgba(244,162,191,.5)}
+.mnav a.active{background:linear-gradient(135deg,#F3A6C1 0%,#E580A5 48%,#CF6B95 100%);color:#220F2C;font-weight:700;border-color:transparent;
+  box-shadow:0 8px 18px -8px rgba(229,128,165,.75), inset 0 1px 0 rgba(255,255,255,.42)}
+.mnav a.k{background:transparent;border-color:rgba(244,162,191,.55);color:#F4A2BF}
+.mnav a.k:hover{background:rgba(244,162,191,.14);color:#fff;border-color:rgba(244,162,191,.82)}
+.mnav a.k svg{width:11px;height:11px;flex:0 0 11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- hero (2안 딥 플럼 블랙 × 라벤더 & 로즈) ---------- */
 .hero{position:relative;overflow:hidden;color:#FAF6F9;
@@ -213,9 +221,22 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 
 /* ---------- lookbook ---------- */
 .look{padding:108px 0;background:var(--bg-alt);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-.look-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:52px}
+.arch{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.arch-tab{display:inline-flex;align-items:center;justify-content:center;font-family:'Pre';font-weight:600;font-size:13px;letter-spacing:-.01em;line-height:1.3;
+  padding:9px 15px;border-radius:999px;border:1px solid rgba(78,39,99,.22);background:#fff;color:var(--plum);white-space:nowrap;cursor:pointer;
+  transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
+.arch-tab:hover{border-color:var(--rose);color:var(--rose)}
+.arch-tab.active{background:linear-gradient(135deg,#5C2F76 0%,#4E2763 45%,#B84572 100%);color:#fff;border-color:transparent;font-weight:700;
+  box-shadow:0 12px 24px -12px rgba(78,39,99,.6), inset 0 1px 0 rgba(255,255,255,.18)}
+.look-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:30px}
 .look-card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:.18s}
 .look-card:hover{box-shadow:0 26px 60px rgba(78,39,99,.14);transform:translateY(-2px)}
+.look-card.reveal{animation:archIn .34s cubic-bezier(.2,.7,.2,1)}
+@keyframes archIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 상단 아카이브 탭(전체·룩북 4종·데모·순서·가격) 뷰 전환 + 룩북 업종 필터 숨김 */
+[hidden]{display:none!important}
+.view-in{animation:viewIn .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .look-card .shot{border-bottom:1px solid var(--line);background:#F7F1F5;overflow:hidden}
 .look-card .shot a{display:block;position:relative}
 .look-card .shot img{width:100%;height:auto;display:block}
@@ -433,6 +454,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 }
 @media (min-width:981px){
   .hero-inner{min-height:calc(100vh - 64px)}
+  .look-grid.is-single{grid-template-columns:minmax(0,560px);justify-content:center}
 }
 @media (max-width:980px){
   .navlinks{display:none}
@@ -461,7 +483,10 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .why,.look,.demo,.process,.reviews,.pricing{padding:72px 0}
   .shead h2{font-size:27px}
   .shead p{font-size:15.5px;line-height:1.82}
-  .why-grid,.look-grid,.steps,.price-grid{margin-top:38px}
+  .why-grid,.steps,.price-grid{margin-top:38px}
+  .look-grid{margin-top:22px}
+  .arch{margin-top:20px;gap:4px}
+  .arch-tab{font-size:12px;padding:7px 10px}
   .vs{margin-top:56px;padding-top:30px}
   .vs-grid{grid-template-columns:1fr}
   .vs-col{padding:22px 20px 24px}
@@ -519,22 +544,22 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 <header class="site">
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="밀착 명함 홈"><span class="mark">밀</span><b>밀착 명함</b><i>MILCHAK CARD</i></a>
-    <nav class="navlinks" aria-label="주요 섹션">
-      <a href="#why">왜 밀착 명함</a>
-      <a href="#lookbook">룩북 4종</a>
-      <a href="#demo">라이브 데모</a>
-      <a href="#process">제작 순서</a>
-      <a href="#pricing">가격</a>
-      <a href="#reviews">후기</a>
+    <nav class="navlinks" aria-label="쇼룸 아카이브 탭">
+      <a class="active" href="#top" data-view="all" aria-current="true">전체</a>
+      <a href="#lookbook" data-view="lookbook">룩북 4종</a>
+      <a href="#demo" data-view="demo">데모</a>
+      <a href="#process" data-view="process">순서</a>
+      <a href="#pricing" data-view="pricing">가격</a>
     </nav>
     <a class="btn btn-sm btn-rose" href="#order-form-guide" data-form="google-form-tbd">제작 신청</a>
   </div>
-  <nav class="mnav" aria-label="모바일 메뉴">
-    <a href="#lookbook" aria-label="룩북 4종 보기">룩북 4종</a>
-    <a href="#demo" aria-label="라이브 데모 보기">데모</a>
-    <a href="#process" aria-label="제작 순서 보기">순서</a>
-    <a href="#pricing" aria-label="패키지·가격 보기">가격</a>
-    <a class="k" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡 문의</a>
+  <nav class="mnav" aria-label="쇼룸 아카이브 탭 (모바일)">
+    <a class="active" href="#top" data-view="all" aria-current="true">전체</a>
+    <a href="#lookbook" data-view="lookbook">룩북 4종</a>
+    <a href="#demo" data-view="demo">데모</a>
+    <a href="#process" data-view="process">순서</a>
+    <a href="#pricing" data-view="pricing">가격</a>
+    <a class="k" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener" aria-label="1:1 카톡 문의 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.8-.8L3 21l1.7-4.7A8 8 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>1:1 카톡 문의</a>
   </nav>
 </header>
 
@@ -581,7 +606,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </div>
 
 <!-- ============ WHY ============ -->
-<section class="why" id="why">
+<section class="why" id="why" data-sec="all-only">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">WHY MILCHAK — 03 REASONS</div>
@@ -667,7 +692,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ LOOKBOOK 4 ============ -->
-<section class="look" id="lookbook">
+<section class="look" id="lookbook" data-sec="lookbook">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">LOOKBOOK — 4 TYPES · LIVE WEB CARD</div>
@@ -675,8 +700,16 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <p>A~D호는 사진 틀부터 다릅니다. 카드를 누르면 그 톤 그대로 만든 <b>실제 웹 명함 데모</b>가 바로 열리고, 다시 쇼룸으로 <span class="nw">돌아올 수 있습니다.</span></p>
     </div>
 
+    <div class="arch" role="group" aria-label="룩북 아카이브 업종 필터">
+      <button class="arch-tab active" type="button" data-arch="all" aria-pressed="true">전체</button>
+      <button class="arch-tab" type="button" data-arch="A" aria-pressed="false">A호 컨설팅</button>
+      <button class="arch-tab" type="button" data-arch="B" aria-pressed="false">B호 뷰티</button>
+      <button class="arch-tab" type="button" data-arch="C" aria-pressed="false">C호 커머스</button>
+      <button class="arch-tab" type="button" data-arch="D" aria-pressed="false">D호 웰니스</button>
+    </div>
+
     <div class="look-grid">
-      <article class="look-card">
+      <article class="look-card" data-type="A">
         <div class="shot"><a href="demo_A.html" aria-label="A호 웹 명함 데모 열기"><img src="img/card_a.jpg" alt="A호 · 강사·컨설턴트형 세로 명함 — 클린 네이비 × 퓨어 화이트"></a></div>
         <div class="body">
           <div class="lk-top"><span class="lk-letter">A</span><h3>강사·컨설턴트형</h3><span class="lk-mood">클린 네이비 × 퓨어 화이트</span></div>
@@ -691,7 +724,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         </div>
       </article>
 
-      <article class="look-card">
+      <article class="look-card" data-type="B">
         <div class="shot"><a href="demo_B.html" aria-label="B호 웹 명함 데모 열기"><img src="img/card_b.jpg" alt="B호 · 뷰티·에스테틱 세로 명함 — 퓨어 화이트 × 옵시디언 × 코발트"></a></div>
         <div class="body">
           <div class="lk-top"><span class="lk-letter">B</span><h3>뷰티·에스테틱형</h3><span class="lk-mood">퓨어 화이트 × 옵시디언 × 코발트</span></div>
@@ -706,7 +739,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         </div>
       </article>
 
-      <article class="look-card">
+      <article class="look-card" data-type="C">
         <div class="shot"><a href="demo_C.html" aria-label="C호 웹 명함 데모 열기"><img src="img/card_c.jpg" alt="C호 · 커머스·브랜드형 세로 명함 — 옵시디언 블랙 × 크롬 실버"></a></div>
         <div class="body">
           <div class="lk-top"><span class="lk-letter">C</span><h3>커머스·브랜드형</h3><span class="lk-mood">옵시디언 블랙 × 크롬 실버</span></div>
@@ -721,7 +754,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         </div>
       </article>
 
-      <article class="look-card">
+      <article class="look-card" data-type="D">
         <div class="shot"><a href="demo_D.html" aria-label="D호 웹 명함 데모 열기"><img src="img/card_d.jpg" alt="D호 · 웰니스·스튜디오형 세로 명함 — 모던 올리브 차콜 × 에크루 화이트"></a></div>
         <div class="body">
           <div class="lk-top"><span class="lk-letter">D</span><h3>웰니스·스튜디오형</h3><span class="lk-mood">모던 올리브 차콜 × 에크루 화이트</span></div>
@@ -741,7 +774,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ LIVE DEMO ============ -->
-<section class="demo" id="demo">
+<section class="demo" id="demo" data-sec="demo">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">LIVE DEMO — REAL PROOF</div>
@@ -777,7 +810,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ PROCESS ============ -->
-<section class="process" id="process">
+<section class="process" id="process" data-sec="process">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">HOW IT WORKS — 5 STEPS</div>
@@ -830,7 +863,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ REVIEWS ============ -->
-<section class="reviews" id="reviews">
+<section class="reviews" id="reviews" data-sec="all-only">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">CONSULTING REVIEWS — 1:1 컨설팅 수강 후기</div>
@@ -864,7 +897,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ PRICING ============ -->
-<section class="pricing" id="pricing">
+<section class="pricing" id="pricing" data-sec="pricing">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">PACKAGE &amp; PRICE</div>
@@ -1192,6 +1225,100 @@ var CB_QA = {
   if (cbForm) cbForm.addEventListener('click', function () {
     closePanel();
   });
+})();
+</script>
+
+<script>
+/* =========================================================
+   상단 아카이브 탭 — 전체 / 룩북 4종 / 데모 / 순서 / 가격
+   · 전체: 히어로 + 모든 섹션 펼침 (초기 상태)
+   · 개별 탭: 선택한 섹션만 표시(나머지 탭 섹션·신뢰/후기 숨김, 히어로·신청 안내는 유지) + 해당 섹션 상단으로 스크롤
+   · 룩북 4종 안의 A~D호 아카이브 필터(전체 / A호 컨설팅 / B호 뷰티 / C호 커머스 / D호 웰니스)
+   ========================================================= */
+(function () {
+  var VIEWS = { lookbook: 1, demo: 1, process: 1, pricing: 1 };
+  var viewTabs = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+  var lookCards = Array.prototype.slice.call(document.querySelectorAll('.look-card'));
+  var archTabs = Array.prototype.slice.call(document.querySelectorAll('.arch-tab'));
+  var lookGrid = document.querySelector('.look-grid');
+  var header = document.querySelector('header.site');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function headerH() { return header ? header.getBoundingClientRect().height : 0; }
+
+  function scrollToSection(el, smooth) {
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.scrollY - headerH() - 10;
+    window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: (smooth && !reduceMotion) ? 'smooth' : 'auto' });
+  }
+
+  function applyView(view, opts) {
+    opts = opts || {};
+    if (view !== 'all' && !VIEWS[view]) view = 'all';
+    viewTabs.forEach(function (a) {
+      var on = a.getAttribute('data-view') === view;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    secs.forEach(function (sec) {
+      var kind = sec.getAttribute('data-sec');
+      var show = view === 'all' ? true : kind === view;
+      sec.hidden = !show;
+      sec.classList.remove('view-in');
+    });
+    if (view !== 'all') {
+      var target = document.querySelector('[data-sec="' + view + '"]');
+      if (target) {
+        void target.offsetWidth;
+        target.classList.add('view-in');
+        if (opts.scroll !== false) scrollToSection(target, true);
+      }
+    } else if (opts.scroll !== false) {
+      window.scrollTo({ top: 0, behavior: (opts.smooth === false || reduceMotion) ? 'auto' : 'smooth' });
+    }
+  }
+
+  viewTabs.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      applyView(a.getAttribute('data-view'));
+    });
+  });
+
+  /* 히어로의 "4종 룩북 바로 보기": 전체 뷰에서는 그대로 스크롤, 개별 뷰에서는 룩북 뷰로 전환 */
+  document.querySelectorAll('a[href="#lookbook"]:not([data-view])').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (document.querySelector('[data-sec="lookbook"]').hidden) {
+        e.preventDefault();
+        applyView('lookbook');
+      }
+    });
+  });
+
+  /* ---- 룩북 아카이브 업종 필터 ---- */
+  function applyArch(key) {
+    archTabs.forEach(function (t) {
+      var on = t.getAttribute('data-arch') === key;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    lookCards.forEach(function (card) {
+      var show = key === 'all' || card.getAttribute('data-type') === key;
+      card.hidden = !show;
+      card.classList.remove('reveal');
+    });
+    if (lookGrid) {
+      lookGrid.classList.toggle('is-single', key !== 'all');
+      void lookGrid.offsetWidth;
+    }
+    lookCards.forEach(function (card) { if (!card.hidden) card.classList.add('reveal'); });
+  }
+  archTabs.forEach(function (t) {
+    t.addEventListener('click', function () { applyArch(t.getAttribute('data-arch')); });
+  });
+
+  applyView('all', { scroll: false });
 })();
 </script>
 
