@@ -70,20 +70,20 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
   font-family:'Hahm','Pre',serif;font-weight:600;font-size:14px;border-radius:3px;line-height:1}
 .logo b{font-family:'Hahm','Pre',serif;font-weight:600;font-size:19px;letter-spacing:-.02em;white-space:nowrap;color:#FAF6F9}
 .logo i{font-style:normal;font-weight:600;font-size:9.5px;letter-spacing:.26em;color:rgba(196,165,232,.72);margin-left:2px;white-space:nowrap}
-.navlinks{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:rgba(250,246,249,.76)}
-.navlinks a{display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
-.navlinks a:hover{color:#F4A2BF}
-.navlinks a.active{background:linear-gradient(135deg,#F3A6C1 0%,#E580A5 48%,#CF6B95 100%);color:#220F2C;font-weight:700;
-  box-shadow:0 8px 18px -8px rgba(229,128,165,.75), inset 0 1px 0 rgba(255,255,255,.42)}
-.mnav{display:none;gap:4px;padding:0 20px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.navlinks{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:-.01em;color:#F1E6FA}
+.navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(196,165,232,.34);background:rgba(196,165,232,.09);white-space:nowrap;transition:background .16s,color .16s,border-color .16s,box-shadow .16s;box-shadow:0 8px 16px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08)}
+.navlinks a:hover{color:#fff;border-color:rgba(244,162,191,.72);background:rgba(196,165,232,.18)}
+.navlinks a.active{background:linear-gradient(135deg,#C24B7A 0%,#9A3463 45%,#4E2763 100%);color:#fff;font-weight:700;border-color:transparent;
+  box-shadow:0 10px 20px -8px rgba(229,128,165,.55), inset 0 1px 0 rgba(255,255,255,.22)}
+.mnav{display:none;gap:6px;padding:0 20px 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent 100%)}
 .mnav::-webkit-scrollbar{display:none}
-.mnav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;padding:5px 8px;border:1px solid rgba(196,165,232,.32);border-radius:999px;color:#E7D9F7;white-space:nowrap;line-height:1.4;background:rgba(196,165,232,.05);transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
-.mnav a:hover{color:#F4A2BF;border-color:rgba(244,162,191,.5)}
-.mnav a.active{background:linear-gradient(135deg,#F3A6C1 0%,#E580A5 48%,#CF6B95 100%);color:#220F2C;font-weight:700;border-color:transparent;
-  box-shadow:0 8px 18px -8px rgba(229,128,165,.75), inset 0 1px 0 rgba(255,255,255,.42)}
-.mnav a.k{background:transparent;border-color:rgba(244,162,191,.55);color:#F4A2BF}
-.mnav a.k:hover{background:rgba(244,162,191,.14);color:#fff;border-color:rgba(244,162,191,.82)}
-.mnav a.k svg{width:11px;height:11px;flex:0 0 11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mnav a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;padding:0 12px;border:1.5px solid rgba(196,165,232,.42);border-radius:999px;color:#F3EAFB;white-space:nowrap;line-height:1.2;background:rgba(196,165,232,.12);box-shadow:0 8px 16px -10px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12);transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
+.mnav a:hover{color:#fff;border-color:rgba(244,162,191,.8);background:rgba(196,165,232,.2)}
+.mnav a.active{background:linear-gradient(135deg,#C24B7A 0%,#9A3463 45%,#4E2763 100%);color:#fff;font-weight:700;border-color:transparent;
+  box-shadow:0 10px 20px -8px rgba(229,128,165,.55), inset 0 1px 0 rgba(255,255,255,.22)}
+.mnav a.k{background:transparent;border-color:rgba(244,162,191,.68);color:#FFD9E6}
+.mnav a.k:hover{background:rgba(244,162,191,.16);color:#fff;border-color:rgba(244,162,191,.88)}
+.mnav a.k svg{width:13px;height:13px;flex:0 0 13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- hero (2안 딥 플럼 블랙 × 라벤더 & 로즈) ---------- */
 .hero{position:relative;overflow:hidden;color:#FAF6F9;
@@ -98,7 +98,7 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .hero .frame:before,.hero .frame:after{content:"";position:absolute;width:14px;height:14px}
 .hero .frame:before{left:-1px;top:-1px;border-left:1px solid rgba(229,128,165,.85);border-top:1px solid rgba(229,128,165,.85)}
 .hero .frame:after{right:-1px;bottom:-1px;border-right:1px solid rgba(196,165,232,.7);border-bottom:1px solid rgba(196,165,232,.7)}
-.hero-inner{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:12px 20px 78px;min-height:calc(100vh - 100px);display:flex;flex-direction:column}
+.hero-inner{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:10px 20px 72px;min-height:calc(100vh - 100px);display:flex;flex-direction:column}
 .hero .micro{display:flex;align-items:center;gap:9px;line-height:1;white-space:nowrap}
 .hero .micro i{display:block;width:16px;height:1px;background:#E580A5;flex:0 0 16px}
 .hero .micro span{font-weight:700;font-size:9.8px;letter-spacing:.26em;color:#C4A5E8}
@@ -111,9 +111,9 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 4px 22px rgba(229,128,165,.26))}
 .hero .dot{color:#E580A5}
-.hero .sub{margin-top:8px;font-size:13.5px;line-height:1.7;color:rgba(250,246,249,.70)}
+.hero .sub{margin-top:6px;font-size:13.5px;line-height:1.6;color:rgba(250,246,249,.70)}
 .hero .sub b{font-weight:700;color:#FAF6F9}
-.hero .stage{position:relative;height:296px;margin:6px -20px 0}
+.hero .stage{position:relative;height:280px;margin:4px -20px 0}
 .hero .stage > *{position:absolute}
 .hero .halo{left:50%;top:0;width:272px;height:272px;transform:translateX(-50%);border-radius:50%;
   border:1px solid rgba(196,165,232,.20);
@@ -153,6 +153,52 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .statband .n{font-family:'Hahm','Pre';font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1;letter-spacing:-.02em;color:#FAF6F9}
 .statband .n span{font-family:'Pre';font-weight:600;font-size:14px;color:#E580A5;margin-left:3px}
 .statband .k{font-size:11.5px;letter-spacing:.12em;color:rgba(196,165,232,.74);margin-top:10px}
+
+/* ---------- diagnosis (4방향 고객 나침반 · 2×2 좌표 도표) ---------- */
+.diag{padding:108px 0;background:var(--bg-alt);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.map-head{margin-top:40px;padding-top:22px;border-top:2px solid rgba(78,39,99,.82);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+.map-title{font-family:'Hahm','Pre';font-weight:600;font-size:clamp(21px,2.2vw,28px);line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
+.map-title em{font-style:normal;color:var(--rose)}
+.map-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:rgba(var(--ink-rgb),.62)}
+.map-legend b{font-weight:700;color:var(--plum);margin-right:4px}
+.map{position:relative;margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"corner xaxis" "yaxis grid";column-gap:12px;row-gap:10px}
+.map-x{grid-area:xaxis;display:flex;align-items:center;gap:10px;padding:0 2px}
+.map-x .ax-lab{font-weight:700;font-size:13.5px;letter-spacing:-.01em;color:var(--plum);white-space:nowrap}
+.map-x .ax-line{flex:1;position:relative;height:2px;background:linear-gradient(90deg,var(--rose) 0%,var(--plum) 100%);border-radius:2px;display:flex;align-items:center;justify-content:center;min-width:34px}
+.map-x .ax-line:before{content:"";position:absolute;left:-1px;top:50%;transform:translateY(-50%);border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid var(--rose)}
+.map-x .ax-line:after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--plum)}
+.map-x .ax-line i{font-style:normal;font-size:12px;font-weight:700;color:var(--plum);background:var(--bg-alt);padding:0 8px;line-height:1}
+.map-y{grid-area:yaxis;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0 2px;min-width:24px}
+.map-y .ay-lab{writing-mode:vertical-rl;text-orientation:mixed;font-weight:700;font-size:13px;letter-spacing:.03em;color:var(--plum);white-space:nowrap;line-height:1}
+.map-y .ay-line{flex:1;width:2px;margin:8px 0;position:relative;background:linear-gradient(180deg,var(--rose) 0%,var(--plum) 100%);border-radius:2px;display:flex;align-items:center;justify-content:center;min-height:34px}
+.map-y .ay-line:before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid var(--rose)}
+.map-y .ay-line:after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--plum)}
+.map-y .ay-line i{font-style:normal;font-size:10px;font-weight:700;color:var(--plum);background:var(--bg-alt);padding:4px 0;line-height:1}
+.map-grid{grid-area:grid;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* 십자(+) 축선 — 카드 사이 중앙 통로를 가로·세로로 지나며 네 끝에 화살표 */
+.axis-x,.axis-y{position:absolute;pointer-events:none;z-index:1}
+.axis-x{left:0;right:0;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,var(--rose) 0%,#8E3160 50%,var(--plum) 100%)}
+.axis-x:before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:9px solid var(--rose)}
+.axis-x:after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid var(--plum)}
+.axis-y{top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,var(--rose) 0%,#8E3160 50%,var(--plum) 100%)}
+.axis-y:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--rose)}
+.axis-y:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--plum)}
+.compass-emblem{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);z-index:2;border-radius:50%;background:radial-gradient(circle at 50% 30%,#FFFFFF 0%,#FFF6FA 66%,#F5E4EE 100%);border:1.5px solid var(--plum);box-shadow:0 0 0 5px var(--bg-alt), 0 16px 28px -14px rgba(78,39,99,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;pointer-events:none}
+.compass-emblem svg{width:34px;height:34px;display:block}
+.compass-emblem .cmp-word{font-family:'Pre';font-weight:700;font-size:7px;letter-spacing:.2em;line-height:1;color:var(--plum);padding-left:.2em;white-space:nowrap}
+.mq{position:relative;background:#fff;border:1px solid var(--line);padding:18px 20px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;box-shadow:0 18px 40px -30px rgba(78,39,99,.4)}
+.mq:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--plum) 0%,var(--rose) 100%)}
+/* 십자 교차점 나침반 배지가 들어가는 안쪽 모서리 여백 (글자 가림 방지) */
+.mq:nth-of-type(1),.mq:nth-of-type(2){padding-bottom:32px}
+.mq:nth-of-type(3),.mq:nth-of-type(4){padding-top:32px}
+.mq-badge{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border-radius:999px;background:linear-gradient(135deg,#5C2F76 0%,#4E2763 55%,#B84572 100%);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(78,39,99,.65);transition:filter .16s,transform .16s}
+.mq-badge:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.mq-ind{font-family:'Hahm','Pre';font-weight:600;font-size:21px;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
+.mq-focus{font-size:14px;line-height:1.64;color:var(--char)}
+.mq-focus b{font-weight:700;color:var(--plum)}
+.map-note{margin-top:18px;font-size:13.5px;line-height:1.72;color:rgba(var(--ink-rgb),.64);text-align:center}
+.map-note a{font-weight:700;color:var(--rose);border-bottom:1px solid rgba(184,69,114,.4);padding-bottom:2px;white-space:nowrap}
+.map-note a:hover{color:var(--plum);border-color:var(--plum)}
 
 /* ---------- why ---------- */
 .why{padding:108px 0;background:var(--bg)}
@@ -222,12 +268,12 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 /* ---------- lookbook ---------- */
 .look{padding:108px 0;background:var(--bg-alt);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .arch{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.arch-tab{display:inline-flex;align-items:center;justify-content:center;font-family:'Pre';font-weight:600;font-size:13px;letter-spacing:-.01em;line-height:1.3;
-  padding:9px 15px;border-radius:999px;border:1px solid rgba(78,39,99,.22);background:#fff;color:var(--plum);white-space:nowrap;cursor:pointer;
-  transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
-.arch-tab:hover{border-color:var(--rose);color:var(--rose)}
-.arch-tab.active{background:linear-gradient(135deg,#5C2F76 0%,#4E2763 45%,#B84572 100%);color:#fff;border-color:transparent;font-weight:700;
-  box-shadow:0 12px 24px -12px rgba(78,39,99,.6), inset 0 1px 0 rgba(255,255,255,.18)}
+.arch-tab{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-family:'Pre';font-weight:700;font-size:14px;letter-spacing:-.01em;line-height:1.2;
+  padding:0 20px;border-radius:999px;border:1.5px solid rgba(78,39,99,.36);background:#fff;color:var(--plum);white-space:nowrap;cursor:pointer;
+  box-shadow:0 8px 18px -10px rgba(78,39,99,.4), inset 0 1px 0 #fff;transition:background .16s,color .16s,border-color .16s,box-shadow .16s,transform .16s}
+.arch-tab:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.arch-tab.active{background:linear-gradient(135deg,#C24B7A 0%,#A03764 42%,#4E2763 100%);color:#fff;border-color:transparent;font-weight:700;
+  box-shadow:0 12px 24px -10px rgba(78,39,99,.55), inset 0 1px 0 rgba(255,255,255,.2);transform:none}
 .look-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:30px}
 .look-card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:.18s}
 .look-card:hover{box-shadow:0 26px 60px rgba(78,39,99,.14);transform:translateY(-2px)}
@@ -471,7 +517,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 @media (max-width:980px){
   .navlinks{display:none}
   .mnav{display:flex}
-  .nav{height:60px}
+  .nav{height:54px}
   html{scroll-padding-top:118px}
   .why-grid{grid-template-columns:1fr;gap:40px}
   .ba{position:static}
@@ -492,14 +538,39 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   br.br-m{display:inline}
   .logo i{display:none}
   .logo b{font-size:18px}
-  .why,.look,.demo,.process,.reviews,.pricing{padding:72px 0}
+  .why,.look,.demo,.process,.reviews,.pricing,.diag{padding:72px 0}
   .shead h2{font-size:27px}
   .shead p{font-size:15.5px;line-height:1.82}
   .why-grid,.steps,.price-grid{margin-top:38px}
   .look-grid{margin-top:22px}
-  .arch{margin-top:20px;gap:4px}
-  .arch-tab{font-size:12px;padding:7px 10px}
+  .arch{margin-top:20px;gap:6px}
+  .arch-tab{min-height:42px;font-size:13.5px;padding:0 10px;width:100%}
+  .arch-look{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .arch-look .arch-tab:nth-child(1),.arch-look .arch-tab:nth-child(2),.arch-look .arch-tab:nth-child(3){grid-column:span 2}
+  .arch-look .arch-tab:nth-child(4),.arch-look .arch-tab:nth-child(5){grid-column:span 3}
+  .arch-demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .arch-demo + .demo-grid{margin-top:24px}
+  .map-head{margin-top:28px;padding-top:18px;gap:6px 12px}
+  .map-title{font-size:21px}
+  .map-legend{font-size:12px;gap:2px 12px}
+  .map{margin-top:16px;grid-template-columns:22px minmax(0,1fr);column-gap:8px;row-gap:8px}
+  .map-x{gap:7px;padding:0 1px}
+  .map-x .ax-lab{font-size:12px}
+  .map-x .ax-line{min-width:26px}
+  .map-x .ax-line i{font-size:11px;padding:0 6px}
+  .map-y{min-width:22px;padding:4px 0 2px}
+  .map-y .ay-lab{font-size:11.5px;letter-spacing:.02em}
+  .map-grid{gap:12px}
+  .compass-emblem{width:54px;height:54px;box-shadow:0 0 0 4px var(--bg-alt), 0 12px 22px -12px rgba(78,39,99,.5)}
+  .compass-emblem svg{width:29px;height:29px}
+  .compass-emblem .cmp-word{font-size:6.2px;letter-spacing:.17em}
+  .mq{padding:12px 10px 12px;gap:6px}
+  .mq:nth-of-type(1),.mq:nth-of-type(2){padding:12px 10px 26px}
+  .mq:nth-of-type(3),.mq:nth-of-type(4){padding:26px 10px 12px}
+  .mq-badge{min-height:30px;padding:0 9px;font-size:10.5px}
+  .mq-ind{font-size:15px;line-height:1.32}
+  .mq-focus{font-size:12px;line-height:1.58}
+  .map-note{margin-top:14px;font-size:12.5px;text-align:left}
   .vs{margin-top:56px;padding-top:30px}
   .vs-grid{grid-template-columns:1fr}
   .vs-col{padding:22px 20px 24px}
@@ -584,12 +655,12 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="micro"><i aria-hidden="true"></i><span>DREAMING MOMENT · MILCHAK CARD</span></div>
 
     <h1>
-      <span class="l1">예쁜 명함 말고,</span>
-      <span class="l2">내일 예약이</span>
-      <span class="l3"><em>들어오는 명함</em><span class="dot">.</span></span>
+      <span class="l1">고객이 먼저 선택하는,</span>
+      <span class="l2">단 하나의</span>
+      <span class="l3"><em>밀착 명함</em><span class="dot">.</span></span>
     </h1>
 
-    <p class="sub"><b>7년 · 1,500명</b> 마케팅 컨설턴트가 문장부터 빚는<br>세로 명함 · 1장 소개서 · 웹 명함 3종 풀세트</p>
+    <p class="sub"><b>7년·1,500명</b> 컨설팅 데이터로<br>업종의 핵심 위치부터 진단해,<br>당신의 고객을 바로 데려오는 구조를 설계합니다.</p>
 
     <section class="stage" aria-label="A~D호 룩북 시안 미리보기">
       <div class="halo" aria-hidden="true"></div>
@@ -617,6 +688,85 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div><div class="n">0<span>원</span></div><div class="k">웹 명함 유지비</div></div>
   </div>
 </div>
+
+<!-- ============ DIAGNOSIS · 4방향 고객 나침반 ============ -->
+<section class="diag" id="diagnosis" data-sec="all-only">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">CUSTOMER COMPASS — 4방향 고객 나침반</div>
+      <h2>단순한 디자인이 아닌,<br>내 고객이 있는<br class="br-m"> <em>핵심 위치</em>부터 진단합니다</h2>
+      <p>업종마다 고객이 먼저 찾는 자리가 다릅니다. <b>7년·1,500명 컨설팅 데이터</b>로 내 사업이 <span class="nw">4방향 고객 나침반</span>의 어느 방향에 있는지 먼저 짚고, 그 자리에서 바로 연락이 오는 명함을 설계합니다.</p>
+    </div>
+
+    <div class="map-head">
+      <div class="map-title">내 업종을 짚어내는 <em>4방향 고객 나침반</em></div>
+      <div class="map-legend">
+        <span><b>가로축</b> 고객이 찾아오는 범위</span>
+        <span><b>세로축</b> 고객을 끌어당기는 힘</span>
+      </div>
+    </div>
+
+    <div class="map" role="group" aria-label="내 업종을 짚어내는 4방향 고객 나침반 — 2×2 좌표 도표">
+      <div class="map-x" aria-label="가로축: 동네 상권에서 온라인 확장">
+        <span class="ax-lab">동네 상권</span>
+        <span class="ax-line" aria-hidden="true"><i>↔</i></span>
+        <span class="ax-lab">온라인 확장</span>
+      </div>
+      <div class="map-y" aria-label="세로축: 실력·검증에서 분위기·감성">
+        <span class="ay-lab">실력·검증</span>
+        <span class="ay-line" aria-hidden="true"><i>↕</i></span>
+        <span class="ay-lab">분위기·감성</span>
+      </div>
+      <div class="map-grid">
+        <span class="axis-x" aria-hidden="true"></span>
+        <span class="axis-y" aria-hidden="true"></span>
+        <div class="compass-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="presentation">
+            <defs>
+              <linearGradient id="cmpRose" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F7B9CE"/><stop offset=".55" stop-color="#E580A5"/><stop offset="1" stop-color="#B84572"/>
+              </linearGradient>
+              <linearGradient id="cmpPlum" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#3A1B4D"/><stop offset="1" stop-color="#5C2F76"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29.5" fill="#FFF9FC" stroke="#4E2763" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#B84572" stroke-width="1" stroke-dasharray="1.2 3.4" opacity=".62"/>
+            <path d="M32 3.2v4.6M32 56.2v4.6M3.2 32h4.6M56.2 32h4.6" stroke="#4E2763" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M54 32 32 27.6 32 36.4z" fill="#C4A5E8" opacity=".9"/>
+            <path d="M10 32 32 27.6 32 36.4z" fill="#C4A5E8" opacity=".55"/>
+            <path d="M32 10 37.2 32 26.8 32z" fill="url(#cmpRose)"/>
+            <path d="M32 54 37.2 32 26.8 32z" fill="url(#cmpPlum)"/>
+            <circle cx="32" cy="32" r="2.7" fill="#FFF9FC" stroke="#4E2763" stroke-width="1.5"/>
+          </svg>
+          <span class="cmp-word">MILCHAK</span>
+        </div>
+        <article class="mq" data-quad="B">
+          <a class="mq-badge" href="#lookbook" data-quad-jump="B" aria-label="B호 뷰티·에스테틱형 룩북 보기">B호 · 뷰티·에스테틱형</a>
+          <div class="mq-ind">뷰티 · 시술 · 학원</div>
+          <p class="mq-focus"><b>후기·경력 숫자·예약 버튼</b> 중심 설계</p>
+        </article>
+        <article class="mq" data-quad="A">
+          <a class="mq-badge" href="#lookbook" data-quad-jump="A" aria-label="A호 강사·컨설턴트형 룩북 보기">A호 · 강사·컨설턴트형</a>
+          <div class="mq-ind">강사 · 컨설턴트 · <span class="nw">1인 대표</span></div>
+          <p class="mq-focus"><b>출강 이력·저서·제안서·섭외 문의</b> 중심 설계</p>
+        </article>
+        <article class="mq" data-quad="D">
+          <a class="mq-badge" href="#lookbook" data-quad-jump="D" aria-label="D호 웰니스·스튜디오형 룩북 보기">D호 · 웰니스·스튜디오형</a>
+          <div class="mq-ind">카페 · 식당 · 옷가게</div>
+          <p class="mq-focus"><b>지도 길찾기·대표 메뉴/신상·카톡 문의</b> 중심 설계</p>
+        </article>
+        <article class="mq" data-quad="C">
+          <a class="mq-badge" href="#lookbook" data-quad-jump="C" aria-label="C호 커머스·브랜드형 룩북 보기">C호 · 커머스·브랜드형</a>
+          <div class="mq-ind">브랜드 · 커머스</div>
+          <p class="mq-focus"><b>브랜드 스토리·룩북·구매 링크</b> 중심 설계</p>
+        </article>
+      </div>
+    </div>
+
+    <p class="map-note">내 업종이 어느 방향인지 헷갈려도 괜찮습니다. <a href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡으로 내 위치 진단받기 →</a></p>
+  </div>
+</section>
 
 <!-- ============ WHY ============ -->
 <section class="why" id="why" data-sec="all-only">
@@ -1287,6 +1437,18 @@ var CB_QA = {
   }
   archTabs.forEach(function (t) {
     t.addEventListener('click', function () { applyArch(t.getAttribute('data-arch')); });
+  });
+
+  /* ---- 내 업종 고객 지도(A~D호 뱃지) → 룩북 해당 호수 필터로 이동 ---- */
+  document.querySelectorAll('[data-quad-jump]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var k = a.getAttribute('data-quad-jump');
+      var lb = document.querySelector('[data-sec="lookbook"]');
+      if (lb && lb.hidden) applyView('lookbook');
+      applyArch(k);
+      scrollToSection(lb, true);
+    });
   });
 
   /* ---- 데모 아카이브 필터 (전체 / 세로 명함 / 1장 소개서 / 웹 명함) ---- */
