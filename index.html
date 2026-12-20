@@ -170,7 +170,7 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .map-note a:hover{color:var(--plum);border-color:var(--plum)}
 /* 원형 나침반 다이얼 */
 .cmp{--na:45deg;margin-top:20px;display:flex;flex-direction:column;align-items:center}
-.cmp-dial{position:relative;width:100%;max-width:540px;filter:drop-shadow(0 30px 44px rgba(78,39,99,.12))}
+.cmp-dial{position:relative;width:100%;max-width:800px;filter:drop-shadow(0 30px 44px rgba(78,39,99,.12))}
 .cmp-dial svg{display:block;width:100%;height:auto;overflow:visible}
 .cmp-dial svg > circle,.cmp-dial svg > g:not(.zones){pointer-events:none}
 .cmp-dial text{font-family:'Pre',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
@@ -561,7 +561,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .map-title{font-size:21px}
   .map-legend{font-size:12px;gap:2px 12px}
   .cmp{margin-top:14px}
-  .cmp-dial{max-width:400px}
+  .cmp-dial{width:calc(100% + 40px);max-width:560px}
   .cmp-legend{grid-template-columns:1fr;gap:10px;margin-top:18px}
   .pos{padding:14px 15px 13px;gap:4px}
   .pos-type{font-size:17px}
@@ -704,7 +704,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
     <div class="cmp" data-active="A" role="group" aria-label="내 업종을 짚어내는 4방향 고객 나침반 — 원형 나침반">
       <div class="cmp-dial">
-          <svg viewBox="0 0 420 420" role="img" aria-label="밀착 명함 4방향 고객 나침반 — 가로축 동네 상권에서 온라인 확장, 세로축 실력·검증에서 분위기·감성. A호 강사·컨설턴트형 45도, B호 뷰티·에스테틱형 315도, C호 커머스·브랜드형 135도, D호 웰니스·스튜디오형 225도">
+          <svg viewBox="-110 -38 640 496" role="img" aria-label="밀착 명함 4방향 고객 나침반 — 가로축 동네 상권에서 온라인 확장, 세로축 실력·검증에서 분위기·감성. A호 강사·컨설턴트형 45도, B호 뷰티·에스테틱형 315도, C호 커머스·브랜드형 135도, D호 웰니스·스튜디오형 225도">
       <defs>
         <radialGradient id="cgBg" cx="50%" cy="33%" r="80%">
           <stop offset="0" stop-color="#FFFFFF"/><stop offset=".52" stop-color="#FDF8FB"/><stop offset="1" stop-color="#F0DFEA"/>
@@ -760,11 +760,17 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         <linearGradient id="cgPlumLo" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#4B2661"/><stop offset="1" stop-color="#2A1338"/>
         </linearGradient>
-        <linearGradient id="cgAxisH" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id="cgAxisH" gradientUnits="userSpaceOnUse" x1="29" y1="210" x2="391" y2="210">
           <stop offset="0" stop-color="#B84572"/><stop offset=".5" stop-color="#8E3160"/><stop offset="1" stop-color="#4E2763"/>
         </linearGradient>
-        <linearGradient id="cgAxisV" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="cgAxisV" gradientUnits="userSpaceOnUse" x1="210" y1="29" x2="210" y2="391">
           <stop offset="0" stop-color="#B84572"/><stop offset=".5" stop-color="#8E3160"/><stop offset="1" stop-color="#4E2763"/>
+        </linearGradient>
+        <linearGradient id="cgArrowPlum" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8E3160"/><stop offset="1" stop-color="#3F2154"/>
+        </linearGradient>
+        <linearGradient id="cgArrowRose" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#B84572"/><stop offset="1" stop-color="#E580A5"/>
         </linearGradient>
         <filter id="cgShadow" x="-60%" y="-60%" width="220%" height="220%">
           <feDropShadow dx="0" dy="3" stdDeviation="3.4" flood-color="#4E2763" flood-opacity=".26"/>
@@ -828,13 +834,13 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
             <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">B호</text>
           </g>
         </a></g>
-      <g aria-hidden="true">
-        <line x1="14" y1="210" x2="406" y2="210" stroke="url(#cgAxisH)" stroke-width="1.5"/>
-        <line x1="210" y1="14" x2="210" y2="406" stroke="url(#cgAxisV)" stroke-width="1.5"/>
-        <circle cx="210" cy="12" r="3.4" fill="#B84572" stroke="#FFFFFF" stroke-width="1.2"/>
-        <circle cx="408" cy="210" r="3.4" fill="#4E2763" stroke="#FFFFFF" stroke-width="1.2"/>
-        <circle cx="210" cy="408" r="3.4" fill="#4E2763" stroke="#FFFFFF" stroke-width="1.2"/>
-        <circle cx="12" cy="210" r="3.4" fill="#B84572" stroke="#FFFFFF" stroke-width="1.2"/>
+      <g class="axis-arrows" aria-hidden="true">
+        <line x1="29" y1="210" x2="391" y2="210" stroke="url(#cgAxisH)" stroke-width="1.5"/>
+        <line x1="210" y1="29" x2="210" y2="391" stroke="url(#cgAxisV)" stroke-width="1.5"/>
+        <path d="M406 210 L390 204.4 L394.4 210 L390 215.6 Z" fill="url(#cgArrowPlum)"/>
+        <path d="M406 210 L390 204.4 L394.4 210 L390 215.6 Z" fill="url(#cgArrowPlum)" transform="rotate(90 210 210)"/>
+        <path d="M14 210 L30 204.4 L25.6 210 L30 215.6 Z" fill="url(#cgArrowRose)"/>
+        <path d="M14 210 L30 204.4 L25.6 210 L30 215.6 Z" fill="url(#cgArrowRose)" transform="rotate(90 210 210)"/>
       </g>
       <g class="needle" aria-hidden="true">
         <g class="needle-body" filter="url(#cgNeedleShadow)">
@@ -846,7 +852,16 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         <path d="M210 87 L210 208.5" stroke="rgba(255,255,255,.62)" stroke-width=".55" stroke-linecap="round"/>
         <path d="M210 211.5 L210 323" stroke="rgba(255,255,255,.30)" stroke-width=".5" stroke-linecap="round"/>
       </g>
-      <g class="axis-pills" aria-hidden="true"><rect x="160" y="45.5" width="100" height="26" rx="13" fill="#4E2763"/><text x="210" y="58.5" dy=".35em" text-anchor="middle" font-size="13.8" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">실력·검증</text><rect x="160" y="348.5" width="100" height="26" rx="13" fill="#4E2763"/><text x="210" y="361.5" dy=".35em" text-anchor="middle" font-size="13.8" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">분위기·감성</text><rect x="39" y="197" width="94" height="26" rx="13" fill="#B84572"/><text x="86" y="210" dy=".35em" text-anchor="middle" font-size="13.4" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">동네 상권</text><rect x="287" y="197" width="94" height="26" rx="13" fill="#B84572"/><text x="334" y="210" dy=".35em" text-anchor="middle" font-size="13.4" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">온라인 확장</text></g>
+      <g class="axis-labels" aria-hidden="true">
+        <rect x="159" y="-31" width="102" height="30" rx="15" fill="#4E2763" filter="url(#cgShadow)"/>
+        <text x="210" y="-16" dy=".35em" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">실력·검증</text>
+        <rect x="153" y="421" width="114" height="30" rx="15" fill="#4E2763" filter="url(#cgShadow)"/>
+        <text x="210" y="436" dy=".35em" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">분위기·감성</text>
+        <rect x="-102" y="195" width="102" height="30" rx="15" fill="#B84572" filter="url(#cgShadow)"/>
+        <text x="-51" y="210" dy=".35em" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">동네 상권</text>
+        <rect x="420" y="195" width="102" height="30" rx="15" fill="#B84572" filter="url(#cgShadow)"/>
+        <text x="471" y="210" dy=".35em" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">온라인 확장</text>
+      </g>
       <g class="cmp-core" aria-hidden="true">
         <circle cx="210" cy="210" r="60" fill="none" stroke="rgba(78,39,99,.16)" stroke-width="2"/>
         <circle cx="210" cy="210" r="58" fill="none" stroke="rgba(184,69,114,.30)" stroke-width="1"/>
