@@ -172,6 +172,7 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .cmp{--na:45deg;margin-top:20px;display:flex;flex-direction:column;align-items:center}
 .cmp-dial{position:relative;width:100%;max-width:540px;filter:drop-shadow(0 30px 44px rgba(78,39,99,.12))}
 .cmp-dial svg{display:block;width:100%;height:auto;overflow:visible}
+.cmp-dial svg > circle,.cmp-dial svg > g:not(.zones){pointer-events:none}
 .cmp-dial text{font-family:'Pre',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 .cmp-dial .needle{transform-box:view-box;transform-origin:210px 210px;transform:rotate(var(--na));transition:transform .62s cubic-bezier(.22,.8,.22,1);will-change:transform}
 .cmp-dial .zone{cursor:pointer;outline:none}
