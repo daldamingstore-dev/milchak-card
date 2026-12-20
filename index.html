@@ -407,6 +407,14 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .digital-note{margin-top:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--plum);padding:18px 24px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .digital-note b{font-size:13.5px;color:var(--ink);font-weight:700;flex:0 0 auto}
 .digital-note span{font-size:13.5px;color:var(--char);line-height:1.72}
+/* 바로 결제 — 리틀리 카드·간편결제 안내 */
+.pay-band{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;
+  background:linear-gradient(135deg,#F8EFF4 0%,#fff 62%);border:1px solid rgba(184,69,114,.34);border-left:4px solid var(--rose);padding:18px 24px}
+.pay-band .pb-txt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 320px}
+.pay-band .pb-txt b{font-size:14.5px;font-weight:700;color:var(--ink)}
+.pay-band .pb-txt span{font-size:13.5px;line-height:1.65;color:var(--char)}
+.pay-band .pb-txt span b{font-size:inherit;font-weight:700;color:var(--rose)}
+.pay-band .btn{flex:0 0 auto;white-space:nowrap}
 
 /* 오픈 혜택 — 1줄 체크리스트 */
 .open-note{margin-top:34px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--rose);padding:22px 22px 20px;
@@ -444,7 +452,7 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .final .eyebrow{color:var(--lav)}
 .final h2{font-family:'Hahm','Pre';font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.36;letter-spacing:-.035em;margin-top:14px;color:#FAF6F9}
 .final .box > p{margin-top:16px;font-size:16px;line-height:1.85;color:rgba(250,246,249,.72);max-width:40em}
-.order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.order-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
 .order-card{border:1px solid rgba(196,165,232,.26);padding:26px 26px 24px;display:flex;flex-direction:column;align-items:flex-start;background:rgba(196,165,232,.05)}
 .order-card .ok{font-weight:700;font-size:11px;letter-spacing:.2em;color:var(--lav)}
 .order-card h3{margin-top:10px;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#FAF6F9}
@@ -605,6 +613,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .plan .pr{font-size:33px}
   .common{padding:18px 20px;gap:8px 18px}
   .digital-note{padding:16px 18px}
+  .pay-band{padding:16px 18px}
+  .pay-band .btn{width:100%}
   .final{padding:76px 0 0}
   .final .box{padding:36px 20px 32px}
   .order-card{padding:22px 20px 20px}
@@ -1126,15 +1136,15 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="shead">
       <div class="eyebrow">HOW IT WORKS — 5 STEPS</div>
       <h2>신청부터 전달까지,<br><em>5단계</em>로 끝납니다</h2>
-      <p>카톡으로 패키지와 시안을 고르고 결제하면, 맞춤 설문지 링크를 보내드립니다. 문장을 다듬는 일은 제가 합니다.</p>
+      <p>카톡으로 신청하거나 카드·간편결제(리틀리)로 바로 결제하시면, 맞춤 설문지 링크를 보내드립니다. 문장을 다듬는 일은 제가 합니다.</p>
     </div>
 
     <div class="steps">
       <div class="step">
         <div class="no">01</div>
-        <h3>카톡 신청 · 결제</h3>
-        <p>1:1 카카오톡으로 원하시는 패키지와 시안(A~D호)을 말씀해 주세요. 결제가 확인되면 접수가 완료됩니다.</p>
-        <span class="badge">1:1 카톡 문의</span>
+        <h3>신청 · 결제</h3>
+        <p>1:1 카카오톡으로 원하시는 패키지와 시안(A~D호)을 말씀해 주시거나, 리틀리에서 카드·간편결제로 바로 결제해 주세요. 결제가 확인되면 접수가 완료됩니다.</p>
+        <span class="badge">카톡 · 카드결제(리틀리)</span>
       </div>
       <div class="step">
         <div class="no">02</div>
@@ -1294,6 +1304,14 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       </div>
     </div>
 
+    <div class="pay-band" id="pay-littly-band" aria-label="카드·간편결제 바로 결제">
+      <div class="pb-txt">
+        <b>카드·간편결제로 바로 결제하실 분은</b>
+        <span>리틀리 결제 페이지에서 원하시는 패키지를 선택해 <b>카드·간편결제</b>로 바로 결제하실 수 있습니다.</span>
+      </div>
+      <a class="btn btn-sm btn-rose" id="pay-littly" href="https://litt.ly/mingdreaming/sale/UuVSTJn" target="_blank" rel="noopener">카드·간편결제 (리틀리)</a>
+    </div>
+
     <div class="common">
       <b>모든 패키지 공통</b>
       <span>1:1 문장·컨셉 첨삭</span>
@@ -1315,7 +1333,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="box">
       <div class="eyebrow">START — 제작 신청</div>
       <h2>소개 문장부터<br>같이 정리해 드립니다</h2>
-      <p>카톡으로 원하시는 패키지와 시안을 말씀해 주세요.<br>결제 확인 후 맞춤 제작 설문지 링크를 보내드리고, 문장을 다듬는 일은 제가 합니다.</p>
+      <p>카톡으로 신청하시거나, 리틀리에서 카드·간편결제로 바로 결제하실 수 있습니다.<br>결제 확인 후 맞춤 제작 설문지 링크를 보내드리고, 문장을 다듬는 일은 제가 합니다.</p>
 
       <div class="order-grid">
         <div class="order-card" id="kakao-card">
@@ -1325,11 +1343,18 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <a class="btn btn-light" id="kakao" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡으로 신청하기</a>
           <p class="on">카카오톡 채널 <b>1:1 채팅</b>으로 연결됩니다.</p>
         </div>
-        <div class="order-card" id="survey-card">
+        <div class="order-card" id="pay-card">
           <div class="ok">02</div>
+          <h3>카드·간편결제로 바로 결제</h3>
+          <p class="os">리틀리 결제 페이지에서 원하시는 패키지(베이직·스탠다드·프리미엄)를 고르고 카드·간편결제로 바로 결제하실 수 있습니다. 결제가 확인되면 전달 메시지로 맞춤 제작 설문지 링크를 보내드립니다.</p>
+          <a class="btn btn-light" id="pay-littly-order" href="https://litt.ly/mingdreaming/sale/UuVSTJn" target="_blank" rel="noopener">카드·간편결제 (리틀리)</a>
+          <p class="on">리틀리 결제 페이지가 <b>새 창</b>으로 열립니다.</p>
+        </div>
+        <div class="order-card" id="survey-card">
+          <div class="ok">03</div>
           <h3>맞춤 제작 설문지</h3>
-          <p class="os">결제 확인 후 카톡으로 보내드리는 전용 링크에서 지금 쓰고 계신 소개와 하시는 일만 적어 주세요. 설문지 링크는 결제하신 분께만 전달됩니다.</p>
-          <p class="on">설문지 링크는 <b>결제 확인 후</b> 카톡으로 보내드립니다. 작성해 주시면 <b>영업일 3~5일 이내</b>에 시안을 보내 드립니다.</p>
+          <p class="os">결제 확인 후 보내드리는 전용 링크에서 지금 쓰고 계신 소개와 하시는 일만 적어 주세요. 설문지 링크는 결제하신 분께만 전달됩니다.</p>
+          <p class="on">설문지 링크는 <b>결제 확인 후</b> 보내드립니다. 작성해 주시면 <b>영업일 3~5일 이내</b>에 시안을 보내 드립니다.</p>
         </div>
       </div>
 
@@ -1368,6 +1393,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     </div>
     <div class="cb-actions">
       <a class="cb-act" id="cb-form" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡으로 신청하기</a>
+      <a class="cb-act ghost" id="cb-pay" href="https://litt.ly/mingdreaming/sale/UuVSTJn" target="_blank" rel="noopener">카드·간편결제 (리틀리)</a>
     </div>
   </section>
   <button class="cb-fab" id="cb-fab" type="button" aria-expanded="false" aria-controls="cb-panel" aria-label="빠른 안내 · FAQ 챗봇 열기">
@@ -1422,7 +1448,8 @@ var CB_QA = {
   apply: {
     q: "신청 방법",
     a: [
-      "아래 '1:1 카톡으로 신청하기' 버튼을 눌러 원하시는 패키지와 시안(A~D호)을 보내 주세요. 결제 확인 후 맞춤 제작 설문지 링크를 바로 보내드려요!"
+      "아래 '1:1 카톡으로 신청하기' 버튼을 눌러 원하시는 패키지와 시안(A~D호)을 보내 주세요. 결제 확인 후 맞춤 제작 설문지 링크를 바로 보내드려요!",
+      "카드·간편결제를 원하시면 '카드·간편결제 (리틀리)' 버튼으로 리틀리 결제 페이지에서 바로 결제하실 수 있어요. (베이직 69,000원 · ★스탠다드 99,000원 · 프리미엄 199,000원)"
     ]
   }
 };
