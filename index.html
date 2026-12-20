@@ -66,8 +66,9 @@ section{position:relative}
 header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,165,232,.16)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.logo .mark{width:28px;height:28px;background:linear-gradient(135deg,#F4A2BF,#E580A5 46%,#C4A5E8);color:#220F2C;display:flex;align-items:center;justify-content:center;
-  font-family:'Hahm','Pre',serif;font-weight:600;font-size:14px;border-radius:3px;line-height:1}
+.logo .mark{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:#FAF6F9;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 1px rgba(242,166,190,.55), 0 6px 14px -6px rgba(0,0,0,.6)}
+.logo .mark svg{width:26px;height:26px;display:block}
 .logo b{font-family:'Hahm','Pre',serif;font-weight:600;font-size:19px;letter-spacing:-.02em;white-space:nowrap;color:#FAF6F9}
 .logo i{font-style:normal;font-weight:600;font-size:9.5px;letter-spacing:.26em;color:rgba(196,165,232,.72);margin-left:2px;white-space:nowrap}
 .navlinks{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:-.01em;color:#F1E6FA}
@@ -154,52 +155,56 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .statband .n span{font-family:'Pre';font-weight:600;font-size:14px;color:#E580A5;margin-left:3px}
 .statband .k{font-size:11.5px;letter-spacing:.12em;color:rgba(196,165,232,.74);margin-top:10px}
 
-/* ---------- diagnosis (4방향 고객 나침반 · 2×2 좌표 도표) ---------- */
+/* ---------- diagnosis (동그란 원형 4방향 고객 나침반) ---------- */
 .diag{padding:108px 0;background:var(--bg-alt);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .map-head{margin-top:40px;padding-top:22px;border-top:2px solid rgba(78,39,99,.82);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
 .map-title{font-family:'Hahm','Pre';font-weight:600;font-size:clamp(21px,2.2vw,28px);line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
 .map-title em{font-style:normal;color:var(--rose)}
 .map-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:rgba(var(--ink-rgb),.62)}
 .map-legend b{font-weight:700;color:var(--plum);margin-right:4px}
-.map{position:relative;margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"corner xaxis" "yaxis grid";column-gap:12px;row-gap:10px}
-.map-x{grid-area:xaxis;display:flex;align-items:center;gap:10px;padding:0 2px}
-.map-x .ax-lab{font-weight:700;font-size:13.5px;letter-spacing:-.01em;color:var(--plum);white-space:nowrap}
-.map-x .ax-line{flex:1;position:relative;height:2px;background:linear-gradient(90deg,var(--rose) 0%,var(--plum) 100%);border-radius:2px;display:flex;align-items:center;justify-content:center;min-width:34px}
-.map-x .ax-line:before{content:"";position:absolute;left:-1px;top:50%;transform:translateY(-50%);border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid var(--rose)}
-.map-x .ax-line:after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--plum)}
-.map-x .ax-line i{font-style:normal;font-size:12px;font-weight:700;color:var(--plum);background:var(--bg-alt);padding:0 8px;line-height:1}
-.map-y{grid-area:yaxis;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0 2px;min-width:24px}
-.map-y .ay-lab{writing-mode:vertical-rl;text-orientation:mixed;font-weight:700;font-size:13px;letter-spacing:.03em;color:var(--plum);white-space:nowrap;line-height:1}
-.map-y .ay-line{flex:1;width:2px;margin:8px 0;position:relative;background:linear-gradient(180deg,var(--rose) 0%,var(--plum) 100%);border-radius:2px;display:flex;align-items:center;justify-content:center;min-height:34px}
-.map-y .ay-line:before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid var(--rose)}
-.map-y .ay-line:after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--plum)}
-.map-y .ay-line i{font-style:normal;font-size:10px;font-weight:700;color:var(--plum);background:var(--bg-alt);padding:4px 0;line-height:1}
-.map-grid{grid-area:grid;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-/* 십자(+) 축선 — 카드 사이 중앙 통로를 가로·세로로 지나며 네 끝에 화살표 */
-.axis-x,.axis-y{position:absolute;pointer-events:none;z-index:1}
-.axis-x{left:0;right:0;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,var(--rose) 0%,#8E3160 50%,var(--plum) 100%)}
-.axis-x:before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:9px solid var(--rose)}
-.axis-x:after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid var(--plum)}
-.axis-y{top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,var(--rose) 0%,#8E3160 50%,var(--plum) 100%)}
-.axis-y:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--rose)}
-.axis-y:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--plum)}
-.compass-emblem{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);z-index:2;border-radius:50%;background:radial-gradient(circle at 50% 30%,#FFFFFF 0%,#FFF6FA 66%,#F5E4EE 100%);border:1.5px solid var(--plum);box-shadow:0 0 0 5px var(--bg-alt), 0 16px 28px -14px rgba(78,39,99,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;pointer-events:none}
-.compass-emblem svg{width:34px;height:34px;display:block}
-.compass-emblem .cmp-word{font-family:'Pre';font-weight:700;font-size:7px;letter-spacing:.2em;line-height:1;color:var(--plum);padding-left:.2em;white-space:nowrap}
-.mq{position:relative;background:#fff;border:1px solid var(--line);padding:18px 20px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;box-shadow:0 18px 40px -30px rgba(78,39,99,.4)}
-.mq:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--plum) 0%,var(--rose) 100%)}
-/* 십자 교차점 나침반 배지가 들어가는 안쪽 모서리 여백 (글자 가림 방지) */
-.mq:nth-of-type(1),.mq:nth-of-type(2){padding-bottom:32px}
-.mq:nth-of-type(3),.mq:nth-of-type(4){padding-top:32px}
-.mq-badge{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border-radius:999px;background:linear-gradient(135deg,#5C2F76 0%,#4E2763 55%,#B84572 100%);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(78,39,99,.65);transition:filter .16s,transform .16s}
-.mq-badge:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.mq-ind{font-family:'Hahm','Pre';font-weight:600;font-size:21px;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
-.mq-focus{font-size:14px;line-height:1.64;color:var(--char)}
-.mq-focus b{font-weight:700;color:var(--plum)}
-.map-note{margin-top:18px;font-size:13.5px;line-height:1.72;color:rgba(var(--ink-rgb),.64);text-align:center}
+.map-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;transform:translateY(-1px)}
+.map-legend .lg-h i{background:var(--rose)}
+.map-legend .lg-v i{background:var(--plum)}
+.map-note{margin-top:22px;font-size:13.5px;line-height:1.72;color:rgba(var(--ink-rgb),.64);text-align:center}
 .map-note a{font-weight:700;color:var(--rose);border-bottom:1px solid rgba(184,69,114,.4);padding-bottom:2px;white-space:nowrap}
 .map-note a:hover{color:var(--plum);border-color:var(--plum)}
-
+/* 원형 나침반 다이얼 */
+.cmp{--na:45deg;margin-top:20px;display:flex;flex-direction:column;align-items:center}
+.cmp-dial{position:relative;width:100%;max-width:540px;filter:drop-shadow(0 30px 44px rgba(78,39,99,.12))}
+.cmp-dial svg{display:block;width:100%;height:auto;overflow:visible}
+.cmp-dial text{font-family:'Pre',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.cmp-dial .needle{transform-box:view-box;transform-origin:210px 210px;transform:rotate(var(--na));transition:transform .62s cubic-bezier(.22,.8,.22,1);will-change:transform}
+.cmp-dial .zone{cursor:pointer;outline:none}
+.cmp-dial .zone-arc{fill:rgba(184,69,114,0);transition:fill .35s ease}
+.cmp-dial .node-core{fill:#FFFFFF;stroke:var(--plum);stroke-width:1.6;transition:fill .25s ease,stroke .25s ease}
+.cmp-dial .node-t{fill:var(--plum);transition:fill .25s ease}
+.cmp-dial .node-glow{opacity:0;transition:opacity .3s ease}
+.cmp-dial .zone:focus-visible .node-glow{opacity:1}
+.cmp-dial .zone:hover .node-core{stroke:var(--rose)}
+.cmp[data-active="A"] .z-a .zone-arc,.cmp[data-active="B"] .z-b .zone-arc,
+.cmp[data-active="C"] .z-c .zone-arc,.cmp[data-active="D"] .z-d .zone-arc{fill:rgba(184,69,114,.11)}
+.cmp[data-active="A"] .z-a .node-core,.cmp[data-active="B"] .z-b .node-core,
+.cmp[data-active="C"] .z-c .node-core,.cmp[data-active="D"] .z-d .node-core{fill:url(#cgRose);stroke:rgba(255,255,255,.85);stroke-width:2}
+.cmp[data-active="A"] .z-a .node-t,.cmp[data-active="B"] .z-b .node-t,
+.cmp[data-active="C"] .z-c .node-t,.cmp[data-active="D"] .z-d .node-t{fill:#FFFFFF}
+.cmp[data-active="A"] .z-a .node-glow,.cmp[data-active="B"] .z-b .node-glow,
+.cmp[data-active="C"] .z-c .node-glow,.cmp[data-active="D"] .z-d .node-glow{opacity:1}
+/* 포지션 범례 (A~D호) */
+.cmp-legend{width:100%;max-width:1080px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.pos{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:17px 17px 16px;background:#fff;border:1px solid var(--line);
+  transition:border-color .18s,box-shadow .18s,transform .18s,background .18s}
+.pos:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--rose) 0%,var(--plum) 100%)}
+.pos:hover,.pos:focus-visible{border-color:rgba(184,69,114,.55);box-shadow:0 18px 34px -22px rgba(78,39,99,.5);transform:translateY(-2px);outline:none}
+.pos.is-on{border-color:rgba(184,69,114,.52);background:#FFF7FA}
+.pos-top{display:flex;align-items:center;gap:8px}
+.pos-badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 11px;border-radius:999px;
+  background:linear-gradient(135deg,#5C2F76 0%,#4E2763 55%,#B84572 100%);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.pos-deg{margin-left:auto;font-size:12px;font-weight:700;color:var(--rose);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.pos-type{font-family:'Hahm','Pre';font-weight:600;font-size:18px;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
+.pos-ind{font-size:13px;font-weight:600;color:var(--plum)}
+.pos-focus{font-size:13px;line-height:1.62;color:var(--char)}
+.pos-focus b{font-weight:700;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.cmp-dial .needle{transition:none}}
 /* ---------- why ---------- */
 .why{padding:108px 0;background:var(--bg)}
 .why-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:56px;margin-top:56px;align-items:start}
@@ -515,6 +520,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .look-grid.is-single{grid-template-columns:minmax(0,560px);justify-content:center}
 }
 @media (max-width:980px){
+  .cmp-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
   .navlinks{display:none}
   .mnav{display:flex}
   .nav{height:54px}
@@ -553,24 +559,13 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .map-head{margin-top:28px;padding-top:18px;gap:6px 12px}
   .map-title{font-size:21px}
   .map-legend{font-size:12px;gap:2px 12px}
-  .map{margin-top:16px;grid-template-columns:22px minmax(0,1fr);column-gap:8px;row-gap:8px}
-  .map-x{gap:7px;padding:0 1px}
-  .map-x .ax-lab{font-size:12px}
-  .map-x .ax-line{min-width:26px}
-  .map-x .ax-line i{font-size:11px;padding:0 6px}
-  .map-y{min-width:22px;padding:4px 0 2px}
-  .map-y .ay-lab{font-size:11.5px;letter-spacing:.02em}
-  .map-grid{gap:12px}
-  .compass-emblem{width:54px;height:54px;box-shadow:0 0 0 4px var(--bg-alt), 0 12px 22px -12px rgba(78,39,99,.5)}
-  .compass-emblem svg{width:29px;height:29px}
-  .compass-emblem .cmp-word{font-size:6.2px;letter-spacing:.17em}
-  .mq{padding:12px 10px 12px;gap:6px}
-  .mq:nth-of-type(1),.mq:nth-of-type(2){padding:12px 10px 26px}
-  .mq:nth-of-type(3),.mq:nth-of-type(4){padding:26px 10px 12px}
-  .mq-badge{min-height:30px;padding:0 9px;font-size:10.5px}
-  .mq-ind{font-size:15px;line-height:1.32}
-  .mq-focus{font-size:12px;line-height:1.58}
-  .map-note{margin-top:14px;font-size:12.5px;text-align:left}
+  .cmp{margin-top:14px}
+  .cmp-dial{max-width:400px}
+  .cmp-legend{grid-template-columns:1fr;gap:10px;margin-top:18px}
+  .pos{padding:14px 15px 13px;gap:4px}
+  .pos-type{font-size:17px}
+  .pos-focus{font-size:13px}
+  .map-note{margin-top:16px;font-size:12.5px;text-align:left}
   .vs{margin-top:56px;padding-top:30px}
   .vs-grid{grid-template-columns:1fr}
   .vs-col{padding:22px 20px 24px}
@@ -627,7 +622,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
 <header class="site">
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="밀착 명함 홈"><span class="mark">밀</span><b>밀착 명함</b><i>MILCHAK CARD</i></a>
+    <a class="logo" href="#top" aria-label="밀착 명함 홈"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="presentation"><defs><clipPath id="lgL"><rect x="0" y="0" width="30.2" height="64"/></clipPath><clipPath id="lgR"><rect x="33.8" y="0" width="30.2" height="64"/></clipPath></defs><path id="lgM" d="M9.5 54.5V21.5C9.5 14.2 13.7 9.5 21 9.5h2.6L32 24.4l8.4-14.9H43c7.3 0 11.5 4.7 11.5 12v33H43.5V29.4L36.6 42h-9.2l-6.9-12.6v25.1z"/><use href="#lgM" clip-path="url(#lgL)" fill="#160E1F"/><use href="#lgM" clip-path="url(#lgR)" fill="#F2A6BE"/></svg></span><b>밀착 명함</b><i>MILCHAK CARD</i></a>
     <nav class="navlinks" aria-label="쇼룸 아카이브 탭">
       <a class="active" href="#top" data-view="all" aria-current="true">전체</a>
       <a href="#lookbook" data-view="lookbook">룩북 4종</a>
@@ -689,7 +684,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   </div>
 </div>
 
-<!-- ============ DIAGNOSIS · 4방향 고객 나침반 ============ -->
+<!-- ============ DIAGNOSIS · 동그란 원형 4방향 고객 나침반 ============ -->
 <section class="diag" id="diagnosis" data-sec="all-only">
   <div class="wrap">
     <div class="shead">
@@ -701,66 +696,123 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="map-head">
       <div class="map-title">내 업종을 짚어내는 <em>4방향 고객 나침반</em></div>
       <div class="map-legend">
-        <span><b>가로축</b> 고객이 찾아오는 범위</span>
-        <span><b>세로축</b> 고객을 끌어당기는 힘</span>
+        <span class="lg-h"><i aria-hidden="true"></i><b>가로축</b> 고객이 찾아오는 범위</span>
+        <span class="lg-v"><i aria-hidden="true"></i><b>세로축</b> 고객을 끌어당기는 힘</span>
       </div>
     </div>
 
-    <div class="map" role="group" aria-label="내 업종을 짚어내는 4방향 고객 나침반 — 2×2 좌표 도표">
-      <div class="map-x" aria-label="가로축: 동네 상권에서 온라인 확장">
-        <span class="ax-lab">동네 상권</span>
-        <span class="ax-line" aria-hidden="true"><i>↔</i></span>
-        <span class="ax-lab">온라인 확장</span>
-      </div>
-      <div class="map-y" aria-label="세로축: 실력·검증에서 분위기·감성">
-        <span class="ay-lab">실력·검증</span>
-        <span class="ay-line" aria-hidden="true"><i>↕</i></span>
-        <span class="ay-lab">분위기·감성</span>
-      </div>
-      <div class="map-grid">
-        <span class="axis-x" aria-hidden="true"></span>
-        <span class="axis-y" aria-hidden="true"></span>
-        <div class="compass-emblem" aria-hidden="true">
-          <svg viewBox="0 0 64 64" role="presentation">
-            <defs>
-              <linearGradient id="cmpRose" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#F7B9CE"/><stop offset=".55" stop-color="#E580A5"/><stop offset="1" stop-color="#B84572"/>
-              </linearGradient>
-              <linearGradient id="cmpPlum" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stop-color="#3A1B4D"/><stop offset="1" stop-color="#5C2F76"/>
-              </linearGradient>
-            </defs>
-            <circle cx="32" cy="32" r="29.5" fill="#FFF9FC" stroke="#4E2763" stroke-width="1.5"/>
-            <circle cx="32" cy="32" r="24" fill="none" stroke="#B84572" stroke-width="1" stroke-dasharray="1.2 3.4" opacity=".62"/>
-            <path d="M32 3.2v4.6M32 56.2v4.6M3.2 32h4.6M56.2 32h4.6" stroke="#4E2763" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M54 32 32 27.6 32 36.4z" fill="#C4A5E8" opacity=".9"/>
-            <path d="M10 32 32 27.6 32 36.4z" fill="#C4A5E8" opacity=".55"/>
-            <path d="M32 10 37.2 32 26.8 32z" fill="url(#cmpRose)"/>
-            <path d="M32 54 37.2 32 26.8 32z" fill="url(#cmpPlum)"/>
-            <circle cx="32" cy="32" r="2.7" fill="#FFF9FC" stroke="#4E2763" stroke-width="1.5"/>
+    <div class="cmp" data-active="A" role="group" aria-label="내 업종을 짚어내는 4방향 고객 나침반 — 원형 나침반">
+      <div class="cmp-dial">
+          <svg viewBox="0 0 420 420" role="img" aria-label="밀착 명함 4방향 고객 나침반 — 가로축 동네 상권에서 온라인 확장, 세로축 실력·검증에서 분위기·감성. A호 강사·컨설턴트형 45도, B호 뷰티·에스테틱형 315도, C호 커머스·브랜드형 135도, D호 웰니스·스튜디오형 225도">
+      <defs>
+        <radialGradient id="cgBg" cx="50%" cy="34%" r="78%">
+          <stop offset="0" stop-color="#FFFFFF"/><stop offset=".58" stop-color="#FDF7FA"/><stop offset="1" stop-color="#F3E4EE"/>
+        </radialGradient>
+        <linearGradient id="cgRose" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F9BFD3"/><stop offset=".5" stop-color="#E580A5"/><stop offset="1" stop-color="#B84572"/>
+        </linearGradient>
+        <linearGradient id="cgPlum" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5C2F76"/><stop offset="1" stop-color="#3A1B4D"/>
+        </linearGradient>
+        <linearGradient id="cgAxisH" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#B84572"/><stop offset=".5" stop-color="#8E3160"/><stop offset="1" stop-color="#4E2763"/>
+        </linearGradient>
+        <linearGradient id="cgAxisV" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#B84572"/><stop offset=".5" stop-color="#8E3160"/><stop offset="1" stop-color="#4E2763"/>
+        </linearGradient>
+        <filter id="cgShadow" x="-60%" y="-60%" width="220%" height="220%">
+          <feDropShadow dx="0" dy="3" stdDeviation="3.4" flood-color="#4E2763" flood-opacity=".26"/>
+        </filter>
+        <filter id="cgShadowBig" x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#4E2763" flood-opacity=".24"/>
+        </filter>
+      </defs>
+      <circle cx="210" cy="210" r="206" fill="none" stroke="rgba(78,39,99,.16)" stroke-width="1"/>
+      <circle cx="210" cy="210" r="198" fill="url(#cgBg)" stroke="#4E2763" stroke-width="1.8"/>
+      <circle cx="210" cy="210" r="170" fill="none" stroke="rgba(184,69,114,.42)" stroke-width=".9"/>
+      <g aria-hidden="true"><line x1="210" y1="38" x2="210" y2="20" stroke="#B84572" stroke-width="1.5" stroke-linecap="round"/><line x1="225.9" y1="27.7" x2="226.6" y2="20.7" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="241.8" y1="29.8" x2="243" y2="22.9" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="255.8" y1="39" x2="259.2" y2="26.5" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="272.6" y1="38" x2="275" y2="31.5" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="287.3" y1="44.1" x2="290.3" y2="37.8" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="298.5" y1="56.7" x2="305" y2="45.5" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="315" y1="60.1" x2="319" y2="54.4" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="327.6" y1="69.8" x2="332.1" y2="64.5" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="331.6" y1="88.4" x2="344.4" y2="75.6" stroke="#B84572" stroke-width="1.5" stroke-linecap="round"/><line x1="350.2" y1="92.4" x2="355.5" y2="87.9" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="359.9" y1="105" x2="365.6" y2="101" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="363.3" y1="121.5" x2="374.5" y2="115" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="375.9" y1="132.7" x2="382.2" y2="129.7" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="382" y1="147.4" x2="388.5" y2="145" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="381" y1="164.2" x2="393.5" y2="160.8" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="390.2" y1="178.2" x2="397.1" y2="177" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="392.3" y1="194.1" x2="399.3" y2="193.4" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="382" y1="210" x2="400" y2="210" stroke="#B84572" stroke-width="1.5" stroke-linecap="round"/><line x1="392.3" y1="225.9" x2="399.3" y2="226.6" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="390.2" y1="241.8" x2="397.1" y2="243" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="381" y1="255.8" x2="393.5" y2="259.2" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="382" y1="272.6" x2="388.5" y2="275" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="375.9" y1="287.3" x2="382.2" y2="290.3" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="363.3" y1="298.5" x2="374.5" y2="305" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="359.9" y1="315" x2="365.6" y2="319" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="350.2" y1="327.6" x2="355.5" y2="332.1" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="331.6" y1="331.6" x2="344.4" y2="344.4" stroke="#B84572" stroke-width="1.5" stroke-linecap="round"/><line x1="327.6" y1="350.2" x2="332.1" y2="355.5" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="315" y1="359.9" x2="319" y2="365.6" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="298.5" y1="363.3" x2="305" y2="374.5" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="287.3" y1="375.9" x2="290.3" y2="382.2" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="272.6" y1="382" x2="275" y2="388.5" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="255.8" y1="381" x2="259.2" y2="393.5" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="241.8" y1="390.2" x2="243" y2="397.1" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="225.9" y1="392.3" x2="226.6" y2="399.3" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="210" y1="382" x2="210" y2="400" stroke="#B84572" stroke-width="1.5" stroke-linecap="round"/><line x1="194.1" y1="392.3" x2="193.4" y2="399.3" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="178.2" y1="390.2" x2="177" y2="397.1" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="164.2" y1="381" x2="160.8" y2="393.5" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="147.4" y1="382" x2="145" y2="388.5" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="132.7" y1="375.9" x2="129.7" y2="382.2" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="121.5" y1="363.3" x2="115" y2="374.5" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="105" y1="359.9" x2="101" y2="365.6" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="92.4" y1="350.2" x2="87.9" y2="355.5" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="88.4" y1="331.6" x2="75.6" y2="344.4" stroke="#B84572" stroke-width="1.5" stroke-linecap="round"/><line x1="69.8" y1="327.6" x2="64.5" y2="332.1" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="60.1" y1="315" x2="54.4" y2="319" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="56.7" y1="298.5" x2="45.5" y2="305" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="44.1" y1="287.3" x2="37.8" y2="290.3" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="38" y1="272.6" x2="31.5" y2="275" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="39" y1="255.8" x2="26.5" y2="259.2" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="29.8" y1="241.8" x2="22.9" y2="243" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="27.7" y1="225.9" x2="20.7" y2="226.6" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="38" y1="210" x2="20" y2="210" stroke="#B84572" stroke-width="1.5" stroke-linecap="round"/><line x1="27.7" y1="194.1" x2="20.7" y2="193.4" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="29.8" y1="178.2" x2="22.9" y2="177" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="39" y1="164.2" x2="26.5" y2="160.8" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="38" y1="147.4" x2="31.5" y2="145" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="44.1" y1="132.7" x2="37.8" y2="129.7" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="56.7" y1="121.5" x2="45.5" y2="115" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="60.1" y1="105" x2="54.4" y2="101" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="69.8" y1="92.4" x2="64.5" y2="87.9" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="88.4" y1="88.4" x2="75.6" y2="75.6" stroke="#B84572" stroke-width="1.5" stroke-linecap="round"/><line x1="92.4" y1="69.8" x2="87.9" y2="64.5" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="105" y1="60.1" x2="101" y2="54.4" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="121.5" y1="56.7" x2="115" y2="45.5" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="132.7" y1="44.1" x2="129.7" y2="37.8" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="147.4" y1="38" x2="145" y2="31.5" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="164.2" y1="39" x2="160.8" y2="26.5" stroke="rgba(78,39,99,.55)" stroke-width="1.0" stroke-linecap="round"/><line x1="178.2" y1="29.8" x2="177" y2="22.9" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/><line x1="194.1" y1="27.7" x2="193.4" y2="20.7" stroke="rgba(78,39,99,.32)" stroke-width="0.8" stroke-linecap="round"/></g>
+      <g class="zones"><a class="zone z-a" data-zone="A" data-quad-jump="A" href="#lookbook" aria-label="A호 · 강사·컨설턴트형 — 45도, 룩북 보기">
+          <title>A호 · 강사·컨설턴트형 (45°)</title>
+          <path class="zone-arc" d="M210 154A56 56 0 0 1 266 210L378 210A168 168 0 0 0 210 42Z"/>
+          <g class="node" transform="translate(317.5 102.5)">
+            <circle class="node-glow" r="30" fill="none" stroke="#E580A5" stroke-width="1.4"/>
+            <circle class="node-core" r="24" filter="url(#cgShadow)"/>
+            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">A호</text>
+          </g>
+        </a><a class="zone z-c" data-zone="C" data-quad-jump="C" href="#lookbook" aria-label="C호 · 커머스·브랜드형 — 135도, 룩북 보기">
+          <title>C호 · 커머스·브랜드형 (135°)</title>
+          <path class="zone-arc" d="M266 210A56 56 0 0 1 210 266L210 378A168 168 0 0 0 378 210Z"/>
+          <g class="node" transform="translate(317.5 317.5)">
+            <circle class="node-glow" r="30" fill="none" stroke="#E580A5" stroke-width="1.4"/>
+            <circle class="node-core" r="24" filter="url(#cgShadow)"/>
+            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">C호</text>
+          </g>
+        </a><a class="zone z-d" data-zone="D" data-quad-jump="D" href="#lookbook" aria-label="D호 · 웰니스·스튜디오형 — 225도, 룩북 보기">
+          <title>D호 · 웰니스·스튜디오형 (225°)</title>
+          <path class="zone-arc" d="M210 266A56 56 0 0 1 154 210L42 210A168 168 0 0 0 210 378Z"/>
+          <g class="node" transform="translate(102.5 317.5)">
+            <circle class="node-glow" r="30" fill="none" stroke="#E580A5" stroke-width="1.4"/>
+            <circle class="node-core" r="24" filter="url(#cgShadow)"/>
+            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">D호</text>
+          </g>
+        </a><a class="zone z-b" data-zone="B" data-quad-jump="B" href="#lookbook" aria-label="B호 · 뷰티·에스테틱형 — 315도, 룩북 보기">
+          <title>B호 · 뷰티·에스테틱형 (315°)</title>
+          <path class="zone-arc" d="M154 210A56 56 0 0 1 210 154L210 42A168 168 0 0 0 42 210Z"/>
+          <g class="node" transform="translate(102.5 102.5)">
+            <circle class="node-glow" r="30" fill="none" stroke="#E580A5" stroke-width="1.4"/>
+            <circle class="node-core" r="24" filter="url(#cgShadow)"/>
+            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">B호</text>
+          </g>
+        </a></g>
+      <g aria-hidden="true">
+        <line x1="14" y1="210" x2="406" y2="210" stroke="url(#cgAxisH)" stroke-width="1.5"/>
+        <line x1="210" y1="14" x2="210" y2="406" stroke="url(#cgAxisV)" stroke-width="1.5"/>
+        <circle cx="210" cy="12" r="3.4" fill="#B84572" stroke="#FFFFFF" stroke-width="1.2"/>
+        <circle cx="408" cy="210" r="3.4" fill="#4E2763" stroke="#FFFFFF" stroke-width="1.2"/>
+        <circle cx="210" cy="408" r="3.4" fill="#4E2763" stroke="#FFFFFF" stroke-width="1.2"/>
+        <circle cx="12" cy="210" r="3.4" fill="#B84572" stroke="#FFFFFF" stroke-width="1.2"/>
+      </g>
+      <g class="needle" aria-hidden="true">
+        <path d="M210 316 L216.5 210 L203.5 210 Z" fill="url(#cgPlum)"/>
+        <path d="M210 86 L218 210 L202 210 Z" fill="url(#cgRose)"/>
+      </g>
+      <g class="axis-pills" aria-hidden="true"><rect x="160" y="45.5" width="100" height="26" rx="13" fill="#4E2763"/><text x="210" y="58.5" dy=".35em" text-anchor="middle" font-size="13.8" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">실력·검증</text><rect x="160" y="348.5" width="100" height="26" rx="13" fill="#4E2763"/><text x="210" y="361.5" dy=".35em" text-anchor="middle" font-size="13.8" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">분위기·감성</text><rect x="39" y="197" width="94" height="26" rx="13" fill="#B84572"/><text x="86" y="210" dy=".35em" text-anchor="middle" font-size="13.4" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">동네 상권</text><rect x="287" y="197" width="94" height="26" rx="13" fill="#B84572"/><text x="334" y="210" dy=".35em" text-anchor="middle" font-size="13.4" font-weight="700" fill="#FFFFFF" letter-spacing="-.01em">온라인 확장</text></g>
+      <g class="cmp-core" aria-hidden="true">
+        <circle cx="210" cy="210" r="58" fill="none" stroke="rgba(184,69,114,.30)" stroke-width="1"/>
+        <circle cx="210" cy="210" r="50" fill="#FFFFFF" stroke="#4E2763" stroke-width="1.8" filter="url(#cgShadowBig)"/>
+        <path d="M210 188 L204.4 202 L215.6 202 Z" fill="#E580A5"/>
+        <path d="M210 216 L204.4 202 L215.6 202 Z" fill="#4E2763"/>
+        <text x="210" y="237" text-anchor="middle" font-size="14.6" font-weight="700" letter-spacing="1.15" fill="#4E2763">MILCHAK</text>
+      </g>
+      <g class="deg-labels" aria-hidden="true"><text x="361.3" y="58.7" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#B84572" letter-spacing=".02em">45°</text><text x="361.3" y="361.3" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#B84572" letter-spacing=".02em">135°</text><text x="58.7" y="361.3" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#B84572" letter-spacing=".02em">225°</text><text x="58.7" y="58.7" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#B84572" letter-spacing=".02em">315°</text></g>
           </svg>
-          <span class="cmp-word">MILCHAK</span>
         </div>
-        <article class="mq" data-quad="B">
-          <a class="mq-badge" href="#lookbook" data-quad-jump="B" aria-label="B호 뷰티·에스테틱형 룩북 보기">B호 · 뷰티·에스테틱형</a>
-          <div class="mq-ind">뷰티 · 시술 · 학원</div>
-          <p class="mq-focus"><b>후기·경력 숫자·예약 버튼</b> 중심 설계</p>
-        </article>
-        <article class="mq" data-quad="A">
-          <a class="mq-badge" href="#lookbook" data-quad-jump="A" aria-label="A호 강사·컨설턴트형 룩북 보기">A호 · 강사·컨설턴트형</a>
-          <div class="mq-ind">강사 · 컨설턴트 · <span class="nw">1인 대표</span></div>
-          <p class="mq-focus"><b>출강 이력·저서·제안서·섭외 문의</b> 중심 설계</p>
-        </article>
-        <article class="mq" data-quad="D">
-          <a class="mq-badge" href="#lookbook" data-quad-jump="D" aria-label="D호 웰니스·스튜디오형 룩북 보기">D호 · 웰니스·스튜디오형</a>
-          <div class="mq-ind">카페 · 식당 · 옷가게</div>
-          <p class="mq-focus"><b>지도 길찾기·대표 메뉴/신상·카톡 문의</b> 중심 설계</p>
-        </article>
-        <article class="mq" data-quad="C">
-          <a class="mq-badge" href="#lookbook" data-quad-jump="C" aria-label="C호 커머스·브랜드형 룩북 보기">C호 · 커머스·브랜드형</a>
-          <div class="mq-ind">브랜드 · 커머스</div>
-          <p class="mq-focus"><b>브랜드 스토리·룩북·구매 링크</b> 중심 설계</p>
-        </article>
+
+      <div class="cmp-legend" aria-label="4방향 포지션 A~D호 안내">
+        <a class="pos" href="#lookbook" data-quad-jump="A" data-quad="A">
+          <span class="pos-top"><span class="pos-badge">A호</span><span class="pos-deg">45°</span></span>
+          <span class="pos-type">강사·컨설턴트형</span>
+          <span class="pos-ind">강사 · 컨설턴트 · 1인 대표</span>
+          <span class="pos-focus"><b>출강 이력·저서·제안서·섭외 문의</b> <span class="nw">중심 설계</span></span>
+        </a>
+        <a class="pos" href="#lookbook" data-quad-jump="B" data-quad="B">
+          <span class="pos-top"><span class="pos-badge">B호</span><span class="pos-deg">315°</span></span>
+          <span class="pos-type">뷰티·에스테틱형</span>
+          <span class="pos-ind">뷰티 · 시술 · 학원</span>
+          <span class="pos-focus"><b>후기·경력 숫자·예약 버튼</b> <span class="nw">중심 설계</span></span>
+        </a>
+        <a class="pos" href="#lookbook" data-quad-jump="C" data-quad="C">
+          <span class="pos-top"><span class="pos-badge">C호</span><span class="pos-deg">135°</span></span>
+          <span class="pos-type">커머스·브랜드형</span>
+          <span class="pos-ind">브랜드 · 커머스</span>
+          <span class="pos-focus"><b>브랜드 스토리·룩북·구매 링크</b> <span class="nw">중심 설계</span></span>
+        </a>
+        <a class="pos" href="#lookbook" data-quad-jump="D" data-quad="D">
+          <span class="pos-top"><span class="pos-badge">D호</span><span class="pos-deg">225°</span></span>
+          <span class="pos-type">웰니스·스튜디오형</span>
+          <span class="pos-ind">카페 · 식당 · 옷가게</span>
+          <span class="pos-focus"><b>지도 길찾기·대표 메뉴/신상·카톡 문의</b> <span class="nw">중심 설계</span></span>
+        </a>
       </div>
     </div>
 
@@ -1480,6 +1532,35 @@ var CB_QA = {
   });
 
   applyView('all', { scroll: false });
+})();
+</script>
+
+<script>
+/* =========================================================
+   원형 고객 나침반 — 포지션(다이얼 노드·범례)에 호버/포커스하면
+   바늘이 해당 각도로 부드럽게 회전 + 그 사분면·범례가 켜짐
+   ========================================================= */
+(function () {
+  var cmp = document.querySelector('.cmp');
+  if (!cmp) return;
+  var ANG = { A: 45, B: 315, C: 135, D: 225 };
+  var posCards = Array.prototype.slice.call(document.querySelectorAll('.cmp-legend .pos'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.cmp [data-quad-jump]'));
+  var last = cmp.getAttribute('data-active') || 'A';
+  function activate(k) {
+    if (!ANG[k]) return;
+    cmp.setAttribute('data-active', k);
+    cmp.style.setProperty('--na', ANG[k] + 'deg');
+    posCards.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-quad') === k); });
+  }
+  links.forEach(function (a) {
+    var k = a.getAttribute('data-quad-jump');
+    a.addEventListener('pointerenter', function () { last = k; activate(k); });
+    a.addEventListener('pointerleave', function () { if (document.activeElement !== a) activate(last); });
+    a.addEventListener('focus', function () { last = k; activate(k); });
+    a.addEventListener('blur', function () { activate(last); });
+  });
+  activate(last);
 })();
 </script>
 
