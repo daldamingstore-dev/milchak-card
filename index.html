@@ -652,6 +652,9 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   font-size:12px;font-weight:600;letter-spacing:-.005em;line-height:1.2;color:#F1E6FA;white-space:nowrap}
 .hero .flag i{display:block;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#F4A2BF,#E580A5);flex:0 0 6px;box-shadow:0 0 0 3px rgba(229,128,165,.18)}
 .hero .flag b{font-weight:700;color:#FFC7DC}
+.hero .oneship{margin-top:9px;font-size:12.8px;line-height:1.55;letter-spacing:-.015em;color:rgba(250,246,249,.9);word-break:keep-all}
+.hero .oneship b{font-weight:700;color:#FFC7DC}
+@media (max-width:359px){.hero .oneship{font-size:12px}}
 
 /* ---------- 받으시는 디지털 명함 3종 (컴팩트 클릭 카드 → 시트) ---------- */
 .items{padding:76px 0;background:var(--bg-alt);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
@@ -719,6 +722,35 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .whyc-cta{display:flex;justify-content:center;gap:10px}
   .whyc-cta .btn{width:auto;flex:0 0 auto;padding:16px 26px;font-size:15px}
 }
+
+/* ---------- 고객 고민 → 밀착 해결 박스 (#why-compact) ---------- */
+.psbox{margin:18px auto 0;max-width:900px;border-radius:16px;overflow:hidden;border:1px solid rgba(184,69,114,.26);
+  box-shadow:0 18px 36px -28px rgba(78,39,99,.55);text-align:left}
+.pain-box{padding:13px 16px 12px;border-left:4px solid var(--rose);
+  background:linear-gradient(135deg,#FFFFFF 0%,#FDF5F9 62%,#F7EAF3 100%)}
+.solve-box{padding:13px 16px 14px;border-left:4px solid #7A2447;border-top:1px solid rgba(155,47,98,.42);
+  background:linear-gradient(135deg,#4E2763 0%,#632353 55%,#7A2447 100%)}
+.ps-lab{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.16em;line-height:1}
+.pain-box .ps-lab{color:var(--rose)}
+.solve-box .ps-lab{color:#FFC7DC}
+.ps-lab:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 5px}
+.pain-q{margin-top:7px;font-size:14px;font-weight:700;letter-spacing:-.03em;line-height:1.56;color:var(--ink);word-break:keep-all}
+.solve-lead{margin-top:9px;font-size:12.8px;font-weight:800;letter-spacing:-.035em;line-height:1.52;color:#FFFFFF;word-break:keep-all}
+.solve-lead b{font-weight:800;color:#FFC7DC}
+.solve-q{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);
+  font-size:13.4px;font-weight:600;letter-spacing:-.03em;line-height:1.58;color:#FFFFFF;word-break:keep-all}
+.solve-q b{font-weight:700;color:#FFC7DC}
+/* 맨 하단 제작 신청 CTA — 글로시 로즈핑크 → 버건디 */
+.whyc-cta .btn-gloss{position:relative;overflow:hidden;border-color:rgba(255,255,255,.34);color:#FFFFFF;font-weight:800;letter-spacing:-.015em;
+  text-shadow:0 1px 2px rgba(86,17,47,.55),0 0 1px rgba(86,17,47,.45);
+  background:radial-gradient(120% 92% at 50% -8%,rgba(255,255,255,.5) 0%,rgba(255,255,255,.16) 36%,rgba(255,255,255,0) 62%),linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 52%),linear-gradient(180deg,rgba(74,14,44,0) 46%,rgba(74,14,44,.34) 100%),linear-gradient(135deg,#F5A3BE 0%,#D95F8E 55%,#9B2F62 100%);
+  box-shadow:0 18px 34px -12px rgba(155,47,98,.62),0 6px 14px -8px rgba(155,47,98,.48),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -2px 5px rgba(86,17,47,.28);
+  transition:transform .16s,box-shadow .16s,filter .16s}
+.whyc-cta .btn-gloss:after{content:"";position:absolute;inset:1px 1px auto 1px;height:46%;pointer-events:none;border-radius:2px 2px 50% 50% / 2px 2px 100% 100%;
+  background:linear-gradient(180deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,0) 100%)}
+.whyc-cta .btn-gloss:hover{filter:brightness(1.04) saturate(1.04);color:#FFFFFF;border-color:rgba(255,255,255,.42);transform:translateY(-1px);
+  box-shadow:0 22px 38px -12px rgba(155,47,98,.66),0 8px 16px -8px rgba(155,47,98,.5),inset 0 1px 0 rgba(255,255,255,.82),inset 0 -2px 5px rgba(86,17,47,.26)}
+.whyc-cta .btn-gloss:active{transform:translateY(0) scale(.99)}
 
 /* ---------- 클릭 카드 → 하단 시트 / 중앙 모달 ---------- */
 .sheet-wrap{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center}
@@ -789,6 +821,12 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .rc-no{font-size:20px}
   .rc-t{font-size:14.5px}
   .rc-s{font-size:11.5px}
+  .psbox{margin-top:16px;border-radius:14px}
+  .pain-box{padding:12px 13px 11px}
+  .solve-box{padding:12px 13px 13px}
+  .pain-q{font-size:13.4px}
+  .solve-lead{font-size:12.2px}
+  .solve-q{font-size:12.8px}
   .whyc-cta .btn{padding:14px 8px;font-size:13.5px}
   .items-grid{gap:9px;margin-top:22px}
   .it-card{padding:8px 8px 10px;border-radius:14px}
@@ -807,6 +845,14 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 }
 @media (max-width:400px){.mnav{gap:5px;padding:0 14px 8px}.mnav a{min-height:40px;font-size:13px}}
 @media (max-width:359px){.hero .flag{white-space:normal;font-size:11px;line-height:1.35}.mnav{gap:4px;padding:0 12px 8px}.mnav a{font-size:12.5px}}
+@media (max-width:380px){
+  .pain-box{padding:11px 11px 10px}
+  .solve-box{padding:11px 11px 12px}
+  .pain-q{font-size:12.3px}
+  .solve-lead{font-size:11.3px}
+  .solve-q{font-size:11.8px}
+  .rc-t{font-size:13.6px}
+}
 </style>
 </head>
 <body>
@@ -847,13 +893,15 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
     <p class="flag"><i aria-hidden="true"></i><span><b>종이 인쇄 X</b> · 카톡·링크로 보내는 디지털 명함 3종</span></p>
 
+    <p class="oneship"><b>내 업종</b>을 제대로 설명하고, <b>홍보·문의·예약</b>으로 이어지는 길을 열어 주는 단 하나의 명함.</p>
+
     <p class="sub"><b>7년·1,500명</b> 컨설팅 데이터로<br>업종의 핵심 위치부터 진단해,<br>당신의 고객을 바로 데려오는 구조를 설계합니다.</p>
 
     <section class="stage" aria-label="A~D호 룩북 시안 미리보기">
       <div class="halo" aria-hidden="true"></div>
       <figure class="card cardc"><a href="demo_B.html" aria-label="B호 하린 웹 명함 데모 열기"><img src="img/card_c.jpg" alt="B호 룩북 시안 — 하린 (옵시디언 블랙 × 화이트 타이포) 세로 명함"></a></figure>
       <figure class="card cardb"><a href="demo_A.html" aria-label="A호 김서연 웹 명함 데모 열기"><img src="img/card_b.jpg" alt="A호 룩북 시안 — 김서연 (에디토리얼 화이트) 세로 명함"></a></figure>
-      <figure class="phone"><a href="demo_A.html" aria-label="A호 김서연 웹 명함 데모 열기"><img src="img/web_seoyeon.png" alt="A호 웹 명함 데모 — 김서연 (가상 모델) 뷰티·퍼스널케어 스튜디오 원장"></a></figure>
+      <figure class="phone"><a href="demo_C.html" aria-label="C호 이준호 웹 명함 데모 열기"><img src="img/hero_demo_web_jun.jpg" alt="C호 웹 명함 데모 — 이준호 (가상 모델) 준브랜드컨설팅 대표"></a></figure>
       <div class="stage-cap">LOOKBOOK — A~D호 4종 시안</div>
     </section>
 
@@ -878,8 +926,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="items-grid">
       <button type="button" class="it-card" data-sheet="item" data-no="01" aria-haspopup="dialog" aria-label="01 세로 이미지 명함 (PNG) 실물 크게 보기"
         data-title="세로 이미지 명함 (PNG)" data-line="카톡·인스타·문자로 사진처럼 바로 전송"
-        data-img="img/card_b.jpg" data-alt="세로 이미지 명함 실물 예시 — 김서연 (가상 모델) 뷰티·퍼스널케어 스튜디오 원장">
-        <span class="it-thumb"><img src="img/card_b.jpg" alt="" loading="lazy"></span>
+        data-img="img/card_c.jpg" data-alt="세로 이미지 명함 실물 예시 — 하린 (가상 모델) 브랜드 디렉터 · 옵시디언 블랙">
+        <span class="it-thumb"><img src="img/card_c.jpg" alt="" loading="lazy"></span>
         <span class="it-meta">
           <span class="it-top"><span class="it-no">01</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="it-name">세로 명함</span>
@@ -889,8 +937,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
       <button type="button" class="it-card" data-sheet="item" data-no="02" aria-haspopup="dialog" aria-label="02 1장 프로필 소개서 (PDF·이미지) 실물 크게 보기"
         data-title="1장 프로필 소개서 (PDF·이미지)" data-line="제안 메일 첨부·미팅용 한 장 요약"
-        data-img="img/profile_seoyeon.png" data-alt="1장 프로필 소개서 실물 예시 — 김서연 (가상 모델) 서연 아틀리에 원장 (1920 × 1080)">
-        <span class="it-thumb"><img src="img/profile_seoyeon.png" alt="" loading="lazy"></span>
+        data-img="img/profile_harin.png" data-alt="1장 프로필 소개서 실물 예시 — 하린 (가상 모델) 브랜드 디렉터 (1920 × 1080)">
+        <span class="it-thumb"><img src="img/profile_harin.png" alt="" loading="lazy"></span>
         <span class="it-meta">
           <span class="it-top"><span class="it-no">02</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="it-name">1장 소개서</span>
@@ -900,8 +948,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
       <button type="button" class="it-card" data-sheet="item" data-no="03" aria-haspopup="dialog" aria-label="03 모바일 웹 명함 (전용 링크) 실물 크게 보기"
         data-title="모바일 웹 명함 (전용 링크)" data-line="링크 하나로 연락처 저장·SNS·포트폴리오 연결"
-        data-img="img/web_seoyeon.png" data-alt="모바일 웹 명함 실물 예시 — 김서연 (가상 모델) 뷰티·퍼스널케어 스튜디오 원장">
-        <span class="it-thumb"><img src="img/web_seoyeon.png" alt="" loading="lazy"></span>
+        data-img="img/web_harin.png" data-alt="모바일 웹 명함 실물 예시 — 하린 (가상 모델) 브랜드 디렉터">
+        <span class="it-thumb"><img src="img/web_harin.png" alt="" loading="lazy"></span>
         <span class="it-meta">
           <span class="it-top"><span class="it-no">03</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="it-name">웹 명함</span>
@@ -910,7 +958,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       </button>
     </div>
 
-    <p class="items-hint">위 3종 예시는 가상 모델(김서연 · A호) 기준 한 세트입니다.</p>
+    <p class="items-hint">위 3종 예시는 가상 모델(하린 · B호) 기준 한 세트입니다.</p>
   </div>
 </section>
 
@@ -973,6 +1021,18 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <p>한 줄을 누르면 자세히 볼 수 있어요.</p>
     </div>
 
+    <div class="psbox" role="note">
+      <div class="pain-box">
+        <p class="ps-lab">고객의 고민</p>
+        <p class="pain-q">하는 건 많은데, 한눈에 보여 줄 방법은 없지.<br>예쁘고 비싸게 만든 명함은 가만히 잠자고 있고,<br>나눠 준 명함조차 연락은 안 오고… 도대체 뭐가 문제일까?</p>
+      </div>
+      <div class="solve-box">
+        <p class="ps-lab">밀착 명함의 해결</p>
+        <p class="solve-lead"><b>내 업종을 제대로 설명하고</b><br>홍보·문의·예약으로 이어지는 길을 열어 주는 단 하나의 명함.</p>
+        <p class="solve-q">예쁜 틀에 이름만 바꿔 끼우는 명함이 아닙니다.<br>내 업종에 맞는 팔리는 한 줄 · 필수 버튼,<br>예약·문의 동선까지 1:1로 밀착 설계합니다.</p>
+      </div>
+    </div>
+
     <div class="rc-list">
       <button type="button" class="rc-card" data-sheet="reason" data-no="01" aria-haspopup="dialog" aria-label="01 1,500명+ 컨설턴트가 팔리는 한 줄부터 설계 자세히 보기"
         data-title="1,500명+ 컨설턴트가 ‘팔리는 한 줄’부터 설계"
@@ -980,7 +1040,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         data-detail="예쁜 배경이 아니라, 예약을 부르는 첫 문장. 7년 · 1,500명 현장에서 검증한 후킹 문장을 명함 첫 줄에 박아 넣습니다.">
         <span class="rc-no">01</span>
         <span class="rc-txt">
-          <span class="rc-t">1,500명+ 컨설턴트가 <u>‘팔리는 한 줄’</u>부터 설계</span>
+          <span class="rc-t">1,500명+ 컨설턴트가<br><u>‘팔리는 한 줄’</u>부터 설계</span>
           <span class="rc-s">예약을 부르는 첫 문장을 명함 첫 줄에</span>
         </span>
         <span class="it-go" aria-hidden="true">›</span>
@@ -992,7 +1052,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         data-detail="따로 만들면 따로 놉니다. 같은 그리드·같은 톤으로 3종을 한 세트로 설계해, 어디서 만나도 같은 브랜드로 기억됩니다.">
         <span class="rc-no">02</span>
         <span class="rc-txt">
-          <span class="rc-t">세로 명함 · 1장 소개서 · 웹 명함 <u>3종을 한 번에</u> 하이엔드 통일</span>
+          <span class="rc-t">세로 명함·1장 소개서·웹 명함<br><u>3종을 한 번에</u> 하이엔드 통일</span>
           <span class="rc-s">같은 그리드·같은 톤으로 한 세트</span>
         </span>
         <span class="it-go" aria-hidden="true">›</span>
@@ -1004,7 +1064,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         data-detail="웹 명함은 전용 링크로 계속 열리고, 별도 호스팅 비용이 없습니다. 연락처는 .vcf 1초 저장, 전화·QR까지 명함에서 바로 이어집니다.">
         <span class="rc-no">03</span>
         <span class="rc-txt">
-          <span class="rc-t">유지비 0원 웹 명함 링크 · <u>1초 저장(.vcf)</u>과 예약까지 직결</span>
+          <span class="rc-t">유지비 0원 웹 명함 링크<br><u>1초 저장(.vcf)</u>과 예약까지 직결</span>
           <span class="rc-s">호스팅 비용 0원 · 전화·QR 바로 연결</span>
         </span>
         <span class="it-go" aria-hidden="true">›</span>
@@ -1013,7 +1073,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
     <div class="whyc-cta">
       <a class="btn btn-ghost" href="#lookbook" data-view="lookbook">4종 룩북 보기 →</a>
-      <a class="btn" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">제작 신청 · 99,000원</a>
+      <a class="btn btn-gloss" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">제작 신청 · 99,000원</a>
     </div>
   </div>
 </section>

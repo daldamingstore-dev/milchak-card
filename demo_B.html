@@ -11,65 +11,60 @@
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-:root{--page:#050506;--bg:#0A0A0C;--ink:#F0F2F5;--sub:#D2D6DC;--muted:#9CA2AB;--acc:#E5E7EB}
+:root{--page:#050506;--bg:#0A0A0C;--ink:#F0F2F5;--sub:#D2D6DC;--muted:#9CA2AB;--line:rgba(255,255,255,.18);--acc:#F0F2F5;--acc-soft:rgba(255,255,255,.06)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{font-family:'Pre',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--page);color:var(--ink);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{font-family:'Pre',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--page);color:var(--ink);line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-ul{list-style:none}
 
 .util{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 18px;background:rgba(10,10,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-size:12px;color:#F0F2F5}
 .util .back{font-weight:700}
 .util .back:hover{color:#fff}
 .util .tag{letter-spacing:.06em;color:rgba(255,255,255,.56)}
 .shell{width:100%;max-width:430px;margin:0 auto;background:var(--bg);min-height:calc(100vh - 48px);box-shadow:0 0 0 1px rgba(255,255,255,.10),0 30px 80px rgba(0,0,0,.5)}
+.shell{display:flex;flex-direction:column}
+.card{display:flex;flex-direction:column;flex:1 1 auto}
 
-.hero{display:grid;grid-template-columns:47% 53%;height:400px;background:#0A0A0C;overflow:hidden}
-.hero .left{padding:30px 0 0 18px;min-width:0}
-.lab1{font-weight:500;font-size:9px;letter-spacing:.4em;color:#9CA2AB}
-.name{margin-top:14px;font-family:'Hahm';font-weight:600;font-size:32px;line-height:1.14;letter-spacing:.14em;color:#F2F4F7}
-.latin{margin-top:6px;font-size:9px;letter-spacing:.4em;color:#C3C8D0}
-.phil{margin-top:24px;font-family:'Hahm';font-weight:600;font-size:14px;line-height:1.9;letter-spacing:.01em;color:#D2D6DC}
-.hair{height:1px;margin-top:22px;background:linear-gradient(90deg,#9AA0A8 0%,rgba(154,160,168,.12) 100%)}
+.hero{display:grid;grid-template-columns:45% 55%;height:178px;background:var(--bg);overflow:hidden;border-bottom:1px solid rgba(255,255,255,.10)}
+.hero .left{padding:24px 0 0 20px;min-width:0}
+.lab1{font-weight:600;font-size:8.5px;letter-spacing:.36em;color:#9CA2AB}
+.name{margin-top:12px;font-family:'Hahm';font-weight:600;font-size:29px;line-height:1.12;letter-spacing:.14em;color:#F2F4F7}
+.latin{margin-top:5px;font-size:8.5px;letter-spacing:.36em;color:#C3C8D0}
+.phil{margin-top:18px;font-family:'Hahm';font-weight:600;font-size:13.5px;line-height:1.8;letter-spacing:.01em;color:#D2D6DC}
 .hero .photo{overflow:hidden;background:#17181B;border-left:1px solid rgba(255,255,255,.07)}
 .hero .photo img{width:100%;height:100%;object-fit:cover;object-position:56% 0%}
 
-.body{padding:0 22px}
-.lab{margin-top:26px;font-weight:500;font-size:10px;letter-spacing:.34em;color:#9CA2AB}
-.brands{margin-top:8px}
-.brow{padding:11px 0;border-top:1px solid rgba(255,255,255,.09)}
-.brow:last-child{border-bottom:1px solid rgba(255,255,255,.09)}
-.bn{font-weight:500;font-size:13px;letter-spacing:.13em;color:#EDEFF2}
-.bd{margin-top:4px;font-size:11px;letter-spacing:.03em;color:#9CA2AB}
-.contact{display:flex;flex-direction:column;margin-top:8px}
-.contact div{display:flex;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.09)}
-.contact div:last-child{border-bottom:1px solid rgba(255,255,255,.09)}
-.contact dt{flex:0 0 54px;font-weight:500;font-size:9.5px;letter-spacing:.22em;color:#9CA2AB}
-.contact dd{font-size:13px;color:#D2D6DC}
+.acts{padding:16px 20px 0}
+.save{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:47px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:#0A0A0C;font-size:14px;font-weight:800;letter-spacing:.005em}
+.save em{font-style:normal;font-weight:600;font-size:11.5px;opacity:.66;letter-spacing:.04em}
+.save svg{width:16px;height:16px;flex:0 0 16px;stroke:#0A0A0C;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.save:active{transform:scale(.99)}
 
-.actions{margin:24px 22px 0;border-top:1px solid rgba(255,255,255,.5)}
-.actions a,.actions button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.5);font-size:13.5px;letter-spacing:.02em;text-align:left;color:#F0F2F5}
-.actions .al b{font-weight:700;font-size:9.5px;letter-spacing:.2em;color:#9CA2AB;margin-right:10px}
-.actions .ar{font-weight:500;font-size:13px;color:#E5E7EB}
-.actions a:hover,.actions button:hover{color:#fff}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+.qi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-align:center}
+.qi .ic{display:block;width:19px;height:19px;stroke:#F0F2F5;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qi b{font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.2;white-space:nowrap}
+.qi b .ar{font-weight:700;color:#FFC7DC;margin-left:2px}
+.qi i{font-style:normal;font-size:9px;color:var(--muted);line-height:1.2;letter-spacing:.01em;white-space:nowrap}
+.qi:active{transform:scale(.99)}
 
-.qrow{display:flex;justify-content:space-between;align-items:flex-end;padding:26px 22px 0}
-.qrow .foot{font-weight:500;font-size:8.5px;letter-spacing:.28em;color:#7C8189;padding-bottom:4px}
-.qr{text-align:center}
-.qr img{width:74px;height:74px;background:#fff;padding:3px}
-.qr span{display:block;margin-top:6px;font-weight:500;font-size:8px;letter-spacing:.3em;color:#7C8189}
-.cap{padding:24px 22px 20px;text-align:center;font-size:10px;letter-spacing:.04em;color:#7C8189}
-.cap b{font-weight:500;letter-spacing:.08em}
+.links{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 8px 0 14px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left;font-size:13.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);transition:border-color .15s,transform .15s}
+.lnk:active{transform:scale(.995)}
+.lnk .ar{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--acc);color:#0A0A0C;font-size:13px;font-weight:800;font-style:normal;line-height:1}
+.lnk.alt{background:rgba(255,255,255,.09)}
+.lnk.cta{border-color:rgba(255,255,255,.62);color:#fff}
 
-.after{max-width:430px;margin:0 auto;padding:16px 18px 36px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.66)}
+.cap{margin:auto 20px 18px;padding-top:20px;text-align:center;font-size:9.5px;letter-spacing:.06em;color:#7C8189}
+.cap b{font-weight:700;letter-spacing:.1em}
+.after{max-width:430px;margin:0 auto;padding:14px 18px 34px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.66)}
 .after a{border-bottom:1px solid rgba(255,255,255,.3);padding:4px 0}
-.after a:hover{color:#fff;border-color:#fff}
-@media(max-width:480px){
-  .shell{max-width:none;box-shadow:none}
-  .after{max-width:none}
-}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;max-width:calc(100% - 32px);transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  padding:10px 15px;border-radius:999px;background:#F0F2F5;color:#0A0A0C;font-size:12px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 16px 30px -12px rgba(0,0,0,.6);transition:opacity .18s,transform .18s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){.shell{max-width:none;box-shadow:none}.after{max-width:none}}
 </style>
 </head>
 <body>
@@ -80,44 +75,48 @@ ul{list-style:none}
 </div>
 
 <div class="shell">
-  <article>
+  <article class="card">
     <header class="hero">
       <div class="left">
         <div class="lab1">BRAND DIRECTOR</div>
         <h1 class="name">하린</h1>
         <div class="latin">HARIN STUDIO</div>
         <p class="phil">브랜드는 취향이 아니라,<br>태도입니다.</p>
-        <div class="hair"></div>
       </div>
       <div class="photo"><img src="img/face_C.jpg" alt="하린 가상 모델 프로필"></div>
     </header>
 
-    <div class="body">
-      <h2 class="lab">BRANDS</h2>
-      <div class="brands">
-        <div class="brow"><div class="bn">HARIN OBJECT</div><div class="bd">리빙 오브제 · 2021</div></div>
-        <div class="brow"><div class="bn">HARIN ATELIER</div><div class="bd">향과 공간 · 2023</div></div>
-        <div class="brow"><div class="bn">HARIN PAPER</div><div class="bd">출판 · 굿즈 · 2024</div></div>
+    <div class="acts">
+      <button type="button" id="vcf" class="save">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+        <span>연락처 저장 <em>.vcf</em></span>
+      </button>
+
+      <div class="quick">
+        <button type="button" class="qi" data-sample="카카오톡 1:1 문의">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.8-.8L3 21l1.7-4.7A8 8 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+          <b>카톡 1:1 <span class="ar">→</span></b><i>문의하기</i>
+        </button>
+        <a class="qi" href="tel:010-0000-0000">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c0 8 7 15 15 15l2-3-4-2-2 2c-3-1-6-4-7-7l2-2-2-4z"/></svg>
+          <b>전화 <span class="ar">→</span></b><i>010-0000-0000</i>
+        </a>
+        <button type="button" class="qi" data-sample="인스타그램 @harin.studio">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          <b>인스타그램 <span class="ar">→</span></b><i>@harin.studio</i>
+        </button>
       </div>
 
-      <h2 class="lab">CONTACT · SNS</h2>
-      <dl class="contact">
-        <div><dt>TEL</dt><dd><a href="tel:010-0000-0000">010-0000-0000</a></dd></div>
-        <div><dt>MAIL</dt><dd><a href="mailto:harin@example.com">harin@example.com</a></dd></div>
-        <div><dt>SNS</dt><dd>@harin.studio</dd></div>
-      </dl>
+      <nav class="links" aria-label="업종별 핵심 버튼">
+        <button type="button" class="lnk" data-sample="포트폴리오·룩북"><span>포트폴리오·룩북</span><i class="ar" aria-hidden="true">→</i></button>
+        <button type="button" class="lnk" data-sample="공식 스토어"><span>공식 스토어</span><i class="ar" aria-hidden="true">→</i></button>
+        <button type="button" class="lnk" data-sample="협업·입점 문의"><span>협업·입점 문의</span><i class="ar" aria-hidden="true">→</i></button>
+        <button type="button" class="lnk" data-sample="브랜드 스토리 블로그"><span>브랜드 스토리 블로그</span><i class="ar" aria-hidden="true">→</i></button>
+        <button type="button" class="lnk alt" data-sample="오시는 길"><span>오시는 길</span><i class="ar" aria-hidden="true">→</i></button>
+        <a class="lnk cta" href="index.html#pricing"><span>이 톤으로 내 명함 만들기</span><i class="ar" aria-hidden="true">→</i></a>
+      </nav>
     </div>
 
-    <nav class="actions" aria-label="연락하기">
-      <a href="mailto:harin@example.com"><span class="al"><b>01</b>이메일 보내기</span><span class="ar">↗</span></a>
-      <a href="tel:010-0000-0000"><span class="al"><b>02</b>전화하기</span><span class="ar">↗</span></a>
-      <button type="button" id="vcf"><span class="al"><b>03</b>연락처 저장 (.vcf)</span><span class="ar">↓</span></button>
-    </nav>
-
-    <div class="qrow">
-      <div class="foot">HARIN STUDIO — SEOUL</div>
-      <div class="qr"><img src="img/qr_B.svg" alt="B호 웹 명함 QR 코드 (가상 예시)"><span>SCAN</span></div>
-    </div>
     <p class="cap"><b>MODEL CASE</b> · 가상 예시 (모두 예시 정보입니다)</p>
   </article>
 </div>
@@ -127,16 +126,33 @@ ul{list-style:none}
   <a href="index.html#pricing">이 톤으로 내 명함 만들기 →</a>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-document.getElementById('vcf').addEventListener('click', function () {
-  var v = ["BEGIN:VCARD","VERSION:3.0","N:하;린;;;","FN:하린","ORG:HARIN STUDIO","TITLE:브랜드 디렉터",
-    "TEL;TYPE=CELL:010-0000-0000","EMAIL:harin@example.com","URL:https://example.com/harin",
-    "NOTE:밀착 명함 B호 데모 — 가상 예시","END:VCARD"].join("\r\n");
-  var a = document.createElement("a");
-  a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
-  a.download = "harin.vcf";
-  document.body.appendChild(a); a.click(); a.remove();
-});
+(function () {
+  var t = document.getElementById('toast'), tm;
+  function showToast(msg) {
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(tm);
+    tm = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sample]'), function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      showToast(el.getAttribute('data-sample') + ' — 가상 예시 링크예요. 실제 제작 시 대표님의 링크로 연결됩니다.');
+    });
+  });
+  document.getElementById('vcf').addEventListener('click', function () {
+    var v = ["BEGIN:VCARD","VERSION:3.0","N:하;린;;;","FN:하린","ORG:HARIN STUDIO","TITLE:브랜드 디렉터",
+      "TEL;TYPE=CELL:010-0000-0000","EMAIL:harin@example.com","URL:https://example.com/harin",
+      "NOTE:밀착 명함 B호 데모 — 가상 예시","END:VCARD"].join("\r\n");
+    var a = document.createElement("a");
+    a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
+    a.download = "harin.vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
 </script>
 </body>
 </html>
