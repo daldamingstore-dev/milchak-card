@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>「밀착 명함」 — 문장을 설계하는 1:1 3종 브랜딩 명함 | 드리밍모먼트</title>
-<meta name="description" content="템플릿은 배경 위에 글자를 얹고, 「밀착 명함」은 문장을 설계합니다. 7년·1,500명+ 마케팅 컨설턴트가 빚는 세로 명함·1장 소개서·웹 명함 3종 브랜딩 명함. 영업일 3~5일 이내 · 수정 1회 · 1:1 문장 첨삭 포함. 디지털 전용(실물 인쇄 미포함).">
+<meta name="description" content="템플릿은 배경 위에 글자를 얹고, 「밀착 명함」은 문장을 설계합니다. 7년·1,500명+ 마케팅 컨설턴트가 빚는 세로 명함·1장 소개서·웹 명함 3종 브랜딩 명함. 영업일 3~5일 이내 · 무료 수정 1회 · 1:1 문장 첨삭 포함. 디지털 전용(실물 인쇄 미포함).">
 <style>
 /* ---------- fonts ---------- */
 @font-face{font-family:'Hahm';src:url('fonts/Hahmlet-600.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -679,6 +679,32 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 .how-card .how-desc b{font-weight:700;color:var(--plum)}
 .howto-hint{margin-top:16px;text-align:center;font-size:12px;line-height:1.6;color:rgba(var(--ink-rgb),.55)}
 
+/* ---------- 밀착 명함을 고르는 이유 (컴팩트 클릭 리스트 → 시트 + CTA 1줄) ---------- */
+.whyc{padding:76px 0 72px;background:var(--bg-alt);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.whyc .shead{max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.whyc .shead h2{font-size:clamp(25px,3vw,36px);margin-top:14px}
+.whyc .shead p{margin-top:8px;font-size:13.5px;line-height:1.7}
+.whyc .shead h2 em{font-style:normal;color:var(--rose)}
+.rc-list{display:flex;flex-direction:column;gap:9px;margin-top:24px;max-width:900px;margin-left:auto;margin-right:auto}
+.rc-card{display:flex;align-items:center;gap:13px;width:100%;min-width:0;padding:15px 15px 15px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;cursor:pointer;
+  box-shadow:0 16px 34px -30px rgba(78,39,99,.5);transition:transform .16s,border-color .16s,box-shadow .16s}
+.rc-card:hover{border-color:rgba(184,69,114,.5);transform:translateY(-1px);box-shadow:0 20px 38px -26px rgba(78,39,99,.55)}
+.rc-card:active{transform:scale(.99)}
+.rc-card:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.rc-no{flex:0 0 auto;font-family:'Hahm','Pre';font-weight:600;font-size:22px;line-height:1;letter-spacing:-.02em;color:var(--rose)}
+.rc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rc-t{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.34;color:var(--ink)}
+.rc-t u{text-decoration:none;color:var(--rose)}
+.rc-s{font-size:12px;line-height:1.45;color:var(--char)}
+.rc-card .it-go{flex:0 0 22px;width:22px;height:22px}
+.rc-card:hover .it-go{background:var(--plum);border-color:var(--plum);color:#fff}
+.whyc-cta{display:grid;grid-template-columns:1fr 1.12fr;gap:9px;margin-top:20px;max-width:900px;margin-left:auto;margin-right:auto}
+.whyc-cta .btn{width:100%;padding:15px 10px;font-size:14.5px}
+@media (min-width:761px){
+  .whyc-cta{display:flex;justify-content:center;gap:10px}
+  .whyc-cta .btn{width:auto;flex:0 0 auto;padding:16px 26px;font-size:15px}
+}
+
 /* ---------- 클릭 카드 → 하단 시트 / 중앙 모달 ---------- */
 .sheet-wrap{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center}
 .sheet-wrap[hidden]{display:none!important}
@@ -719,7 +745,14 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
-  .items,.howto{padding:60px 0}
+  .items,.howto,.whyc{padding:60px 0}
+  .whyc{padding-bottom:56px}
+  .rc-list{gap:8px;margin-top:20px}
+  .rc-card{gap:11px;padding:13px 12px 13px 13px;border-radius:13px}
+  .rc-no{font-size:20px}
+  .rc-t{font-size:14.5px}
+  .rc-s{font-size:11.5px}
+  .whyc-cta .btn{padding:14px 8px;font-size:13.5px}
   .items-grid{gap:9px;margin-top:22px}
   .it-card{padding:8px 8px 10px;border-radius:14px}
   .it-thumb{aspect-ratio:3/4;padding:7px;border-radius:10px}
@@ -797,7 +830,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ 받으시는 디지털 명함 3종 (컴팩트 클릭 카드) ============ -->
-<section class="items" id="items" data-sec="all-only">
+<section class="items" id="items" data-sec="items">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">WHAT YOU GET — DIGITAL 3 PIECES</div>
@@ -808,8 +841,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="items-grid">
       <button type="button" class="it-card" data-sheet="item" data-no="01" aria-haspopup="dialog" aria-label="01 세로 이미지 명함 (PNG) 실물 크게 보기"
         data-title="세로 이미지 명함 (PNG)" data-line="카톡·인스타·문자로 사진처럼 바로 전송"
-        data-img="img/demo_card.jpg" data-alt="세로 이미지 명함 실물 예시 — 박미희 대표 세로 모바일 명함">
-        <span class="it-thumb"><img src="img/demo_card.jpg" alt="" loading="lazy"></span>
+        data-img="img/demo_card_jun.jpg" data-alt="세로 이미지 명함 실물 예시 — 이준호 (가상 모델) 브랜드 전략 컨설턴트">
+        <span class="it-thumb"><img src="img/demo_card_jun.jpg" alt="" loading="lazy"></span>
         <span class="it-meta">
           <span class="it-top"><span class="it-no">01</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="it-name">세로 명함</span>
@@ -819,8 +852,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
       <button type="button" class="it-card" data-sheet="item" data-no="02" aria-haspopup="dialog" aria-label="02 1장 프로필 소개서 (PDF·이미지) 실물 크게 보기"
         data-title="1장 프로필 소개서 (PDF·이미지)" data-line="제안 메일 첨부·미팅용 한 장 요약"
-        data-img="img/demo_profile.jpg" data-alt="1장 프로필 소개서 실물 예시 — 박미희 대표 강사 프로필 (1920 × 1080)">
-        <span class="it-thumb"><img src="img/demo_profile.jpg" alt="" loading="lazy"></span>
+        data-img="img/demo_profile_jun.png" data-alt="1장 프로필 소개서 실물 예시 — 이준호 (가상 모델) 준브랜드컨설팅 대표 (1920 × 1080)">
+        <span class="it-thumb"><img src="img/demo_profile_jun.png" alt="" loading="lazy"></span>
         <span class="it-meta">
           <span class="it-top"><span class="it-no">02</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="it-name">1장 소개서</span>
@@ -840,12 +873,12 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       </button>
     </div>
 
-    <p class="items-hint">웹 명함 예시의 인물·연락처는 가상 모델(이준호) 기준입니다.</p>
+    <p class="items-hint">위 3종 예시는 가상 모델(이준호) 기준 한 세트입니다.</p>
   </div>
 </section>
 
 <!-- ============ 이렇게 진행돼요 (진행 순서 4단계 클릭 카드) ============ -->
-<section class="howto" id="howto" data-sec="all-only">
+<section class="howto" id="howto" data-sec="howto">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">HOW IT WORKS — 진행 순서 4단계</div>
@@ -874,11 +907,11 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       </li>
       <li>
         <button type="button" class="how-card" data-sheet="step" data-no="03" aria-haspopup="dialog" aria-label="03 시안 확인·수정 자세히 보기"
-          data-title="시안 확인·수정" data-line="1차 시안 확인 (무료 수정 2회)"
-          data-detail="첫 시안을 보내드리면 문구와 디테일을 확인해 주세요. 고치실 부분을 한 번에 모아 주시면 무료 수정 2회까지 반영해 드립니다.">
+          data-title="시안 확인·수정" data-line="1차 시안 확인 (무료 수정 1회)"
+          data-detail="첫 시안을 보내드리면 문구와 디테일을 확인해 주세요. 고치실 부분을 한 번에 모아 주시면 무료 수정 1회까지 반영해 드립니다.">
           <span class="how-top"><span class="how-no">03</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="how-title">시안 확인·수정</span>
-          <span class="how-desc">1차 시안 확인 <br class="br-m">(무료 수정 2회)</span>
+          <span class="how-desc">1차 시안 확인 <br class="br-m">(무료 수정 1회)</span>
         </button>
       </li>
       <li>
@@ -894,7 +927,61 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   </div>
 </section>
 
-<div class="statband" aria-label="밀착 명함 핵심 지표">
+<!-- ============ 밀착 명함을 고르는 이유 (컴팩트 클릭 리스트 → 시트 + CTA 1줄) ============ -->
+<section class="whyc" id="why-compact" data-sec="why-compact">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">WHY MILCHAK — 3 REASONS</div>
+      <h2>「밀착 명함」을<br>골라야 하는 이유 <em>3가지</em></h2>
+      <p>한 줄을 누르면 자세히 볼 수 있어요.</p>
+    </div>
+
+    <div class="rc-list">
+      <button type="button" class="rc-card" data-sheet="reason" data-no="01" aria-haspopup="dialog" aria-label="01 1,500명+ 컨설턴트가 팔리는 한 줄부터 설계 자세히 보기"
+        data-title="1,500명+ 컨설턴트가 ‘팔리는 한 줄’부터 설계"
+        data-line="<b>예약을 부르는 첫 문장</b>을 명함 첫 줄에"
+        data-detail="예쁜 배경이 아니라, 예약을 부르는 첫 문장. 7년 · 1,500명 현장에서 검증한 후킹 문장을 명함 첫 줄에 박아 넣습니다.">
+        <span class="rc-no">01</span>
+        <span class="rc-txt">
+          <span class="rc-t">1,500명+ 컨설턴트가 <u>‘팔리는 한 줄’</u>부터 설계</span>
+          <span class="rc-s">예약을 부르는 첫 문장을 명함 첫 줄에</span>
+        </span>
+        <span class="it-go" aria-hidden="true">›</span>
+      </button>
+
+      <button type="button" class="rc-card" data-sheet="reason" data-no="02" aria-haspopup="dialog" aria-label="02 세로 명함 1장 소개서 웹 명함 3종을 한 번에 하이엔드 통일 자세히 보기"
+        data-title="세로 명함 · 1장 소개서 · 웹 명함 3종을 한 번에 하이엔드 통일"
+        data-line="<b>3종을 한 세트</b>로 설계해 어디서 만나도 같은 브랜드"
+        data-detail="따로 만들면 따로 놉니다. 같은 그리드·같은 톤으로 3종을 한 세트로 설계해, 어디서 만나도 같은 브랜드로 기억됩니다.">
+        <span class="rc-no">02</span>
+        <span class="rc-txt">
+          <span class="rc-t">세로 명함 · 1장 소개서 · 웹 명함 <u>3종을 한 번에</u> 하이엔드 통일</span>
+          <span class="rc-s">같은 그리드·같은 톤으로 한 세트</span>
+        </span>
+        <span class="it-go" aria-hidden="true">›</span>
+      </button>
+
+      <button type="button" class="rc-card" data-sheet="reason" data-no="03" aria-haspopup="dialog" aria-label="03 유지비 0원 웹 명함 링크 1초 저장(.vcf)과 예약까지 직결 자세히 보기"
+        data-title="유지비 0원 웹 명함 링크 · 1초 저장(.vcf)과 예약까지 직결"
+        data-line="웹 명함은 <b>전용 링크</b>로 계속 열리고, 별도 <b>호스팅 비용 0원</b>"
+        data-detail="웹 명함은 전용 링크로 계속 열리고, 별도 호스팅 비용이 없습니다. 연락처는 .vcf 1초 저장, 전화·QR까지 명함에서 바로 이어집니다.">
+        <span class="rc-no">03</span>
+        <span class="rc-txt">
+          <span class="rc-t">유지비 0원 웹 명함 링크 · <u>1초 저장(.vcf)</u>과 예약까지 직결</span>
+          <span class="rc-s">호스팅 비용 0원 · 전화·QR 바로 연결</span>
+        </span>
+        <span class="it-go" aria-hidden="true">›</span>
+      </button>
+    </div>
+
+    <div class="whyc-cta">
+      <a class="btn btn-ghost" href="#lookbook" data-view="lookbook">4종 룩북 보기 →</a>
+      <a class="btn" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청 · 99,000원</a>
+    </div>
+  </div>
+</section>
+
+<div class="statband" aria-label="밀착 명함 핵심 지표" data-sec="tab-only">
   <div class="wrap statband-in">
     <div><div class="n">7<span>년</span></div><div class="k">AI·SNS 마케팅 현장</div></div>
     <div><div class="n">1,500<span>명+</span></div><div class="k">누적 컨설팅</div></div>
@@ -904,7 +991,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </div>
 
 <!-- ============ DIAGNOSIS · 동그란 원형 4방향 고객 나침반 ============ -->
-<section class="diag" id="diagnosis" data-sec="all-only">
+<section class="diag" id="diagnosis" data-sec="diagnosis">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">CUSTOMER COMPASS — 4방향 고객 나침반</div>
@@ -1128,7 +1215,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ WHY ============ -->
-<section class="why" id="why" data-sec="all-only">
+<section class="why" id="why" data-sec="why">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">WHY MILCHAK — 03 REASONS</div>
@@ -1374,8 +1461,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       </div>
       <div class="step">
         <div class="no">05</div>
-        <h3>수정 1회 · 최종 전달</h3>
-        <p>문구와 디테일을 한 번에 모아 주시면 <span class="nw">수정 1회</span>를 반영한 뒤, <span class="nw">이미지(PNG) + 웹 명함 링크 + QR 코드</span>로 최종 전달합니다. <span class="nw">실물 종이 명함 인쇄는</span> 포함되지 않습니다.</p>
+        <h3>무료 수정 1회 · 최종 전달</h3>
+        <p>문구와 디테일을 한 번에 모아 주시면 <span class="nw">무료 수정 1회</span>를 반영한 뒤, <span class="nw">이미지(PNG) + 웹 명함 링크 + QR 코드</span>로 최종 전달합니다. <span class="nw">실물 종이 명함 인쇄는</span> 포함되지 않습니다.</p>
         <span class="badge">디지털 전용</span>
       </div>
     </div>
@@ -1392,7 +1479,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ REVIEWS ============ -->
-<section class="reviews" id="reviews" data-sec="all-only">
+<section class="reviews" id="reviews" data-sec="reviews">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">CONSULTING REVIEWS — 1:1 컨설팅 수강 후기</div>
@@ -1431,7 +1518,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="shead">
       <div class="eyebrow">PACKAGE &amp; PRICE</div>
       <h2>필요한 만큼만,<br>한 번 결제로 끝냅니다</h2>
-      <p>모든 패키지에 <b>1:1 문장·컨셉 첨삭 · <span class="nw">수정 1회</span> · <span class="nw">영업일 3~5일 이내</span></b>가 포함됩니다.</p>
+      <p>모든 패키지에 <b>1:1 문장·컨셉 첨삭 · <span class="nw">무료 수정 1회</span> · <span class="nw">영업일 3~5일 이내</span></b>가 포함됩니다.</p>
     </div>
 
     <!-- 오픈 혜택: 1줄씩 체크리스트 -->
@@ -1467,7 +1554,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li>1:1 문장·컨셉 첨삭</li>
           <li>세로 모바일 명함 (PNG)</li>
           <li>1장 소개서 (PNG)</li>
-          <li><span class="nw">수정 1회</span> · <span class="nw">영업일 3~5일 이내</span></li>
+          <li><span class="nw">무료 수정 1회</span> · <span class="nw">영업일 3~5일 이내</span></li>
           <li>디지털 전달 (이미지 + QR)</li>
         </ul>
         <a class="btn btn-ghost btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 패키지 신청하기</a>
@@ -1488,7 +1575,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li>카톡 채널 5분 세팅 가이드</li>
           <li class="ob-item"><span>오픈 혜택 · AI 프로필 사진 보정 1컷 무료</span><span class="oi-p">30,000원 상당</span></li>
           <li class="ob-item"><span>오픈 혜택 · 마케팅 앱 「밀착마케터」 7일 무료 이용권 증정</span><span class="oi-p">약 14,000원 상당</span></li>
-          <li><span class="nw">1:1 문장·컨셉 첨삭 ·</span> <span class="nw">수정 1회 ·</span> <span class="nw">영업일 3~5일 이내</span></li>
+          <li><span class="nw">1:1 문장·컨셉 첨삭 ·</span> <span class="nw">무료 수정 1회 ·</span> <span class="nw">영업일 3~5일 이내</span></li>
         </ul>
         <a class="btn btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청하기</a>
       </div>
@@ -1506,7 +1593,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li class="inc">1:1 소개 문장·이력 컨설팅</li>
           <li>브랜드 컨셉·소개 문장·경력을 1:1로 설계</li>
           <li class="ob-item"><span>프리미엄 전용 · 전자책<br><span class="nw">『1인 대표 AI 비서 실전 워크북』 증정</span></span><span class="oi-p">19,000원 상당</span></li>
-          <li><span class="nw">1:1 문장·컨셉 첨삭 ·</span> <span class="nw">수정 1회 ·</span> <span class="nw">영업일 3~5일 이내</span></li>
+          <li><span class="nw">1:1 문장·컨셉 첨삭 ·</span> <span class="nw">무료 수정 1회 ·</span> <span class="nw">영업일 3~5일 이내</span></li>
         </ul>
         <a class="btn btn-ghost btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 패키지 신청하기</a>
       </div>
@@ -1523,7 +1610,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="common">
       <b>모든 패키지 공통</b>
       <span>1:1 문장·컨셉 첨삭</span>
-      <span>수정 1회</span>
+      <span>무료 수정 1회</span>
       <span>영업일 3~5일 이내</span>
       <span>웹 명함 유지비 0원</span>
       <span>디지털 전용</span>
@@ -1536,7 +1623,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 </section>
 
 <!-- ============ ORDER GUIDE ============ -->
-<section class="final" id="order-form-guide">
+<section class="final" id="order-form-guide" data-sec="tab-only">
   <div class="wrap">
     <div class="box">
       <div class="eyebrow">START — 제작 신청</div>
@@ -1567,7 +1654,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       </div>
 
       <p class="fineprint fp-list" style="margin-top:26px">
-        <span>베이직 69,000원</span><span>스탠다드 99,000원</span><span>프리미엄 199,000원</span><span>영업일 3~5일 이내</span><span>수정 1회</span><span>1:1 문장 첨삭 포함</span><span>디지털 전용(실물 인쇄 미포함)</span>
+        <span>베이직 69,000원</span><span>스탠다드 99,000원</span><span>프리미엄 199,000원</span><span>영업일 3~5일 이내</span><span>무료 수정 1회</span><span>1:1 문장 첨삭 포함</span><span>디지털 전용(실물 인쇄 미포함)</span>
       </p>
     </div>
   </div>
@@ -1623,7 +1710,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <button class="sheet-x" id="sheet-x" type="button" aria-label="닫기">×</button>
     </header>
     <div class="sheet-body" id="sheet-body">
-      <button class="sheet-media" id="sheet-media" type="button" aria-label="이미지를 누르면 실제 크기로 확대" aria-pressed="false"><img id="sheet-img" src="img/demo_card.jpg" alt=""></button>
+      <button class="sheet-media" id="sheet-media" type="button" aria-label="이미지를 누르면 실제 크기로 확대" aria-pressed="false"><img id="sheet-img" src="img/demo_card_jun.jpg" alt=""></button>
       <p class="sheet-line" id="sheet-line"></p>
       <p class="sheet-detail" id="sheet-detail" hidden></p>
       <p class="sheet-tip" id="sheet-tip">이미지를 누르면 실제 크기로 확대됩니다 · 바깥을 누르면 닫혀요</p>
@@ -1642,14 +1729,14 @@ var CB_QA = {
       "베이직 69,000원\n세로 명함 + 1장 소개서 (이미지 2종)",
       "스탠다드 99,000원 (추천)\n세로 명함 + 1장 소개서 + 웹 명함 3종 풀세트",
       "프리미엄 199,000원\n스탠다드 + 1:1 소개 문장·이력 컨설팅",
-      "모든 패키지에 1:1 문장·컨셉 첨삭 · 수정 1회 · 영업일 3~5일 이내가 포함됩니다."
+      "모든 패키지에 1:1 문장·컨셉 첨삭 · 무료 수정 1회 · 영업일 3~5일 이내가 포함됩니다."
     ]
   },
   period: {
     q: "제작 기간 3~5일",
     a: [
       "맞춤 설문지를 작성해 주시면 영업일 3~5일 이내에 세로 명함·1장 소개서·웹 명함 시안을 보내드립니다.",
-      "수정 1회를 반영한 뒤 최종 파일과 웹 명함 링크를 전달드립니다."
+      "무료 수정 1회를 반영한 뒤 최종 파일과 웹 명함 링크를 전달드립니다."
     ]
   },
   photo: {
@@ -1743,14 +1830,23 @@ var CB_QA = {
 <script>
 /* =========================================================
    상단 아카이브 탭 — 전체 / 룩북 4종 / 데모 / 순서 / 가격
-   · 전체: 히어로 + 모든 섹션 펼침 (초기 상태)
-   · 개별 탭: 선택한 섹션만 표시(나머지 탭 섹션·신뢰/후기 숨김, 히어로·신청 안내는 유지) + 해당 섹션 상단으로 스크롤
+   · 전체(메인 다이어트): 히어로 → 받으시는 디지털 명함 3종 → 이렇게 진행돼요 4단계 → 밀착 명함을 고르는 이유 3가지 + CTA 1줄
+   · 룩북 4종 탭: 진단 나침반 + 룩북 4종 / 데모 탭: 데모 3종 / 순서 탭: 5단계 상세 / 가격 탭: 이유 상세 + 후기 + 가격 3종
+     (탭 공통: 핵심 지표 band · 제작 신청 안내)
    · 룩북 4종 안의 A~D호 아카이브 필터(전체 / A호 컨설팅 / B호 뷰티 / C호 커머스 / D호 웰니스)
    · 데모 안의 아카이브 필터(전체 / 세로 명함 / 1장 소개서 / 웹 명함)
    ========================================================= */
 (function () {
   var VIEWS = { lookbook: 1, demo: 1, process: 1, pricing: 1 };
-  var viewTabs = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var VIEW_KINDS = {
+    all: ['items', 'howto', 'why-compact'],
+    lookbook: ['tab-only', 'diagnosis', 'lookbook'],
+    demo: ['tab-only', 'demo'],
+    process: ['tab-only', 'process'],
+    pricing: ['tab-only', 'why', 'reviews', 'pricing']
+  };
+  var allViewEls = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var viewTabs = allViewEls.filter(function (el) { return !!el.closest('header.site'); });
   var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
   var lookCards = Array.prototype.slice.call(document.querySelectorAll('.look-card'));
   var archTabs = Array.prototype.slice.call(document.querySelectorAll('.arch-look .arch-tab'));
@@ -1779,9 +1875,10 @@ var CB_QA = {
       a.classList.toggle('active', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    var kinds = VIEW_KINDS[view] || VIEW_KINDS.all;
     secs.forEach(function (sec) {
       var kind = sec.getAttribute('data-sec');
-      var show = view === 'all' ? true : kind === view;
+      var show = kinds.indexOf(kind) > -1;
       sec.hidden = !show;
       sec.classList.remove('view-in');
     });
@@ -1798,6 +1895,14 @@ var CB_QA = {
   }
 
   viewTabs.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      applyView(a.getAttribute('data-view'));
+    });
+  });
+  /* 메인 CTA 등 헤더 밖 [data-view] 버튼도 같은 뷰 전환 */
+  allViewEls.forEach(function (a) {
+    if (viewTabs.indexOf(a) > -1) return;
     a.addEventListener('click', function (e) {
       e.preventDefault();
       applyView(a.getAttribute('data-view'));
@@ -1943,7 +2048,7 @@ var CB_QA = {
   function openSheet(card) {
     var kind = card.getAttribute('data-sheet');
     lastFocus = document.activeElement;
-    elCat.textContent = kind === 'step' ? '진행 순서 4단계' : '받으시는 디지털 명함 3종';
+    elCat.textContent = kind === 'step' ? '진행 순서 4단계' : (kind === 'reason' ? '밀착 명함을 고르는 이유 3가지' : '받으시는 디지털 명함 3종');
     elNo.textContent = card.getAttribute('data-no') || '';
     elTitle.textContent = card.getAttribute('data-title') || '';
     line.innerHTML = card.getAttribute('data-line') || '';
