@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하린 · HARIN STUDIO — B호 웹 명함 (밀착 명함 데모)</title>
-<meta name="description" content="「밀착 명함」 B호 · 커머스·브랜드형 웹 명함 데모 — 옵시디언 블랙 × 화이트 타이포. 가상 예시입니다.">
+<title>이준호 · 준브랜드컨설팅 — B호 웹 명함 (밀착 명함 데모)</title>
+<meta name="description" content="「밀착 명함」 B호 · 강사·교육형 웹 명함 데모 — 클린 네이비 × 퓨어 화이트. 가상 예시입니다.">
 <style>
 @font-face{font-family:'Hahm';src:url('fonts/Hahmlet-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-:root{--page:#050506;--bg:#0A0A0C;--ink:#F0F2F5;--sub:#D2D6DC;--muted:#9CA2AB;--line:rgba(255,255,255,.18);--acc:#F0F2F5;--acc-soft:rgba(255,255,255,.06)}
+:root{--page:#E9EBEE;--bg:#FFFFFF;--paper:#F5F8FC;--ink:#0E2748;--sub:#3A4761;--muted:#7C8798;--line:#D5DCE6;--acc:#0E2748;--acc-soft:#F1F5FA;--acc-ink:#FFFFFF;--ic:#0E2748;--ar:#0E2748;--ar-bg:#0E2748;--ar-fg:#FFFFFF;--star:#D19A2E;--tip-bg:#0E2748;--tip-ink:#FFFFFF;--bar-bg:rgba(255,255,255,.94);--bar-ink:#0C0D10;--bar-sub:rgba(12,13,16,.52);--bar-line:rgba(12,13,16,.08);--after-ink:rgba(12,13,16,.62);--after-line:rgba(12,13,16,.3);--map-bg:#EDF1F7;--map-block:#FFFFFF;--map-block2:#DCE4F0;--map-road:#FFFFFF;--map-road-line:#C5D0E0;--map-park:#D4E1D7;--map-text:#0E2748;--map-sub:#66748A;--map-pin:#0E2748;--map-pin-ink:#FFFFFF;--map-pin-dot:#FFFFFF}
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{font-family:'Pre',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--page);color:var(--ink);line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
@@ -19,72 +19,112 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-.util{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 18px;background:rgba(10,10,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-size:12px;color:#F0F2F5}
+.util{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 18px;background:var(--bar-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--bar-line);font-size:12px;color:var(--bar-ink)}
 .util .back{font-weight:700}
-.util .back:hover{color:#fff}
-.util .tag{letter-spacing:.06em;color:rgba(255,255,255,.56)}
-.shell{width:100%;max-width:430px;margin:0 auto;background:var(--bg);min-height:calc(100vh - 48px);box-shadow:0 0 0 1px rgba(255,255,255,.10),0 30px 80px rgba(0,0,0,.5)}
-.shell{display:flex;flex-direction:column}
+.util .back:hover{color:var(--ar)}
+.util .tag{letter-spacing:.06em;color:var(--bar-sub)}
+.shell{width:100%;max-width:430px;margin:0 auto;background:var(--bg);min-height:calc(100vh - 48px);box-shadow:0 0 0 1px var(--bar-line),0 30px 80px rgba(0,0,0,.16);display:flex;flex-direction:column}
 .card{display:flex;flex-direction:column;flex:1 1 auto}
 
-.hero{display:grid;grid-template-columns:45% 55%;height:178px;background:var(--bg);overflow:hidden;border-bottom:1px solid rgba(255,255,255,.10)}
-.hero .left{padding:24px 0 0 20px;min-width:0}
-.lab1{font-weight:600;font-size:8.5px;letter-spacing:.36em;color:#9CA2AB}
-.name{margin-top:12px;font-family:'Hahm';font-weight:600;font-size:29px;line-height:1.12;letter-spacing:.14em;color:#F2F4F7}
-.latin{margin-top:5px;font-size:8.5px;letter-spacing:.36em;color:#C3C8D0}
-.phil{margin-top:18px;font-family:'Hahm';font-weight:600;font-size:13.5px;line-height:1.8;letter-spacing:.01em;color:#D2D6DC}
-.hero .photo{overflow:hidden;background:#17181B;border-left:1px solid rgba(255,255,255,.07)}
-.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:56% 0%}
-
-.acts{padding:16px 20px 0}
-.save{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:47px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:#0A0A0C;font-size:14px;font-weight:800;letter-spacing:.005em}
-.save em{font-style:normal;font-weight:600;font-size:11.5px;opacity:.66;letter-spacing:.04em}
-.save svg{width:16px;height:16px;flex:0 0 16px;stroke:#0A0A0C;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acts{padding:14px 20px 0}
+.save{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:47px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);font-size:14px;font-weight:700;letter-spacing:.005em}
+.save em{font-style:normal;font-weight:500;font-size:11.5px;opacity:.82;letter-spacing:.04em}
+.save svg{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .save:active{transform:scale(.99)}
-
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
-.qi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-align:center}
-.qi .ic{display:block;width:19px;height:19px;stroke:#F0F2F5;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--paper);text-align:center}
+.qi .ic{display:block;width:19px;height:19px;stroke:var(--ic);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .qi b{font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.2;white-space:nowrap}
-.qi b .ar{font-weight:700;color:#FFC7DC;margin-left:2px}
+.qi b .ar{font-weight:700;color:var(--ar);margin-left:2px}
 .qi i{font-style:normal;font-size:9px;color:var(--muted);line-height:1.2;letter-spacing:.01em;white-space:nowrap}
 .qi:active{transform:scale(.99)}
-
 .links{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.lnk{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 8px 0 14px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left;font-size:13.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);transition:border-color .15s,transform .15s}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 8px 0 14px;border-radius:11px;border:1px solid var(--line);background:var(--paper);text-align:left;font-size:13.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);transition:border-color .15s,transform .15s}
 .lnk:active{transform:scale(.995)}
-.lnk .ar{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--acc);color:#0A0A0C;font-size:13px;font-weight:800;font-style:normal;line-height:1}
-.lnk.alt{background:rgba(255,255,255,.09)}
-.lnk.cta{border-color:rgba(255,255,255,.62);color:#fff}
+.lnk .ar{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--ar-bg);color:var(--ar-fg);font-size:13px;font-weight:700;font-style:normal;line-height:1}
+.lnk.alt{background:var(--acc-soft)}
 
-.cap{margin:auto 20px 18px;padding-top:20px;text-align:center;font-size:9.5px;letter-spacing:.06em;color:#7C8189}
-.cap b{font-weight:700;letter-spacing:.1em}
-.after{max-width:430px;margin:0 auto;padding:14px 18px 34px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.66)}
-.after a{border-bottom:1px solid rgba(255,255,255,.3);padding:4px 0}
-.toast{position:fixed;left:50%;bottom:22px;z-index:60;max-width:calc(100% - 32px);transform:translate(-50%,14px);opacity:0;pointer-events:none;
-  padding:10px 15px;border-radius:999px;background:#F0F2F5;color:#0A0A0C;font-size:12px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 16px 30px -12px rgba(0,0,0,.6);transition:opacity .18s,transform .18s}
+/* ---- 스크롤 직결 1: 프로그램·가격표 / 메뉴 ---- */
+.blk{padding:26px 20px 0}
+.blk-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;padding-bottom:11px;border-bottom:2px solid var(--acc)}
+.eb{display:block;width:100%;font-size:9.5px;font-weight:800;letter-spacing:.26em;color:var(--muted);margin-bottom:4px}
+.blk-head h2{font-family:'Hahm','Pre',serif;font-weight:600;font-size:20px;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.rsum{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.stars{color:var(--star);letter-spacing:.06em;font-size:12px;line-height:1}
+.plist{list-style:none}
+.plist li{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.pi{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pi b{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.pi span{font-size:11.5px;line-height:1.45;color:var(--muted);letter-spacing:-.01em}
+.pp{flex:0 0 auto;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px}
+.bnote{margin-top:9px;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:.005em}
+
+/* ---- 스크롤 직결 2: 실제 후기 ---- */
+.rcards{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.rcard{padding:12px 14px 11px;border-radius:14px;border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;gap:5px}
+.rcard .stars{font-size:11px;letter-spacing:.1em}
+.rcard p{font-size:13px;font-weight:600;line-height:1.6;letter-spacing:-.02em;color:var(--ink)}
+.rcard .who{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+
+/* ---- 스크롤 직결 3: 오시는 길 ---- */
+.mapcard{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--map-bg);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.mapcard svg{display:block;width:100%;height:auto}
+.addr{margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+.addr-t{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-.02em}
+.addr-t b{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--acc-ink);background:var(--acc);padding:3px 6px;border-radius:5px;margin-top:2px}
+.addr-sub{margin-top:6px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.map-btns{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;margin-top:8px}
+.mbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.mbtn-accent{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.mbtn .ar{font-weight:800}
+.mbtn:active{transform:scale(.99)}
+
+/* ---- 하단 CTA ---- */
+.endcta{padding:28px 20px 24px;margin-top:28px;border-top:1px solid var(--line)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-size:15px;font-weight:800;letter-spacing:-.02em;box-shadow:0 16px 30px -18px rgba(0,0,0,.5)}
+.go .ar{font-size:16px;font-weight:800}
+.endnote{margin-top:12px;text-align:center;font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.endnote b{font-weight:700;letter-spacing:.1em}
+
+.after{max-width:430px;margin:0 auto;padding:14px 18px 34px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:var(--after-ink)}
+.after a{border-bottom:1px solid var(--after-line);padding:4px 0}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;max-width:calc(100% - 32px);transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:10px 15px;border-radius:999px;background:var(--tip-bg);color:var(--tip-ink);font-size:12px;font-weight:600;line-height:1.4;text-align:center;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);transition:opacity .18s,transform .18s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:480px){.shell{max-width:none;box-shadow:none}.after{max-width:none}}
+
+.hero{position:relative;height:102px;background:var(--acc)}
+.hero .mk{position:absolute;top:17px;left:0;width:100%;text-align:center;font-weight:600;font-size:8.5px;letter-spacing:.42em;color:rgba(255,255,255,.68)}
+.hero .ring{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);width:92px;height:92px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1px rgba(14,39,72,.14),0 10px 24px rgba(14,39,72,.12);overflow:hidden;background:#D7DBE0}
+.hero .ring img{width:100%;height:100%;object-fit:cover;object-position:50% 2%}
+.pf{padding:54px 20px 0;text-align:center}
+.pf h1{font-family:'Hahm';font-weight:600;font-size:27px;line-height:1.12;letter-spacing:.08em;color:var(--ink)}
+.pf .latin{margin-top:6px;font-size:8.5px;letter-spacing:.36em;color:var(--muted)}
+.pf .role{margin-top:8px;font-size:11.5px;letter-spacing:.01em;line-height:1.5;color:var(--sub)}
+.pf .hr{width:26px;height:1px;background:var(--line);margin:11px auto 0}
+.pf .tagline{margin-top:9px;font-family:'Hahm';font-weight:600;font-size:15.5px;line-height:1.5;letter-spacing:.005em;color:var(--ink)}
 </style>
 </head>
 <body>
 
 <div class="util">
   <a class="back" href="index.html">← 밀착 명함 쇼룸으로</a>
-  <span class="tag">B호 · 브랜드 / 커머스</span>
+  <span class="tag">B호 · 강사·교육</span>
 </div>
 
 <div class="shell">
   <article class="card">
     <header class="hero">
-      <div class="left">
-        <div class="lab1">BRAND DIRECTOR</div>
-        <h1 class="name">하린</h1>
-        <div class="latin">HARIN STUDIO</div>
-        <p class="phil">브랜드는 취향이 아니라,<br>태도입니다.</p>
-      </div>
-      <div class="photo"><img src="img/face_C.jpg" alt="하린 가상 모델 프로필"></div>
+      <div class="mk">JUN BRAND CONSULTING</div>
+      <div class="ring"><img src="img/face_A.jpg?v=20261222f7" alt="이준호 가상 모델 프로필"></div>
     </header>
+
+    <section class="pf">
+      <h1>이준호</h1>
+      <div class="latin">LEE JUN-HO</div>
+      <p class="role">준브랜드컨설팅 대표 · 강사·교육 · 대학·기업 출강</p>
+      <div class="hr"></div>
+      <p class="tagline">브랜드는 결국, 한 줄의 구조입니다.</p>
+    </section>
 
     <div class="acts">
       <button type="button" id="vcf" class="save">
@@ -101,29 +141,105 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c0 8 7 15 15 15l2-3-4-2-2 2c-3-1-6-4-7-7l2-2-2-4z"/></svg>
           <b>전화 <span class="ar">→</span></b><i>010-0000-0000</i>
         </a>
-        <button type="button" class="qi" data-sample="인스타그램 @harin.studio">
+        <button type="button" class="qi" data-sample="인스타그램 @jun.brand">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-          <b>인스타그램 <span class="ar">→</span></b><i>@harin.studio</i>
+          <b>인스타그램 <span class="ar">→</span></b><i>@jun.brand</i>
         </button>
       </div>
 
-      <nav class="links" aria-label="업종별 핵심 버튼">
-        <button type="button" class="lnk" data-sample="포트폴리오·룩북"><span>포트폴리오·룩북</span><i class="ar" aria-hidden="true">→</i></button>
-        <button type="button" class="lnk" data-sample="공식 스토어"><span>공식 스토어</span><i class="ar" aria-hidden="true">→</i></button>
-        <button type="button" class="lnk" data-sample="협업·입점 문의"><span>협업·입점 문의</span><i class="ar" aria-hidden="true">→</i></button>
-        <button type="button" class="lnk" data-sample="브랜드 스토리 블로그"><span>브랜드 스토리 블로그</span><i class="ar" aria-hidden="true">→</i></button>
-        <button type="button" class="lnk alt" data-sample="오시는 길"><span>오시는 길</span><i class="ar" aria-hidden="true">→</i></button>
-        <a class="lnk cta" href="index.html#pricing"><span>이 톤으로 내 명함 만들기</span><i class="ar" aria-hidden="true">→</i></a>
+      <nav class="links" aria-label="외부 이동 버튼">
+        <button type="button" class="lnk" data-sample="강의·교육 문의"><span>강의·교육 문의</span><i class="ar" aria-hidden="true">→</i></button>
+        <button type="button" class="lnk" data-sample="제안서·프로필 PDF"><span>제안서·프로필 PDF</span><i class="ar" aria-hidden="true">→</i></button>
+        <button type="button" class="lnk" data-sample="출강 후기·현장 스케치"><span>출강 후기·현장 스케치</span><i class="ar" aria-hidden="true">→</i></button>
+        <button type="button" class="lnk alt" data-sample="뉴스레터·블로그"><span>뉴스레터·블로그</span><i class="ar" aria-hidden="true">→</i></button>
       </nav>
     </div>
 
-    <p class="cap"><b>MODEL CASE</b> · 가상 예시 (모두 예시 정보입니다)</p>
+    <!-- 1) 스크롤 직결 · 프로그램 · 가격표 -->
+    <section class="blk" id="price" aria-labelledby="price-h">
+      <div class="blk-head">
+        <span class="eb">PROGRAM · FEE</span>
+        <h2 id="price-h">프로그램 · 가격표</h2>
+      </div>
+      <ul class="plist">
+        <li><div class="pi"><b>기업·기관 출강</b><span>2시간 · 30~100명 실전 강의</span></div><div class="pp">180만원~</div></li>
+        <li><div class="pi"><b>대학·기관 특강</b><span>2시간 · 취·창업 진로 특강</span></div><div class="pp">150만원~</div></li>
+        <li><div class="pi"><b>1:1 대표 컨설팅</b><span>2시간 · 브랜드 한 줄·소개서 점검</span></div><div class="pp">30만원</div></li>
+        <li><div class="pi"><b>4주 팀 코칭</b><span>주 1회 · 실무자 3~5명 피드백</span></div><div class="pp">120만원</div></li>
+        <li><div class="pi"><b>온라인 강의 제작</b><span>사내 교육용 영상·워크시트</span></div><div class="pp">별도 견적</div></li>
+        <li><div class="pi"><b>교재·워크북 세트</b><span>강의 연계 실습 워크북</span></div><div class="pp">19,000원~</div></li>
+      </ul>
+      <p class="bnote">※ 가상 예시 가격표입니다. 일정·규모에 따라 달라집니다.</p>
+    </section>
+
+    <!-- 2) 스크롤 직결 · 실제 후기 -->
+    <section class="blk" id="reviews" aria-labelledby="rev-h">
+      <div class="blk-head">
+        <span class="eb">REVIEWS</span>
+        <h2 id="rev-h">실제 후기</h2>
+        <span class="rsum"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span>· 출강·수강 후기 64개</span></span>
+      </div>
+      <div class="rcards">
+        <div class="rcard"><span class="stars" aria-hidden="true">★★★★★</span><p>“어렵지 않게, 바로 내일 회사에서 써먹을 수 있게 알려 주셨어요.”</p><div class="who">○○기업 HR 담당자 · 2시간 출강</div></div>
+        <div class="rcard"><span class="stars" aria-hidden="true">★★★★★</span><p>“한 줄 정리해 주신 덕분에 소개서 구조가 한 번에 잡혔어요.”</p><div class="who">1:1 컨설팅 참여 대표</div></div>
+        <div class="rcard"><span class="stars" aria-hidden="true">★★★★★</span><p>“학생들이 끝까지 집중했어요. 자료 퀄리티가 정말 좋습니다.”</p><div class="who">○○대학 창업센터 담당자</div></div>
+      </div>
+      <p class="bnote">※ 가상 예시 후기입니다. 실제 제작 시 대표님의 진짜 후기로 채워집니다.</p>
+    </section>
+
+    <!-- 3) 스크롤 직결 · 오시는 길 -->
+    <section class="blk" id="location" aria-labelledby="map-h">
+      <div class="blk-head">
+        <span class="eb">LOCATION</span>
+        <h2 id="map-h">오시는 길</h2>
+      </div>
+      <div class="mapcard">
+<svg viewBox="0 0 360 200" role="img" aria-label="준브랜드컨설팅 오시는 길 약도 — 서울 강남구 테헤란로 152, 8층 · 강남역 2번 출구 도보 5분">
+        <rect width="360" height="200" fill="var(--map-bg)"/>
+        <rect x="14" y="14" width="86" height="54" rx="7" fill="var(--map-block)"/><rect x="22" y="22" width="70" height="5" rx="2.5" fill="var(--map-bg)" opacity=".55"/><rect x="112" y="14" width="96" height="54" rx="7" fill="var(--map-block)"/><rect x="120" y="22" width="80" height="5" rx="2.5" fill="var(--map-bg)" opacity=".55"/><rect x="220" y="14" width="126" height="54" rx="7" fill="var(--map-block2)"/><rect x="228" y="22" width="110" height="5" rx="2.5" fill="var(--map-bg)" opacity=".55"/><rect x="14" y="80" width="86" height="44" rx="7" fill="var(--map-block2)"/><rect x="22" y="88" width="70" height="5" rx="2.5" fill="var(--map-bg)" opacity=".55"/><rect x="112" y="80" width="96" height="44" rx="7" fill="var(--map-park)"/><circle cx="130" cy="98" r="6" fill="var(--map-block)" opacity=".75"/><circle cx="186" cy="108" r="7" fill="var(--map-block)" opacity=".6"/><circle cx="174" cy="100" r="5" fill="var(--map-block)" opacity=".55"/><rect x="220" y="80" width="126" height="44" rx="7" fill="var(--map-block)"/><rect x="228" y="88" width="110" height="5" rx="2.5" fill="var(--map-bg)" opacity=".55"/><rect x="14" y="136" width="86" height="50" rx="7" fill="var(--map-block)"/><rect x="22" y="144" width="70" height="5" rx="2.5" fill="var(--map-bg)" opacity=".55"/><rect x="112" y="136" width="96" height="50" rx="7" fill="var(--map-block2)"/><rect x="120" y="144" width="80" height="5" rx="2.5" fill="var(--map-bg)" opacity=".55"/><rect x="220" y="136" width="126" height="50" rx="7" fill="var(--map-block)"/><rect x="228" y="144" width="110" height="5" rx="2.5" fill="var(--map-bg)" opacity=".55"/>
+        <line x1="0" y1="74" x2="360" y2="74" stroke="var(--map-road)" stroke-width="12"/><line x1="0" y1="130" x2="360" y2="130" stroke="var(--map-road)" stroke-width="12"/><line x1="116" y1="0" x2="116" y2="200" stroke="var(--map-road)" stroke-width="10"/><line x1="212" y1="0" x2="212" y2="200" stroke="var(--map-road)" stroke-width="10"/><line x1="0" y1="74" x2="360" y2="74" stroke="var(--map-road-line)" stroke-width="1" stroke-dasharray="5 6"/><line x1="0" y1="130" x2="360" y2="130" stroke="var(--map-road-line)" stroke-width="1" stroke-dasharray="5 6"/><line x1="116" y1="0" x2="116" y2="200" stroke="var(--map-road-line)" stroke-width="1" stroke-dasharray="5 6"/><line x1="212" y1="0" x2="212" y2="200" stroke="var(--map-road-line)" stroke-width="1" stroke-dasharray="5 6"/>
+        <text x="18" y="77" font-size="7.5" font-weight="700" letter-spacing=".1em" fill="var(--map-sub)">테헤란로</text>
+        <g transform="translate(212 130)">
+          <circle r="7" fill="var(--map-bg)" opacity=".95"/>
+          <circle r="4" fill="var(--map-pin)"/>
+          <text x="8" y="3.5" text-anchor="start" font-size="8.5" font-weight="700" fill="var(--map-text)">강남역 2번 출구</text>
+        </g>
+        <g transform="translate(94 60)">
+          <rect width="82" height="24" rx="12" fill="var(--map-pin)"/>
+          <text x="41.1" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--map-pin-ink)">준브랜드컨설팅</text>
+        </g>
+        <g transform="translate(72 100)">
+          <ellipse cx="0" cy="17" rx="12" ry="4" fill="#000" opacity=".18"/>
+          <path d="M0 18 C-3 9 -13 2 -13 -7 A13 13 0 1 1 13 -7 C13 2 3 9 0 18 Z" fill="var(--map-pin)"/>
+          <circle cx="0" cy="-7" r="4.6" fill="var(--map-pin-dot)"/>
+        </g>
+        <g transform="translate(336 26)">
+          <circle r="11" fill="var(--map-bg)" opacity=".92"/>
+          <path d="M0 -7 L3.2 2.4 L0 .8 L-3.2 2.4 Z" fill="var(--map-sub)"/>
+          <text x="0" y="9" text-anchor="middle" font-size="6.2" font-weight="700" fill="var(--map-sub)">N</text>
+        </g>
+      </svg>
+      </div>
+      <div class="addr">
+        <div class="addr-t"><b>주소</b><span id="addr-text">서울 강남구 테헤란로 152, 8층 (역삼동)</span></div>
+        <div class="addr-sub">강남역 2번 출구 도보 5분 · 방문 시 사전 예약</div>
+      </div>
+      <div class="map-btns">
+        <button type="button" class="mbtn" id="copy-addr">주소 복사</button>
+        <button type="button" class="mbtn mbtn-accent" data-sample="길찾기 (테헤란로)">길찾기 <span class="ar" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <div class="endcta">
+      <a class="go" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 톤으로 내 명함 만들기 <span class="ar" aria-hidden="true">→</span></a>
+      <p class="endnote"><b>MODEL CASE</b> · 가상 예시 (모두 예시 정보입니다)</p>
+    </div>
   </article>
 </div>
 
 <div class="after">
   <a href="index.html#lookbook">← 쇼룸에서 다른 시안 보기</a>
-  <a href="index.html#pricing">이 톤으로 내 명함 만들기 →</a>
+  <a href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 톤으로 내 명함 만들기 →</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -143,13 +259,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       showToast(el.getAttribute('data-sample') + ' — 가상 예시 링크예요. 실제 제작 시 대표님의 링크로 연결됩니다.');
     });
   });
+  var copyBtn = document.getElementById('copy-addr');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var txt = document.getElementById('addr-text').textContent.replace(/\s+/g, ' ').trim();
+    function done() { showToast('주소가 복사됐어요 · ' + txt); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove(); done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  });
   document.getElementById('vcf').addEventListener('click', function () {
-    var v = ["BEGIN:VCARD","VERSION:3.0","N:하;린;;;","FN:하린","ORG:HARIN STUDIO","TITLE:브랜드 디렉터",
-      "TEL;TYPE=CELL:010-0000-0000","EMAIL:harin@example.com","URL:https://example.com/harin",
-      "NOTE:밀착 명함 B호 데모 — 가상 예시","END:VCARD"].join("\r\n");
+    var v = ["BEGIN:VCARD","VERSION:3.0","N:이;준호;;;","FN:이준호","ORG:준브랜드컨설팅","TITLE:강사·교육 대표","TEL;TYPE=CELL:010-0000-0000","EMAIL:jun@example.com","URL:https://example.com/jun","NOTE:밀착 명함 B호 데모 — 가상 예시","END:VCARD"].join("\r\n");
     var a = document.createElement("a");
     a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
-    a.download = "harin.vcf";
+    a.download = "jun.vcf";
     document.body.appendChild(a); a.click(); a.remove();
   });
 })();
