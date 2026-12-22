@@ -76,15 +76,11 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .navlinks a:hover{color:#fff;border-color:rgba(244,162,191,.72);background:rgba(196,165,232,.18)}
 .navlinks a.active{background:linear-gradient(135deg,#C24B7A 0%,#9A3463 45%,#4E2763 100%);color:#fff;font-weight:700;border-color:transparent;
   box-shadow:0 10px 20px -8px rgba(229,128,165,.55), inset 0 1px 0 rgba(255,255,255,.22)}
-.mnav{display:none;gap:6px;padding:0 20px 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent 100%)}
-.mnav::-webkit-scrollbar{display:none}
-.mnav a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;padding:0 12px;border:1.5px solid rgba(196,165,232,.42);border-radius:999px;color:#F3EAFB;white-space:nowrap;line-height:1.2;background:rgba(196,165,232,.12);box-shadow:0 8px 16px -10px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12);transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
+.mnav{display:none;gap:6px;padding:0 16px 8px}
+.mnav a{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;min-height:42px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;padding:0 2px;border:1.5px solid rgba(196,165,232,.42);border-radius:999px;color:#F3EAFB;white-space:nowrap;line-height:1.2;background:rgba(196,165,232,.12);box-shadow:0 8px 16px -10px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12);transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
 .mnav a:hover{color:#fff;border-color:rgba(244,162,191,.8);background:rgba(196,165,232,.2)}
 .mnav a.active{background:linear-gradient(135deg,#C24B7A 0%,#9A3463 45%,#4E2763 100%);color:#fff;font-weight:700;border-color:transparent;
   box-shadow:0 10px 20px -8px rgba(229,128,165,.55), inset 0 1px 0 rgba(255,255,255,.22)}
-.mnav a.k{background:transparent;border-color:rgba(244,162,191,.68);color:#FFD9E6}
-.mnav a.k:hover{background:rgba(244,162,191,.16);color:#fff;border-color:rgba(244,162,191,.88)}
-.mnav a.k svg{width:13px;height:13px;flex:0 0 13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- hero (2안 딥 플럼 블랙 × 라벤더 & 로즈) ---------- */
 .hero{position:relative;overflow:hidden;color:#FAF6F9;
@@ -169,7 +165,7 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .map-note a{font-weight:700;color:var(--rose);border-bottom:1px solid rgba(184,69,114,.4);padding-bottom:2px;white-space:nowrap}
 .map-note a:hover{color:var(--plum);border-color:var(--plum)}
 /* 원형 나침반 다이얼 */
-.cmp{--na:45deg;margin-top:20px;display:flex;flex-direction:column;align-items:center}
+.cmp{--na:315deg;margin-top:20px;display:flex;flex-direction:column;align-items:center}
 .cmp-dial{position:relative;width:100%;max-width:800px;filter:drop-shadow(0 30px 44px rgba(78,39,99,.12))}
 .cmp-dial svg{display:block;width:100%;height:auto;overflow:visible}
 .cmp-dial svg > circle,.cmp-dial svg > g:not(.zones){pointer-events:none}
@@ -285,7 +281,7 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .look-card:hover{box-shadow:0 26px 60px rgba(78,39,99,.14);transform:translateY(-2px)}
 .look-card.reveal{animation:archIn .34s cubic-bezier(.2,.7,.2,1)}
 @keyframes archIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-/* 상단 아카이브 탭(전체·룩북 4종·데모·순서·가격) 뷰 전환 + 룩북 업종 필터 숨김 */
+/* 상단 아카이브 탭(전체·룩북·순서·가격·데모) 뷰 전환 + 룩북 업종 필터 숨김 */
 [hidden]{display:none!important}
 .view-in{animation:viewIn .32s cubic-bezier(.2,.7,.2,1)}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -307,7 +303,26 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .lk-cta .btn{flex:1 1 auto}
 .lk-cta .txt{font-size:12.5px;font-weight:600;color:var(--rose);border-bottom:1px solid rgba(184,69,114,.36);padding:4px 0}
 .lk-cta .txt:hover{color:var(--plum);border-color:var(--plum)}
+.look-card .shot{position:relative}
+.look-card .shot .shot-btn{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.look-card .shot .shot-btn img{width:100%;height:auto;display:block}
+.look-card .shot .shot-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,9,22,0) 60%,rgba(15,9,22,.5) 100%);pointer-events:none}
+.shot-pill{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(15,9,22,.55), inset 0 0 0 1px rgba(78,39,99,.16);transition:transform .16s,background .16s}
+.shot-pill i{font-style:normal;color:var(--rose);font-size:14px;line-height:1}
+.look-card .shot .shot-btn:hover .shot-pill{background:#fff;transform:translateX(-50%) translateY(-1px)}
+.look-card .shot .shot-btn:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
+.lk-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.lk-mi{display:flex;flex-direction:column;gap:5px;min-width:0;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.lk-mi-img{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#F4EDF2;border:1.5px solid var(--line);box-shadow:0 6px 14px -12px rgba(78,39,99,.5)}
+.lk-mi-img img{width:100%;height:100%;object-fit:cover;display:block}
+.lk-mi[data-look-tab="card"] .lk-mi-img img{object-position:50% 20%}
+.lk-mi[data-look-tab="web"] .lk-mi-img img{object-position:50% 10%}
+.lk-mi-t{font-size:11px;font-weight:700;letter-spacing:-.01em;color:var(--plum);white-space:nowrap;padding-left:2px}
+.lk-mi:hover .lk-mi-img{border-color:var(--rose)}
+.lk-mi:hover .lk-mi-t{color:var(--rose)}
+.lk-mi:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .tnote{margin-top:26px;font-size:13px;color:rgba(var(--ink-rgb),.58);line-height:1.75}
+.tnote b{color:var(--ink);font-weight:700}
 
 /* ---------- live demo (1안 아이보리 위) ---------- */
 .demo{padding:108px 0;background:var(--bg)}
@@ -723,6 +738,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 .sheet-x{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:rgba(var(--ink-rgb),.6);font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .sheet-x:hover{background:#FBF4F7;color:var(--ink)}
 .sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 18px 22px}
+.sheet-body.look-mode .sheet-media img{max-height:44dvh}
 .sheet-media{display:flex;width:100%;padding:14px;border-radius:16px;border:1px solid var(--line2);
   background:radial-gradient(120% 90% at 50% 0%, #FBF4F9 0%, #F3E8F1 55%, #E9DAE9 100%);overflow:auto;overscroll-behavior:contain;cursor:zoom-in;align-items:center;justify-content:center}
 .sheet-media img{display:block;max-width:100%;max-height:56dvh;width:auto;height:auto;border-radius:8px;box-shadow:0 18px 34px -18px rgba(36,22,44,.5)}
@@ -733,12 +749,33 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 .sheet-line b{font-weight:700;color:var(--rose)}
 .sheet-detail{margin-top:10px;font-size:13.5px;line-height:1.78;color:var(--char)}
 .sheet-tip{margin-top:12px;text-align:center;font-size:11.5px;line-height:1.6;color:rgba(var(--ink-rgb),.5)}
+/* 룩북 3종 풀세트 시트 */
+.lk-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.lk-tabs[hidden]{display:none!important}
+.lk-tab{min-height:40px;padding:0 4px;border-radius:999px;border:1.5px solid rgba(78,39,99,.28);background:#fff;color:var(--plum);font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.lk-tab.active{background:linear-gradient(135deg,#C24B7A 0%,#A03764 42%,#4E2763 100%);color:#fff;border-color:transparent}
+.lk-cap{margin-top:10px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:rgba(var(--ink-rgb),.6)}
+.lk-cap[hidden]{display:none!important}
+.lk-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.lk-thumbs[hidden]{display:none!important}
+.lk-th{display:flex;flex-direction:column;gap:5px;min-width:0;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.lk-th-img{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;border-radius:9px;overflow:hidden;background:#F4EDF2;border:1.5px solid transparent;box-shadow:0 0 0 1px var(--line2) inset}
+.lk-th-img img{width:100%;height:100%;object-fit:cover;display:block}
+.lk-th[data-lk="card"] .lk-th-img img{object-position:50% 20%}
+.lk-th[data-lk="web"] .lk-th-img img{object-position:50% 10%}
+.lk-th-t{font-size:11px;font-weight:700;color:rgba(var(--ink-rgb),.62);padding-left:2px}
+.lk-th.active .lk-th-img{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.lk-th.active .lk-th-t{color:var(--rose)}
+.sheet-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.sheet-cta[hidden]{display:none!important}
+.sheet-cta .btn{width:100%;padding:13px 8px;font-size:13.5px}
 @media (min-width:761px){
   .sheet-wrap{align-items:center;padding:24px}
   .sheet-panel{max-width:560px;max-height:88vh;border-radius:24px;border-bottom:1px solid rgba(196,165,232,.36);box-shadow:0 30px 90px -22px rgba(15,9,22,.72)}
   .sheet-grab{display:none}
   .sheet-head{padding-top:18px}
   .sheet-media img{max-height:58vh}
+  .sheet-body.look-mode .sheet-media img{max-height:46vh}
   .items-grid,.how-grid{max-width:900px;margin-left:auto;margin-right:auto}
 }
 @media (max-width:980px){
@@ -768,7 +805,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
   .how-card .how-desc{margin-top:4px;font-size:11.5px;line-height:1.5}
   .sheet-title{font-size:19px}
 }
-@media (max-width:359px){.hero .flag{white-space:normal;font-size:11px;line-height:1.35}}
+@media (max-width:400px){.mnav{gap:5px;padding:0 14px 8px}.mnav a{min-height:40px;font-size:13px}}
+@media (max-width:359px){.hero .flag{white-space:normal;font-size:11px;line-height:1.35}.mnav{gap:4px;padding:0 12px 8px}.mnav a{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -778,20 +816,19 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <a class="logo" href="#top" aria-label="밀착 명함 홈"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="presentation"><defs><clipPath id="lgL"><rect x="0" y="0" width="30.2" height="64"/></clipPath><clipPath id="lgR"><rect x="33.8" y="0" width="30.2" height="64"/></clipPath></defs><path id="lgM" d="M9.5 54.5V21.5C9.5 14.2 13.7 9.5 21 9.5h2.6L32 24.4l8.4-14.9H43c7.3 0 11.5 4.7 11.5 12v33H43.5V29.4L36.6 42h-9.2l-6.9-12.6v25.1z"/><use href="#lgM" clip-path="url(#lgL)" fill="#160E1F"/><use href="#lgM" clip-path="url(#lgR)" fill="#F2A6BE"/></svg></span><b>밀착 명함</b><i>MILCHAK CARD</i></a>
     <nav class="navlinks" aria-label="쇼룸 아카이브 탭">
       <a class="active" href="#top" data-view="all" aria-current="true">전체</a>
-      <a href="#lookbook" data-view="lookbook">룩북 4종</a>
-      <a href="#demo" data-view="demo">데모</a>
+      <a href="#lookbook" data-view="lookbook">룩북</a>
       <a href="#process" data-view="process">순서</a>
       <a href="#pricing" data-view="pricing">가격</a>
+      <a href="#demo" data-view="demo">데모</a>
     </nav>
-    <a class="btn btn-sm btn-rose" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청</a>
+    <a class="btn btn-sm btn-rose" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">제작 신청</a>
   </div>
   <nav class="mnav" aria-label="쇼룸 아카이브 탭 (모바일)">
     <a class="active" href="#top" data-view="all" aria-current="true">전체</a>
-    <a href="#lookbook" data-view="lookbook">룩북 4종</a>
-    <a href="#demo" data-view="demo">데모</a>
+    <a href="#lookbook" data-view="lookbook">룩북</a>
     <a href="#process" data-view="process">순서</a>
     <a href="#pricing" data-view="pricing">가격</a>
-    <a class="k" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener" aria-label="1:1 카톡 문의 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.8-.8L3 21l1.7-4.7A8 8 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>1:1 카톡 문의</a>
+    <a href="#demo" data-view="demo">데모</a>
   </nav>
 </header>
 
@@ -814,9 +851,9 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
     <section class="stage" aria-label="A~D호 룩북 시안 미리보기">
       <div class="halo" aria-hidden="true"></div>
-      <figure class="card cardc"><a href="demo_C.html" aria-label="C호 웹 명함 데모 열기"><img src="img/card_c.jpg" alt="C호 룩북 시안 — 옵시디언 × 크롬 실버 세로 명함"></a></figure>
-      <figure class="card cardb"><a href="demo_B.html" aria-label="B호 웹 명함 데모 열기"><img src="img/card_b.jpg" alt="B호 룩북 시안 — 화이트 × 옵시디언 세로 명함"></a></figure>
-      <figure class="phone"><a href="demo_A.html" aria-label="A호 웹 명함 데모 열기"><img src="img/hero_demo_web_jun.jpg" alt="A호 웹 명함 데모 — 이준호 (가상 모델) 브랜드 전략 컨설턴트"></a></figure>
+      <figure class="card cardc"><a href="demo_B.html" aria-label="B호 하린 웹 명함 데모 열기"><img src="img/card_c.jpg" alt="B호 룩북 시안 — 하린 (옵시디언 블랙 × 화이트 타이포) 세로 명함"></a></figure>
+      <figure class="card cardb"><a href="demo_A.html" aria-label="A호 김서연 웹 명함 데모 열기"><img src="img/card_b.jpg" alt="A호 룩북 시안 — 김서연 (에디토리얼 화이트) 세로 명함"></a></figure>
+      <figure class="phone"><a href="demo_A.html" aria-label="A호 김서연 웹 명함 데모 열기"><img src="img/web_seoyeon.png" alt="A호 웹 명함 데모 — 김서연 (가상 모델) 뷰티·퍼스널케어 스튜디오 원장"></a></figure>
       <div class="stage-cap">LOOKBOOK — A~D호 4종 시안</div>
     </section>
 
@@ -824,7 +861,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <a class="btn btn-primary" href="#lookbook">4종 룩북 바로 보기
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="btn btn-ghost-hero" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청 · 문의</a>
+      <a class="btn btn-ghost-hero" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">제작 신청 · 문의</a>
     </div>
   </div>
 </section>
@@ -841,8 +878,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
     <div class="items-grid">
       <button type="button" class="it-card" data-sheet="item" data-no="01" aria-haspopup="dialog" aria-label="01 세로 이미지 명함 (PNG) 실물 크게 보기"
         data-title="세로 이미지 명함 (PNG)" data-line="카톡·인스타·문자로 사진처럼 바로 전송"
-        data-img="img/demo_card_jun.jpg" data-alt="세로 이미지 명함 실물 예시 — 이준호 (가상 모델) 브랜드 전략 컨설턴트">
-        <span class="it-thumb"><img src="img/demo_card_jun.jpg" alt="" loading="lazy"></span>
+        data-img="img/card_b.jpg" data-alt="세로 이미지 명함 실물 예시 — 김서연 (가상 모델) 뷰티·퍼스널케어 스튜디오 원장">
+        <span class="it-thumb"><img src="img/card_b.jpg" alt="" loading="lazy"></span>
         <span class="it-meta">
           <span class="it-top"><span class="it-no">01</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="it-name">세로 명함</span>
@@ -852,8 +889,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
       <button type="button" class="it-card" data-sheet="item" data-no="02" aria-haspopup="dialog" aria-label="02 1장 프로필 소개서 (PDF·이미지) 실물 크게 보기"
         data-title="1장 프로필 소개서 (PDF·이미지)" data-line="제안 메일 첨부·미팅용 한 장 요약"
-        data-img="img/demo_profile_jun.png" data-alt="1장 프로필 소개서 실물 예시 — 이준호 (가상 모델) 준브랜드컨설팅 대표 (1920 × 1080)">
-        <span class="it-thumb"><img src="img/demo_profile_jun.png" alt="" loading="lazy"></span>
+        data-img="img/profile_seoyeon.png" data-alt="1장 프로필 소개서 실물 예시 — 김서연 (가상 모델) 서연 아틀리에 원장 (1920 × 1080)">
+        <span class="it-thumb"><img src="img/profile_seoyeon.png" alt="" loading="lazy"></span>
         <span class="it-meta">
           <span class="it-top"><span class="it-no">02</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="it-name">1장 소개서</span>
@@ -863,8 +900,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
       <button type="button" class="it-card" data-sheet="item" data-no="03" aria-haspopup="dialog" aria-label="03 모바일 웹 명함 (전용 링크) 실물 크게 보기"
         data-title="모바일 웹 명함 (전용 링크)" data-line="링크 하나로 연락처 저장·SNS·포트폴리오 연결"
-        data-img="img/hero_demo_web_jun.jpg" data-alt="모바일 웹 명함 실물 예시 — 이준호 (가상 모델) 브랜드 전략 컨설턴트">
-        <span class="it-thumb"><img src="img/hero_demo_web_jun.jpg" alt="" loading="lazy"></span>
+        data-img="img/web_seoyeon.png" data-alt="모바일 웹 명함 실물 예시 — 김서연 (가상 모델) 뷰티·퍼스널케어 스튜디오 원장">
+        <span class="it-thumb"><img src="img/web_seoyeon.png" alt="" loading="lazy"></span>
         <span class="it-meta">
           <span class="it-top"><span class="it-no">03</span><span class="it-go" aria-hidden="true">›</span></span>
           <span class="it-name">웹 명함</span>
@@ -873,7 +910,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       </button>
     </div>
 
-    <p class="items-hint">위 3종 예시는 가상 모델(이준호) 기준 한 세트입니다.</p>
+    <p class="items-hint">위 3종 예시는 가상 모델(김서연 · A호) 기준 한 세트입니다.</p>
   </div>
 </section>
 
@@ -976,7 +1013,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
     <div class="whyc-cta">
       <a class="btn btn-ghost" href="#lookbook" data-view="lookbook">4종 룩북 보기 →</a>
-      <a class="btn" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청 · 99,000원</a>
+      <a class="btn" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">제작 신청 · 99,000원</a>
     </div>
   </div>
 </section>
@@ -1009,7 +1046,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
     <div class="cmp" data-active="A" role="group" aria-label="내 업종을 짚어내는 4방향 고객 나침반 — 원형 나침반">
       <div class="cmp-dial">
-          <svg viewBox="-110 -38 640 496" role="img" aria-label="밀착 명함 4방향 고객 나침반 — 가로축 동네 상권에서 온라인 확장, 세로축 실력·검증에서 분위기·감성. A호 강사·컨설턴트형 45도, B호 뷰티·에스테틱형 315도, C호 커머스·브랜드형 135도, D호 웰니스·스튜디오형 225도">
+          <svg viewBox="-110 -38 640 496" role="img" aria-label="밀착 명함 4방향 고객 나침반 — 가로축 동네 상권에서 온라인 확장, 세로축 실력·검증에서 분위기·감성. A호 뷰티·퍼스널케어형 315도, B호 브랜드·커머스형 135도, C호 강사·컨설턴트형 45도, D호 로컬·F&B형 225도">
       <defs>
         <radialGradient id="cgBg" cx="50%" cy="33%" r="80%">
           <stop offset="0" stop-color="#FFFFFF"/><stop offset=".52" stop-color="#FDF8FB"/><stop offset="1" stop-color="#F0DFEA"/>
@@ -1106,37 +1143,37 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
         <ellipse cx="296" cy="322" rx="82" ry="30" transform="rotate(-34 296 322)" fill="url(#cgSheen)" opacity=".42"/>
         <path d="M19.3 243.6A193.6 193.6 0 0 1 143.8 28.1" fill="none" stroke="url(#cgGlint)" stroke-width="1.5" stroke-linecap="round"/>
       </g>
-      <g class="zones"><a class="zone z-a" data-zone="A" data-quad-jump="A" href="#lookbook" aria-label="A호 · 강사·컨설턴트형 — 45도, 룩북 보기">
-          <title>A호 · 강사·컨설턴트형 (45°)</title>
+      <g class="zones"><a class="zone z-c" data-zone="C" data-quad-jump="C" href="#lookbook" aria-label="C호 · 강사·컨설턴트형 — 45도, 룩북 보기">
+          <title>C호 · 강사·컨설턴트형 (45°)</title>
           <path class="zone-arc" d="M210 154A56 56 0 0 1 266 210L378 210A168 168 0 0 0 210 42Z"/>
           <g class="node" transform="translate(317.5 102.5)">
             <circle class="node-glow" r="30" fill="none" stroke="#E580A5" stroke-width="1.4"/>
             <circle class="node-core" r="24" filter="url(#cgShadow)"/>
-            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">A호</text>
+            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">C호</text>
           </g>
-        </a><a class="zone z-c" data-zone="C" data-quad-jump="C" href="#lookbook" aria-label="C호 · 커머스·브랜드형 — 135도, 룩북 보기">
-          <title>C호 · 커머스·브랜드형 (135°)</title>
+        </a><a class="zone z-b" data-zone="B" data-quad-jump="B" href="#lookbook" aria-label="B호 · 브랜드·커머스형 — 135도, 룩북 보기">
+          <title>B호 · 브랜드·커머스형 (135°)</title>
           <path class="zone-arc" d="M266 210A56 56 0 0 1 210 266L210 378A168 168 0 0 0 378 210Z"/>
           <g class="node" transform="translate(317.5 317.5)">
             <circle class="node-glow" r="30" fill="none" stroke="#E580A5" stroke-width="1.4"/>
             <circle class="node-core" r="24" filter="url(#cgShadow)"/>
-            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">C호</text>
+            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">B호</text>
           </g>
-        </a><a class="zone z-d" data-zone="D" data-quad-jump="D" href="#lookbook" aria-label="D호 · 웰니스·스튜디오형 — 225도, 룩북 보기">
-          <title>D호 · 웰니스·스튜디오형 (225°)</title>
+        </a><a class="zone z-d" data-zone="D" data-quad-jump="D" href="#lookbook" aria-label="D호 · 로컬·F&amp;B형 — 225도, 룩북 보기">
+          <title>D호 · 로컬·F&amp;B형 (225°)</title>
           <path class="zone-arc" d="M210 266A56 56 0 0 1 154 210L42 210A168 168 0 0 0 210 378Z"/>
           <g class="node" transform="translate(102.5 317.5)">
             <circle class="node-glow" r="30" fill="none" stroke="#E580A5" stroke-width="1.4"/>
             <circle class="node-core" r="24" filter="url(#cgShadow)"/>
             <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">D호</text>
           </g>
-        </a><a class="zone z-b" data-zone="B" data-quad-jump="B" href="#lookbook" aria-label="B호 · 뷰티·에스테틱형 — 315도, 룩북 보기">
-          <title>B호 · 뷰티·에스테틱형 (315°)</title>
+        </a><a class="zone z-a" data-zone="A" data-quad-jump="A" href="#lookbook" aria-label="A호 · 뷰티·퍼스널케어형 — 315도, 룩북 보기">
+          <title>A호 · 뷰티·퍼스널케어형 (315°)</title>
           <path class="zone-arc" d="M154 210A56 56 0 0 1 210 154L210 42A168 168 0 0 0 42 210Z"/>
           <g class="node" transform="translate(102.5 102.5)">
             <circle class="node-glow" r="30" fill="none" stroke="#E580A5" stroke-width="1.4"/>
             <circle class="node-core" r="24" filter="url(#cgShadow)"/>
-            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">B호</text>
+            <text class="node-t" x="0" y="0" dy=".36em" text-anchor="middle" font-size="15" font-weight="700">A호</text>
           </g>
         </a></g>
       <g class="axis-arrows" aria-hidden="true">
@@ -1184,33 +1221,33 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 
       <div class="cmp-legend" aria-label="4방향 포지션 A~D호 안내">
         <a class="pos" href="#lookbook" data-quad-jump="A" data-quad="A">
-          <span class="pos-top"><span class="pos-badge">A호</span><span class="pos-deg">45°</span></span>
+          <span class="pos-top"><span class="pos-badge">A호</span><span class="pos-deg">315°</span></span>
+          <span class="pos-type">뷰티·퍼스널케어형</span>
+          <span class="pos-ind">뷰티 · 퍼스널케어 · 스튜디오</span>
+          <span class="pos-focus"><b>후기·경력 숫자·예약 버튼</b> <span class="nw">중심 설계</span></span>
+        </a>
+        <a class="pos" href="#lookbook" data-quad-jump="B" data-quad="B">
+          <span class="pos-top"><span class="pos-badge">B호</span><span class="pos-deg">135°</span></span>
+          <span class="pos-type">브랜드·커머스형</span>
+          <span class="pos-ind">브랜드 · 커머스 · 크리에이터</span>
+          <span class="pos-focus"><b>브랜드 스토리·룩북·구매 링크</b> <span class="nw">중심 설계</span></span>
+        </a>
+        <a class="pos" href="#lookbook" data-quad-jump="C" data-quad="C">
+          <span class="pos-top"><span class="pos-badge">C호</span><span class="pos-deg">45°</span></span>
           <span class="pos-type">강사·컨설턴트형</span>
           <span class="pos-ind">강사 · 컨설턴트 · 1인 대표</span>
           <span class="pos-focus"><b>출강 이력·저서·제안서·섭외 문의</b> <span class="nw">중심 설계</span></span>
         </a>
-        <a class="pos" href="#lookbook" data-quad-jump="B" data-quad="B">
-          <span class="pos-top"><span class="pos-badge">B호</span><span class="pos-deg">315°</span></span>
-          <span class="pos-type">뷰티·에스테틱형</span>
-          <span class="pos-ind">뷰티 · 시술 · 학원</span>
-          <span class="pos-focus"><b>후기·경력 숫자·예약 버튼</b> <span class="nw">중심 설계</span></span>
-        </a>
-        <a class="pos" href="#lookbook" data-quad-jump="C" data-quad="C">
-          <span class="pos-top"><span class="pos-badge">C호</span><span class="pos-deg">135°</span></span>
-          <span class="pos-type">커머스·브랜드형</span>
-          <span class="pos-ind">브랜드 · 커머스</span>
-          <span class="pos-focus"><b>브랜드 스토리·룩북·구매 링크</b> <span class="nw">중심 설계</span></span>
-        </a>
         <a class="pos" href="#lookbook" data-quad-jump="D" data-quad="D">
           <span class="pos-top"><span class="pos-badge">D호</span><span class="pos-deg">225°</span></span>
-          <span class="pos-type">웰니스·스튜디오형</span>
-          <span class="pos-ind">카페 · 식당 · 옷가게</span>
+          <span class="pos-type">로컬·F&amp;B형</span>
+          <span class="pos-ind">카페 · 로스터리 · 식당</span>
           <span class="pos-focus"><b>지도 길찾기·대표 메뉴/신상·카톡 문의</b> <span class="nw">중심 설계</span></span>
         </a>
       </div>
     </div>
 
-    <p class="map-note">내 업종이 어느 방향인지 헷갈려도 괜찮습니다. <a href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡으로 내 위치 진단받기 →</a></p>
+    <p class="map-note">내 업종이 어느 방향인지 헷갈려도 괜찮습니다. <a href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">1:1 카톡으로 내 위치 진단받기 →</a></p>
   </div>
 </section>
 
@@ -1304,81 +1341,129 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 <section class="look" id="lookbook" data-sec="lookbook">
   <div class="wrap">
     <div class="shead">
-      <div class="eyebrow">LOOKBOOK — 4 TYPES · LIVE WEB CARD</div>
+      <div class="eyebrow">LOOKBOOK — 4 TYPES · 3-PIECE SET</div>
       <h2>업종별 4종, 내 업종에 맞는<br><em>한 세트</em>를 고르세요</h2>
-      <p>A~D호는 사진 틀부터 다릅니다. 카드를 누르면 그 톤 그대로 만든 <b>실제 웹 명함 데모</b>가 바로 열리고, 다시 쇼룸으로 <span class="nw">돌아올 수 있습니다.</span></p>
+      <p>A~D호는 사진 틀부터 다릅니다. 카드를 누르면 그 호수의 <b>세로 명함 · 1장 소개서 · 웹 명함 3종 풀세트</b>가 하단 시트로 한눈에 열리고, 그 톤 그대로 만든 <b>실제 웹 명함 데모</b>도 바로 열 수 있습니다.</p>
     </div>
 
     <div class="arch arch-look" role="group" aria-label="룩북 아카이브 업종 필터">
       <button class="arch-tab active" type="button" data-arch="all" aria-pressed="true">전체</button>
-      <button class="arch-tab" type="button" data-arch="A" aria-pressed="false">A호 컨설팅</button>
-      <button class="arch-tab" type="button" data-arch="B" aria-pressed="false">B호 뷰티</button>
-      <button class="arch-tab" type="button" data-arch="C" aria-pressed="false">C호 커머스</button>
-      <button class="arch-tab" type="button" data-arch="D" aria-pressed="false">D호 웰니스</button>
+      <button class="arch-tab" type="button" data-arch="A" aria-pressed="false">A 뷰티</button>
+      <button class="arch-tab" type="button" data-arch="B" aria-pressed="false">B 브랜딩</button>
+      <button class="arch-tab" type="button" data-arch="C" aria-pressed="false">C 컨설팅</button>
+      <button class="arch-tab" type="button" data-arch="D" aria-pressed="false">D 로스터리</button>
     </div>
 
     <div class="look-grid">
+      <!-- A호 — 김서연 · 에디토리얼 화이트 × 블랙 (메인 대표) -->
       <article class="look-card" data-type="A">
-        <div class="shot"><a href="demo_A.html" aria-label="A호 웹 명함 데모 열기"><img src="img/card_a.jpg" alt="A호 · 강사·컨설턴트형 세로 명함 — 클린 네이비 × 퓨어 화이트"></a></div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-look-open="A" aria-haspopup="dialog" aria-label="A호 김서연 3종 풀세트 (세로 명함·1장 소개서·웹 명함) 크게 보기">
+            <img src="img/card_b.jpg" alt="A호 · 뷰티·퍼스널케어형 세로 명함 — 김서연 (에디토리얼 화이트 × 블랙)" loading="lazy">
+            <span class="shot-pill">3종 풀세트 보기 <i aria-hidden="true">›</i></span>
+          </button>
+        </div>
         <div class="body">
-          <div class="lk-top"><span class="lk-letter">A</span><h3>강사·컨설턴트형</h3><span class="lk-mood">클린 네이비 × 퓨어 화이트</span></div>
+          <div class="lk-top"><span class="lk-letter">A</span><h3>뷰티·퍼스널케어형</h3><span class="lk-mood">에디토리얼 화이트 × 블랙 × 블루</span></div>
+          <div class="lk-for">추천 · <b>뷰티 / 퍼스널케어 / 1인 스튜디오 / 예약제</b></div>
+          <p class="lk-desc">풀블리드 화보와 에디토리얼 화이트, 얇은 블루 포인트 라인. 예약을 부르는 SIGNATURE 3줄과 조용한 여백이 살아 있는 톤입니다.</p>
+          <div class="lk-tags"><i>뷰티</i><i>퍼스널케어</i><i>스튜디오</i><i>예약제</i></div>
+          <div class="lk-model">대표 모델 · 김서연 원장 (가상 예시) · A호</div>
+          <div class="lk-set" aria-label="A호 3종 풀세트 미리보기">
+            <button type="button" class="lk-mi" data-look-open="A" data-look-tab="card" aria-label="A호 세로 명함 크게 보기"><span class="lk-mi-img"><img src="img/card_b.jpg" alt="" loading="lazy"></span><span class="lk-mi-t">세로 명함</span></button>
+            <button type="button" class="lk-mi" data-look-open="A" data-look-tab="profile" aria-label="A호 1장 소개서 크게 보기"><span class="lk-mi-img"><img src="img/profile_seoyeon.png" alt="" loading="lazy"></span><span class="lk-mi-t">1장 소개서</span></button>
+            <button type="button" class="lk-mi" data-look-open="A" data-look-tab="web" aria-label="A호 웹 명함 크게 보기"><span class="lk-mi-img"><img src="img/web_seoyeon.png" alt="" loading="lazy"></span><span class="lk-mi-t">웹 명함</span></button>
+          </div>
+          <div class="lk-cta">
+            <button type="button" class="btn btn-sm" data-look-open="A">3종 풀세트 보기</button>
+            <a class="btn btn-ghost btn-sm" href="demo_A.html">A호 웹 명함 열어보기 →</a>
+            <a class="txt" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- B호 — 하린 · 옵시디언 블랙 × 화이트 타이포 -->
+      <article class="look-card" data-type="B">
+        <div class="shot">
+          <button type="button" class="shot-btn" data-look-open="B" aria-haspopup="dialog" aria-label="B호 하린 3종 풀세트 (세로 명함·1장 소개서·웹 명함) 크게 보기">
+            <img src="img/card_c.jpg" alt="B호 · 브랜드·커머스형 세로 명함 — 하린 (옵시디언 블랙 × 화이트 타이포)" loading="lazy">
+            <span class="shot-pill">3종 풀세트 보기 <i aria-hidden="true">›</i></span>
+          </button>
+        </div>
+        <div class="body">
+          <div class="lk-top"><span class="lk-letter">B</span><h3>브랜드·커머스형</h3><span class="lk-mood">옵시디언 블랙 × 화이트 타이포</span></div>
+          <div class="lk-for">추천 · <b>1인 브랜드 / 커머스 / 크리에이터 / B2B</b></div>
+          <p class="lk-desc">좌우 비대칭 블랙과 화이트 타이포. 브랜드·상품 라인업을 차분하게 나열해 B2B 제안에서 태도가 먼저 읽히는 톤입니다.</p>
+          <div class="lk-tags"><i>브랜드</i><i>커머스</i><i>크리에이터</i><i>B2B</i></div>
+          <div class="lk-model">대표 모델 · 하린 (가상 예시) · B호</div>
+          <div class="lk-set" aria-label="B호 3종 풀세트 미리보기">
+            <button type="button" class="lk-mi" data-look-open="B" data-look-tab="card" aria-label="B호 세로 명함 크게 보기"><span class="lk-mi-img"><img src="img/card_c.jpg" alt="" loading="lazy"></span><span class="lk-mi-t">세로 명함</span></button>
+            <button type="button" class="lk-mi" data-look-open="B" data-look-tab="profile" aria-label="B호 1장 소개서 크게 보기"><span class="lk-mi-img"><img src="img/profile_harin.png" alt="" loading="lazy"></span><span class="lk-mi-t">1장 소개서</span></button>
+            <button type="button" class="lk-mi" data-look-open="B" data-look-tab="web" aria-label="B호 웹 명함 크게 보기"><span class="lk-mi-img"><img src="img/web_harin.png" alt="" loading="lazy"></span><span class="lk-mi-t">웹 명함</span></button>
+          </div>
+          <div class="lk-cta">
+            <button type="button" class="btn btn-sm" data-look-open="B">3종 풀세트 보기</button>
+            <a class="btn btn-ghost btn-sm" href="demo_B.html">B호 웹 명함 열어보기 →</a>
+            <a class="txt" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- C호 — 이준호 · 클린 네이비 × 퓨어 화이트 -->
+      <article class="look-card" data-type="C">
+        <div class="shot">
+          <button type="button" class="shot-btn" data-look-open="C" aria-haspopup="dialog" aria-label="C호 이준호 3종 풀세트 (세로 명함·1장 소개서·웹 명함) 크게 보기">
+            <img src="img/demo_card_jun.jpg" alt="C호 · 강사·컨설턴트형 세로 명함 — 이준호 (클린 네이비 × 퓨어 화이트)" loading="lazy">
+            <span class="shot-pill">3종 풀세트 보기 <i aria-hidden="true">›</i></span>
+          </button>
+        </div>
+        <div class="body">
+          <div class="lk-top"><span class="lk-letter">C</span><h3>강사·컨설턴트형</h3><span class="lk-mood">클린 네이비 × 퓨어 화이트</span></div>
           <div class="lk-for">추천 · <b>컨설턴트 / 강사 / 대학·기업 출강</b></div>
           <p class="lk-desc">가운데 원형 프레임과 클린 네이비로 신뢰를 먼저 <span class="nw">보여 주는 톤.</span> CAREER 3줄과 연락처를 단정하게 정리해 기관·기업 담당자가 한눈에 읽습니다.</p>
           <div class="lk-tags"><i>컨설턴트</i><i>강사</i><i>출강</i><i>B2B</i></div>
-          <div class="lk-model">대표 모델 · 이준호 (가상 예시) · A호</div>
-          <div class="lk-cta">
-            <a class="btn btn-ghost btn-sm" href="demo_A.html">A호 웹 명함 열어보기 →</a>
-            <a class="txt" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
+          <div class="lk-model">대표 모델 · 이준호 (가상 예시) · C호</div>
+          <div class="lk-set" aria-label="C호 3종 풀세트 미리보기">
+            <button type="button" class="lk-mi" data-look-open="C" data-look-tab="card" aria-label="C호 세로 명함 크게 보기"><span class="lk-mi-img"><img src="img/demo_card_jun.jpg" alt="" loading="lazy"></span><span class="lk-mi-t">세로 명함</span></button>
+            <button type="button" class="lk-mi" data-look-open="C" data-look-tab="profile" aria-label="C호 1장 소개서 크게 보기"><span class="lk-mi-img"><img src="img/demo_profile_jun.png" alt="" loading="lazy"></span><span class="lk-mi-t">1장 소개서</span></button>
+            <button type="button" class="lk-mi" data-look-open="C" data-look-tab="web" aria-label="C호 웹 명함 크게 보기"><span class="lk-mi-img"><img src="img/hero_demo_web_jun.jpg" alt="" loading="lazy"></span><span class="lk-mi-t">웹 명함</span></button>
           </div>
-        </div>
-      </article>
-
-      <article class="look-card" data-type="B">
-        <div class="shot"><a href="demo_B.html" aria-label="B호 웹 명함 데모 열기"><img src="img/card_b.jpg" alt="B호 · 뷰티·에스테틱 세로 명함 — 퓨어 화이트 × 옵시디언 × 코발트"></a></div>
-        <div class="body">
-          <div class="lk-top"><span class="lk-letter">B</span><h3>뷰티·에스테틱형</h3><span class="lk-mood">퓨어 화이트 × 옵시디언 × 코발트</span></div>
-          <div class="lk-for">추천 · <b>뷰티 / 에스테틱 / 1인 스튜디오 / 예약제</b></div>
-          <p class="lk-desc">풀블리드 화보와 코발트 한 줄 포인트. 예약을 부르는 SIGNATURE 3줄과 조용한 여백이 <span class="nw">살아 있는 톤입니다.</span></p>
-          <div class="lk-tags"><i>뷰티</i><i>에스테틱</i><i>스튜디오</i><i>예약제</i></div>
-          <div class="lk-model">대표 모델 · 김서연 원장 (가상 예시) · B호</div>
           <div class="lk-cta">
-            <a class="btn btn-ghost btn-sm" href="demo_B.html">B호 웹 명함 열어보기 →</a>
-            <a class="txt" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="look-card" data-type="C">
-        <div class="shot"><a href="demo_C.html" aria-label="C호 웹 명함 데모 열기"><img src="img/card_c.jpg" alt="C호 · 커머스·브랜드형 세로 명함 — 옵시디언 블랙 × 크롬 실버"></a></div>
-        <div class="body">
-          <div class="lk-top"><span class="lk-letter">C</span><h3>커머스·브랜드형</h3><span class="lk-mood">옵시디언 블랙 × 크롬 실버</span></div>
-          <div class="lk-for">추천 · <b>1인 브랜드 / 커머스 / 크리에이터 / B2B</b></div>
-          <p class="lk-desc">좌우 비대칭 블랙과 실버 헤어라인. 브랜드·상품 라인업을 차분하게 나열해 B2B 제안에서 태도가 먼저 읽히는 톤입니다.</p>
-          <div class="lk-tags"><i>브랜드</i><i>커머스</i><i>크리에이터</i><i>B2B</i></div>
-          <div class="lk-model">대표 모델 · 하린 (가상 예시) · C호</div>
-          <div class="lk-cta">
+            <button type="button" class="btn btn-sm" data-look-open="C">3종 풀세트 보기</button>
             <a class="btn btn-ghost btn-sm" href="demo_C.html">C호 웹 명함 열어보기 →</a>
-            <a class="txt" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
+            <a class="txt" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
           </div>
         </div>
       </article>
 
+      <!-- D호 — 박정민 · 에디토리얼 딥 포레스트 (전면 리뉴얼) -->
       <article class="look-card" data-type="D">
-        <div class="shot"><a href="demo_D.html" aria-label="D호 웹 명함 데모 열기"><img src="img/card_d.jpg" alt="D호 · 웰니스·스튜디오형 세로 명함 — 모던 올리브 차콜 × 에크루 화이트"></a></div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-look-open="D" aria-haspopup="dialog" aria-label="D호 박정민 3종 풀세트 (세로 명함·1장 소개서·웹 명함) 크게 보기">
+            <img src="img/card_d_forest.png" alt="D호 · 로컬·F&amp;B형 세로 명함 — 박정민 (에디토리얼 딥 포레스트 × 웜 크림 × 골드 라인)" loading="lazy">
+            <span class="shot-pill">3종 풀세트 보기 <i aria-hidden="true">›</i></span>
+          </button>
+        </div>
         <div class="body">
-          <div class="lk-top"><span class="lk-letter">D</span><h3>웰니스·스튜디오형</h3><span class="lk-mood">모던 올리브 차콜 × 에크루 화이트</span></div>
-          <div class="lk-for">추천 · <b>F&amp;B / 로컬 / 웰니스 / 스튜디오</b></div>
-          <p class="lk-desc">아치 프레임과 에크루 톤. 로컬 스튜디오·F&amp;B의 따뜻한 결을 살리면서 공간·메뉴 정보를 정갈하게 <span class="nw">담은 톤입니다.</span></p>
-          <div class="lk-tags"><i>F&amp;B</i><i>로컬</i><i>웰니스</i><i>스튜디오</i></div>
+          <div class="lk-top"><span class="lk-letter">D</span><h3>로컬·F&amp;B형</h3><span class="lk-mood">에디토리얼 딥 포레스트 × 웜 크림 × 골드</span></div>
+          <div class="lk-for">추천 · <b>카페 / 로스터리 / 식당 / 로컬 스튜디오</b></div>
+          <p class="lk-desc">직각 풀블리드 상단 사진에 딥 포레스트 그린, 웜 크림, 얇은 샴페인 골드 라인. 이솝·블루보틀처럼 재료와 공간의 결을 조용히 보여 주는 톤입니다.</p>
+          <div class="lk-tags"><i>F&amp;B</i><i>로스터리</i><i>로컬</i><i>스튜디오</i></div>
           <div class="lk-model">대표 모델 · 박정민 (가상 예시) · D호</div>
+          <div class="lk-set" aria-label="D호 3종 풀세트 미리보기">
+            <button type="button" class="lk-mi" data-look-open="D" data-look-tab="card" aria-label="D호 세로 명함 크게 보기"><span class="lk-mi-img"><img src="img/card_d_forest.png" alt="" loading="lazy"></span><span class="lk-mi-t">세로 명함</span></button>
+            <button type="button" class="lk-mi" data-look-open="D" data-look-tab="profile" aria-label="D호 1장 소개서 크게 보기"><span class="lk-mi-img"><img src="img/profile_park.png" alt="" loading="lazy"></span><span class="lk-mi-t">1장 소개서</span></button>
+            <button type="button" class="lk-mi" data-look-open="D" data-look-tab="web" aria-label="D호 웹 명함 크게 보기"><span class="lk-mi-img"><img src="img/web_park.png" alt="" loading="lazy"></span><span class="lk-mi-t">웹 명함</span></button>
+          </div>
           <div class="lk-cta">
+            <button type="button" class="btn btn-sm" data-look-open="D">3종 풀세트 보기</button>
             <a class="btn btn-ghost btn-sm" href="demo_D.html">D호 웹 명함 열어보기 →</a>
-            <a class="txt" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
+            <a class="txt" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 시안으로 신청</a>
           </div>
         </div>
       </article>
     </div>
-    <p class="tnote">※ 위 룩북의 인물·브랜드·연락처는 모두 가상 예시입니다. 실제 제작 시 대표님의 사진·이력·정보로 채워집니다. 각 호수의 카드나 버튼을 누르면 그 톤으로 만든 웹 명함 데모(A~D호)가 새 페이지로 열리고, 데모 화면의 ‘← 밀착 명함 쇼룸으로’로 다시 돌아올 수 있습니다.</p>
+    <p class="tnote">※ 위 룩북의 인물·브랜드·연락처는 모두 가상 예시입니다. 실제 제작 시 대표님의 사진·이력·정보로 채워집니다. 각 호수의 카드나 ‘3종 풀세트 보기’를 누르면 <b>세로 명함 · 1장 소개서 · 웹 명함 3종</b>을 하단 시트에서 한눈에 볼 수 있고, ‘웹 명함 열어보기’로 그 톤 그대로 만든 웹 명함 데모(A~D호)가 새 페이지로 열립니다.</p>
   </div>
 </section>
 
@@ -1557,7 +1642,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li><span class="nw">무료 수정 1회</span> · <span class="nw">영업일 3~5일 이내</span></li>
           <li>디지털 전달 (이미지 + QR)</li>
         </ul>
-        <a class="btn btn-ghost btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 패키지 신청하기</a>
+        <a class="btn btn-ghost btn-sm" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 패키지 신청하기</a>
       </div>
 
       <div class="plan rec">
@@ -1577,7 +1662,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li class="ob-item"><span>오픈 혜택 · 마케팅 앱 「밀착마케터」 7일 무료 이용권 증정</span><span class="oi-p">약 14,000원 상당</span></li>
           <li><span class="nw">1:1 문장·컨셉 첨삭 ·</span> <span class="nw">무료 수정 1회 ·</span> <span class="nw">영업일 3~5일 이내</span></li>
         </ul>
-        <a class="btn btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">제작 신청하기</a>
+        <a class="btn btn-sm" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">제작 신청하기</a>
       </div>
 
       <div class="plan">
@@ -1595,7 +1680,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <li class="ob-item"><span>프리미엄 전용 · 전자책<br><span class="nw">『1인 대표 AI 비서 실전 워크북』 증정</span></span><span class="oi-p">19,000원 상당</span></li>
           <li><span class="nw">1:1 문장·컨셉 첨삭 ·</span> <span class="nw">무료 수정 1회 ·</span> <span class="nw">영업일 3~5일 이내</span></li>
         </ul>
-        <a class="btn btn-ghost btn-sm" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">이 패키지 신청하기</a>
+        <a class="btn btn-ghost btn-sm" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 패키지 신청하기</a>
       </div>
     </div>
 
@@ -1635,7 +1720,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
           <div class="ok">01</div>
           <h3>1:1 카톡으로 신청</h3>
           <p class="os">카톡으로 원하시는 패키지(베이직/스탠다드/프리미엄)와 시안(A~D호)을 말씀해 주시면 결제 안내를 드립니다. 결제 확인 후 「밀착 명함」 맞춤 제작 설문지 링크를 바로 보내드려요.</p>
-          <a class="btn btn-light" id="kakao" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡으로 신청하기</a>
+          <a class="btn btn-light" id="kakao" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">1:1 카톡으로 신청하기</a>
           <p class="on">카카오톡 채널 <b>1:1 채팅</b>으로 연결됩니다.</p>
         </div>
         <div class="order-card" id="pay-card">
@@ -1663,7 +1748,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
 <footer>
   <div class="wrap fwrap">
     <div><b>드리밍모먼트</b> · 박미희<br>마케팅 컨설턴트 · 강사 · 『인스타그램 마케팅 밀착과외』 저자</div>
-    <div><b>「밀착 명함」</b> MILCHAK CARD<br>문의 · <a href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡 문의</a> &nbsp;·&nbsp; © 2026 Dreamy Moment</div>
+    <div><b>「밀착 명함」</b> MILCHAK CARD<br>문의 · <a href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">1:1 카톡 문의</a> &nbsp;·&nbsp; © 2026 Dreamy Moment</div>
   </div>
 </footer>
 
@@ -1687,7 +1772,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <button type="button" class="cb-q" data-q="apply">신청 방법</button>
     </div>
     <div class="cb-actions">
-      <a class="cb-act" id="cb-form" href="https://pf.kakao.com/_NxmxmeX/chat" target="_blank" rel="noopener">1:1 카톡으로 신청하기</a>
+      <a class="cb-act" id="cb-form" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">1:1 카톡으로 신청하기</a>
       <a class="cb-act ghost" id="cb-pay" href="https://litt.ly/mingdreaming/sale/UuVSTJn" target="_blank" rel="noopener">카드·간편결제 (리틀리)</a>
     </div>
   </section>
@@ -1710,7 +1795,22 @@ footer{margin-top:96px;border-top:1px solid var(--line2);background:var(--bg)}
       <button class="sheet-x" id="sheet-x" type="button" aria-label="닫기">×</button>
     </header>
     <div class="sheet-body" id="sheet-body">
-      <button class="sheet-media" id="sheet-media" type="button" aria-label="이미지를 누르면 실제 크기로 확대" aria-pressed="false"><img id="sheet-img" src="img/demo_card_jun.jpg" alt=""></button>
+      <div class="lk-tabs" id="lk-tabs" role="group" aria-label="3종 풀세트 보기" hidden>
+        <button type="button" class="lk-tab active" data-lk="card" aria-pressed="true">세로 명함</button>
+        <button type="button" class="lk-tab" data-lk="profile" aria-pressed="false">1장 소개서</button>
+        <button type="button" class="lk-tab" data-lk="web" aria-pressed="false">웹 명함</button>
+      </div>
+      <button class="sheet-media" id="sheet-media" type="button" aria-label="이미지를 누르면 실제 크기로 확대" aria-pressed="false"><img id="sheet-img" src="img/card_b.jpg" alt=""></button>
+      <p class="lk-cap" id="lk-cap" hidden></p>
+      <div class="lk-thumbs" id="lk-thumbs" role="group" aria-label="3종 풀세트 미리보기" hidden>
+        <button type="button" class="lk-th active" data-lk="card" aria-pressed="true"><span class="lk-th-img"><img src="img/card_b.jpg" alt=""></span><span class="lk-th-t">세로 명함</span></button>
+        <button type="button" class="lk-th" data-lk="profile" aria-pressed="false"><span class="lk-th-img"><img src="img/profile_seoyeon.png" alt=""></span><span class="lk-th-t">1장 소개서</span></button>
+        <button type="button" class="lk-th" data-lk="web" aria-pressed="false"><span class="lk-th-img"><img src="img/web_seoyeon.png" alt=""></span><span class="lk-th-t">웹 명함</span></button>
+      </div>
+      <div class="sheet-cta" id="sheet-cta" hidden>
+        <a class="btn btn-sm" id="lk-apply" href="https://pf.kakao.com/_IxexcDX/chat" target="_blank" rel="noopener">이 톤으로 신청하기</a>
+        <a class="btn btn-ghost btn-sm" id="lk-demo" href="demo_A.html">웹 명함 데모 열기 →</a>
+      </div>
       <p class="sheet-line" id="sheet-line"></p>
       <p class="sheet-detail" id="sheet-detail" hidden></p>
       <p class="sheet-tip" id="sheet-tip">이미지를 누르면 실제 크기로 확대됩니다 · 바깥을 누르면 닫혀요</p>
@@ -1829,11 +1929,11 @@ var CB_QA = {
 
 <script>
 /* =========================================================
-   상단 아카이브 탭 — 전체 / 룩북 4종 / 데모 / 순서 / 가격
+   상단 아카이브 탭 — 전체 / 룩북 / 순서 / 가격 / 데모
    · 전체(메인 다이어트): 히어로 → 받으시는 디지털 명함 3종 → 이렇게 진행돼요 4단계 → 밀착 명함을 고르는 이유 3가지 + CTA 1줄
-   · 룩북 4종 탭: 진단 나침반 + 룩북 4종 / 데모 탭: 데모 3종 / 순서 탭: 5단계 상세 / 가격 탭: 이유 상세 + 후기 + 가격 3종
+   · 룩북 탭: 진단 나침반 + 룩북 4종(A 김서연→B 하린→C 이준호→D 박정민, 3종 풀세트 시트) / 데모 탭: 데모 3종 / 순서 탭: 5단계 상세 / 가격 탭: 이유 상세 + 후기 + 가격 3종
      (탭 공통: 핵심 지표 band · 제작 신청 안내)
-   · 룩북 4종 안의 A~D호 아카이브 필터(전체 / A호 컨설팅 / B호 뷰티 / C호 커머스 / D호 웰니스)
+   · 룩북 안의 A~D호 아카이브 필터(전체 / A 뷰티 / B 브랜딩 / C 컨설팅 / D 로스터리)
    · 데모 안의 아카이브 필터(전체 / 세로 명함 / 1장 소개서 / 웹 명함)
    ========================================================= */
 (function () {
@@ -1993,7 +2093,7 @@ var CB_QA = {
 (function () {
   var cmp = document.querySelector('.cmp');
   if (!cmp) return;
-  var ANG = { A: 45, B: 315, C: 135, D: 225 };
+  var ANG = { A: 315, B: 135, C: 45, D: 225 };
   var posCards = Array.prototype.slice.call(document.querySelectorAll('.cmp-legend .pos'));
   var links = Array.prototype.slice.call(document.querySelectorAll('.cmp [data-quad-jump]'));
   var last = cmp.getAttribute('data-active') || 'A';
@@ -2016,7 +2116,7 @@ var CB_QA = {
 
 <script>
 /* =========================================================
-   받으시는 디지털 명함 3종 · 진행 순서 4단계 — 클릭 카드 → 하단 시트/모달
+   받으시는 디지털 명함 3종 · 진행 순서 4단계 · 룩북 3종 풀세트 — 클릭 카드 → 하단 시트/모달
    ========================================================= */
 (function () {
   var wrap = document.getElementById('sheet');
@@ -2032,9 +2132,69 @@ var CB_QA = {
   var line = document.getElementById('sheet-line');
   var detail = document.getElementById('sheet-detail');
   var tip = document.getElementById('sheet-tip');
+  var lkTabs = document.getElementById('lk-tabs');
+  var lkThumbs = document.getElementById('lk-thumbs');
+  var lkCap = document.getElementById('lk-cap');
+  var sheetCta = document.getElementById('sheet-cta');
+  var lkDemo = document.getElementById('lk-demo');
+  var lookTabs = Array.prototype.slice.call(document.querySelectorAll('#lk-tabs .lk-tab'));
+  var lookThumbs = Array.prototype.slice.call(document.querySelectorAll('#lk-thumbs .lk-th'));
   var lastFocus = null;
+  var curLook = null;
   var ZOOM_TIP = '이미지를 누르면 원래 크기로 돌아갑니다 · 바깥을 누르면 닫혀요';
   var NORM_TIP = '이미지를 누르면 실제 크기로 확대됩니다 · 바깥을 누르면 닫혀요';
+
+  /* 룩북 A~D호 — 3종 풀세트 (세로 명함 · 1장 소개서 · 웹 명함) */
+  var LOOKS = {
+    A: {
+      no: 'A호', cat: '3종 풀세트 · 에디토리얼 화이트 × 블랙',
+      title: '김서연 — 서연 아틀리에 원장',
+      line: '피부의 결은, 결국 사람의 결입니다.',
+      detail: '풀블리드 화보와 에디토리얼 화이트, 얇은 블루 포인트 라인. 세로 명함 · 1장 소개서 · 웹 명함 3종이 같은 톤으로 묶인 A호 풀세트입니다.',
+      demo: 'demo_A.html',
+      imgs: {
+        card: { src: 'img/card_b.jpg', alt: 'A호 김서연 세로 명함 — 에디토리얼 화이트', cap: '01 세로 명함 · PNG 720 × 1207' },
+        profile: { src: 'img/profile_seoyeon.png', alt: 'A호 김서연 1장 소개서 — 1920 × 1080', cap: '02 1장 소개서 · PNG 1920 × 1080' },
+        web: { src: 'img/web_seoyeon.png', alt: 'A호 김서연 모바일 웹 명함 — 390 × 844', cap: '03 웹 명함 · 모바일 화면 (390 × 844)' }
+      }
+    },
+    B: {
+      no: 'B호', cat: '3종 풀세트 · 옵시디언 블랙 × 화이트 타이포',
+      title: '하린 — 브랜드 디렉터',
+      line: '브랜드는 취향이 아니라, 태도입니다.',
+      detail: '좌우 비대칭 옵시디언 블랙과 화이트 타이포. HARIN OBJECT · ATELIER · PAPER 세 브랜드를 한 톤으로 정리한 B호 풀세트입니다.',
+      demo: 'demo_B.html',
+      imgs: {
+        card: { src: 'img/card_c.jpg', alt: 'B호 하린 세로 명함 — 옵시디언 블랙', cap: '01 세로 명함 · PNG 720 × 1207' },
+        profile: { src: 'img/profile_harin.png', alt: 'B호 하린 1장 소개서 — 1920 × 1080', cap: '02 1장 소개서 · PNG 1920 × 1080' },
+        web: { src: 'img/web_harin.png', alt: 'B호 하린 모바일 웹 명함 — 390 × 844', cap: '03 웹 명함 · 모바일 화면 (390 × 844)' }
+      }
+    },
+    C: {
+      no: 'C호', cat: '3종 풀세트 · 클린 네이비 × 퓨어 화이트',
+      title: '이준호 — 준브랜드컨설팅 대표',
+      line: '브랜드는 결국, 한 줄의 구조입니다.',
+      detail: '가운데 원형 프레임과 클린 네이비. CAREER 3줄과 연락처를 단정하게 정리해 기관·기업 담당자가 한눈에 읽는 C호 풀세트입니다.',
+      demo: 'demo_C.html',
+      imgs: {
+        card: { src: 'img/demo_card_jun.jpg', alt: 'C호 이준호 세로 명함 — 클린 네이비', cap: '01 세로 명함 · PNG 720 × 1207' },
+        profile: { src: 'img/demo_profile_jun.png', alt: 'C호 이준호 1장 소개서 — 1920 × 1080', cap: '02 1장 소개서 · PNG 1920 × 1080' },
+        web: { src: 'img/hero_demo_web_jun.jpg', alt: 'C호 이준호 모바일 웹 명함 — 390 × 844', cap: '03 웹 명함 · 모바일 화면 (390 × 844)' }
+      }
+    },
+    D: {
+      no: 'D호', cat: '3종 풀세트 · 에디토리얼 딥 포레스트',
+      title: '박정민 — 스페셜티 로스터리 대표',
+      line: '원두의 결이, 하루의 온도가 됩니다.',
+      detail: '직각 풀블리드 상단 사진에 딥 포레스트 그린(#1F2B24) × 웜 크림(#F5F0E6) × 얇은 샴페인 골드 라인(#C5A46D). 이솝·블루보틀처럼 재료와 공간의 결을 조용히 보여 주는 D호 풀세트입니다.',
+      demo: 'demo_D.html',
+      imgs: {
+        card: { src: 'img/card_d_forest.png', alt: 'D호 박정민 세로 명함 — 에디토리얼 딥 포레스트', cap: '01 세로 명함 · PNG 720 × 1207' },
+        profile: { src: 'img/profile_park.png', alt: 'D호 박정민 1장 소개서 — 1920 × 1080', cap: '02 1장 소개서 · PNG 1920 × 1080' },
+        web: { src: 'img/web_park.png', alt: 'D호 박정민 모바일 웹 명함 — 390 × 844', cap: '03 웹 명함 · 모바일 화면 (390 × 844)' }
+      }
+    }
+  };
 
   function setZoom(on) {
     media.classList.toggle('is-zoom', on);
@@ -2045,9 +2205,64 @@ var CB_QA = {
       media.scrollTop = 0;
     } else { media.scrollTop = 0; media.scrollLeft = 0; }
   }
+  function showEl(el, on) { if (el) el.hidden = !on; }
+
+  function setLookTab(tab) {
+    if (!curLook) return;
+    if (!curLook.imgs[tab]) tab = 'card';
+    var it = curLook.imgs[tab];
+    img.setAttribute('src', it.src);
+    img.setAttribute('alt', it.alt);
+    if (lkCap) lkCap.textContent = it.cap;
+    lookTabs.forEach(function (b) {
+      var on = b.getAttribute('data-lk') === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    lookThumbs.forEach(function (b) {
+      var on = b.getAttribute('data-lk') === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    media.hidden = false;
+    tip.hidden = false;
+    setZoom(false);
+    elBody.scrollTop = 0;
+  }
+
+  function openLook(key, tab) {
+    var lk = LOOKS[key];
+    if (!lk) return;
+    lastFocus = document.activeElement;
+    curLook = lk;
+    elBody.classList.add('look-mode');
+    elNo.textContent = lk.no;
+    elCat.textContent = lk.cat;
+    elTitle.textContent = lk.title;
+    line.innerHTML = lk.line;
+    detail.textContent = lk.detail;
+    detail.hidden = false;
+    if (lkDemo) lkDemo.setAttribute('href', lk.demo);
+    lookThumbs.forEach(function (b) {
+      var k = b.getAttribute('data-lk');
+      var im = lk.imgs[k];
+      var ti = b.querySelector('img');
+      if (ti && im) { ti.setAttribute('src', im.src); ti.setAttribute('alt', ''); }
+    });
+    showEl(lkTabs, true); showEl(lkThumbs, true); showEl(lkCap, true); showEl(sheetCta, true);
+    setLookTab(tab || 'card');
+    wrap.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    xBtn.focus({ preventScroll: true });
+  }
+
   function openSheet(card) {
     var kind = card.getAttribute('data-sheet');
     lastFocus = document.activeElement;
+    curLook = null;
+    elBody.classList.remove('look-mode');
+    showEl(lkTabs, false); showEl(lkThumbs, false); showEl(lkCap, false); showEl(sheetCta, false);
     elCat.textContent = kind === 'step' ? '진행 순서 4단계' : (kind === 'reason' ? '밀착 명함을 고르는 이유 3가지' : '받으시는 디지털 명함 3종');
     elNo.textContent = card.getAttribute('data-no') || '';
     elTitle.textContent = card.getAttribute('data-title') || '';
@@ -2084,6 +2299,18 @@ var CB_QA = {
 
   document.querySelectorAll('[data-sheet]').forEach(function (card) {
     card.addEventListener('click', function () { openSheet(card); });
+  });
+  document.querySelectorAll('[data-look-open]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openLook(btn.getAttribute('data-look-open'), btn.getAttribute('data-look-tab'));
+    });
+  });
+  lookTabs.forEach(function (b) {
+    b.addEventListener('click', function () { setLookTab(b.getAttribute('data-lk')); });
+  });
+  lookThumbs.forEach(function (b) {
+    b.addEventListener('click', function () { setLookTab(b.getAttribute('data-lk')); });
   });
   bg.addEventListener('click', closeSheet);
   xBtn.addEventListener('click', closeSheet);

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이준호 · 준브랜드컨설팅 — A호 웹 명함 (밀착 명함 데모)</title>
-<meta name="description" content="「밀착 명함」 A호 · 강사·컨설턴트형 웹 명함 데모 — 클린 네이비 × 퓨어 화이트. 가상 예시입니다.">
+<title>김서연 · 서연 아틀리에 — A호 웹 명함 (밀착 명함 데모)</title>
+<meta name="description" content="「밀착 명함」 A호 · 뷰티·퍼스널케어형 웹 명함 데모 — 에디토리얼 화이트 × 블랙. 가상 예시입니다.">
 <style>
 @font-face{font-family:'Hahm';src:url('fonts/Hahmlet-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Pre';src:url('fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-:root{--page:#E9EBEE;--bg:#FFFFFF;--ink:#0E2748;--sub:#3A4761;--muted:#7C8798;--line:#D5DCE6;--acc:#0E2748}
+:root{--page:#E9EBEE;--bg:#FFFFFF;--ink:#0C0D10;--sub:#26272B;--muted:#8E939B;--acc:#0F1D36}
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{font-family:'Pre',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--page);color:var(--ink);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
@@ -22,51 +22,49 @@ ul{list-style:none}
 
 .util{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(12,13,16,.08);font-size:12px;color:#0C0D10}
 .util .back{font-weight:700}
-.util .back:hover{color:#0F1D36}
+.util .back:hover{color:var(--acc)}
 .util .tag{letter-spacing:.06em;color:rgba(12,13,16,.52)}
 .shell{width:100%;max-width:430px;margin:0 auto;background:var(--bg);min-height:calc(100vh - 48px);box-shadow:0 0 0 1px rgba(12,13,16,.06),0 30px 80px rgba(12,13,16,.10)}
 
-.hero{position:relative;height:176px;background:#0E2748}
-.hero .mk{position:absolute;top:22px;left:0;width:100%;text-align:center;font-weight:500;font-size:9.5px;letter-spacing:.42em;color:rgba(255,255,255,.64)}
-.hero .ring{position:absolute;left:50%;top:calc(100% - 58px);transform:translateX(-50%);width:116px;height:116px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1px rgba(14,39,72,.16),0 10px 24px rgba(14,39,72,.10);overflow:hidden;background:#D7DBE0}
-.hero .ring img{width:100%;height:100%;object-fit:cover;object-position:50% 2%}
+.hero{position:relative;height:356px;overflow:hidden;background:#D9DCE0}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,12,.26) 0%,rgba(8,9,12,0) 28%,rgba(8,9,12,.08) 55%,rgba(8,9,12,.72) 100%)}
+.hero .who{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:#fff}
+.who .n{font-family:'Hahm';font-weight:600;font-size:29px;letter-spacing:.1em;line-height:1.1}
+.who .latin{margin-top:8px;font-size:9px;letter-spacing:.36em;color:rgba(255,255,255,.78)}
+.who .role{margin-top:8px;font-size:11.5px;letter-spacing:.02em;color:rgba(255,255,255,.92)}
 
-.intro{padding:74px 22px 0;text-align:center}
-.intro h1{font-family:'Hahm';font-weight:600;font-size:28px;line-height:1.1;letter-spacing:.08em;color:#0E2748}
-.intro .latin{margin-top:9px;font-size:9.5px;letter-spacing:.36em;color:#7C8798}
-.intro .role{margin-top:13px;font-size:12.5px;letter-spacing:.01em;color:#3A4761}
-.intro .hr{width:30px;height:1px;background:#C9D2DE;margin:20px auto 0}
-.intro .phil{margin-top:18px;font-family:'Hahm';font-weight:600;font-size:17px;line-height:1.75;letter-spacing:.005em;color:#0E2748}
+.body{padding:0 22px}
+.rule{width:30px;height:2px;background:var(--acc);margin-top:24px}
+.phil{margin-top:14px;font-family:'Hahm';font-weight:600;font-size:18px;line-height:1.7;letter-spacing:.005em;color:#0C0D10}
+.lab{margin-top:30px;font-weight:500;font-size:10px;letter-spacing:.34em;color:#8E939B}
+.sig{margin-top:12px;display:flex;flex-direction:column;gap:3px}
+.sig li{position:relative;padding-left:14px;font-size:13px;line-height:1.95;color:#26272B}
+.sig li:before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--acc)}
+.hair{height:1px;background:rgba(12,13,16,.10);margin-top:24px}
+.contact{display:flex;flex-direction:column}
+.contact div{display:flex;align-items:baseline;padding:9px 0}
+.contact div+div{border-top:1px solid rgba(12,13,16,.07)}
+.contact dt{flex:0 0 86px;font-weight:500;font-size:9.5px;letter-spacing:.22em;color:#8E939B}
+.contact dd{font-size:13px;color:#26272B}
 
-.sec{padding:0 22px}
-.lab{margin-top:34px;text-align:center;font-weight:500;font-size:10px;letter-spacing:.34em;color:#8A96A8}
-.career ul{margin-top:14px;display:flex;flex-direction:column;gap:2px}
-.career li{display:flex;align-items:baseline;font-size:13px;color:#3A4761;line-height:1.95}
-.career li span{flex:0 0 22px;font-size:9.5px;letter-spacing:.08em;color:#98A3B2;text-align:right;margin-right:10px}
-.contact dl{margin-top:12px}
-.contact dl div{display:flex;align-items:baseline;padding:9px 0;border-top:1px solid #E6EAF0}
-.contact dl div:last-child{border-bottom:1px solid #E6EAF0}
-.contact dt{flex:0 0 74px;font-weight:500;font-size:9.5px;letter-spacing:.22em;color:#8A96A8}
-.contact dd{font-size:13px;color:#2C3A52}
-
-.actions{margin:26px 22px 0;border-top:1px solid #0E2748}
-.actions a,.actions button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #0E2748;font-size:13.5px;letter-spacing:.02em;text-align:left;color:#0E2748}
-.actions .al b{font-weight:700;font-size:9.5px;letter-spacing:.2em;color:#7C8798;margin-right:10px}
-.actions .ar{font-weight:500;font-size:13px;color:#0E2748}
-.actions a:hover,.actions button:hover{color:#0F1D36}
-.actions a:hover .ar,.actions button:hover .ar{color:#0F1D36}
+.actions{margin:24px 22px 0;border-top:1px solid #0C0D10}
+.actions a,.actions button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #0C0D10;font-size:13.5px;letter-spacing:.02em;text-align:left;color:#0C0D10}
+.actions .al b{font-weight:700;font-size:9.5px;letter-spacing:.2em;color:#8E939B;margin-right:10px}
+.actions .ar{font-weight:500;font-size:13px;color:var(--acc)}
+.actions a:hover,.actions button:hover{color:var(--acc)}
 
 .qrow{display:flex;justify-content:space-between;align-items:flex-end;padding:26px 22px 0}
-.qrow .foot{font-weight:500;font-size:8.5px;letter-spacing:.28em;color:#A9B3C1;padding-bottom:4px}
+.qrow .foot{font-weight:500;font-size:8.5px;letter-spacing:.28em;color:#A6ABB4;padding-bottom:4px}
 .qr{text-align:center}
 .qr img{width:74px;height:74px}
-.qr span{display:block;margin-top:6px;font-weight:500;font-size:8px;letter-spacing:.3em;color:#A9B3C1}
-.cap{padding:24px 22px 20px;text-align:center;font-size:10px;letter-spacing:.04em;color:#A9B3C1}
+.qr span{display:block;margin-top:6px;font-weight:500;font-size:8px;letter-spacing:.3em;color:#A6ABB4}
+.cap{padding:24px 22px 20px;text-align:center;font-size:10px;letter-spacing:.04em;color:#A6ABB4}
 .cap b{font-weight:500;letter-spacing:.08em}
 
 .after{max-width:430px;margin:0 auto;padding:16px 18px 36px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:rgba(12,13,16,.62)}
 .after a{border-bottom:1px solid rgba(12,13,16,.3);padding:4px 0}
-.after a:hover{color:#0F1D36;border-color:#0F1D36}
+.after a:hover{color:var(--acc);border-color:var(--acc)}
 @media(max-width:480px){
   .shell{max-width:none;box-shadow:none}
   .after{max-width:none}
@@ -77,50 +75,47 @@ ul{list-style:none}
 
 <div class="util">
   <a class="back" href="index.html">← 밀착 명함 쇼룸으로</a>
-  <span class="tag">A호 · 컨설턴트 / 강사</span>
+  <span class="tag">A호 · 뷰티 / 퍼스널케어</span>
 </div>
 
 <div class="shell">
   <article>
     <header class="hero">
-      <div class="mk">JUN BRAND CONSULTING</div>
-      <div class="ring"><img src="img/face_A.jpg" alt="이준호 가상 모델 프로필"></div>
+      <img src="img/face_B.jpg" alt="김서연 가상 모델 프로필">
+      <div class="who">
+        <div class="n">김서연</div>
+        <div class="latin">KIM SEOYEON</div>
+        <div class="role">뷰티 · 퍼스널케어 스튜디오 원장</div>
+      </div>
     </header>
 
-    <section class="intro">
-      <h1>이준호</h1>
-      <div class="latin">LEE JUN-HO</div>
-      <p class="role">브랜드 전략 컨설턴트 · 대학 · 기업 출강</p>
-      <div class="hr"></div>
-      <p class="phil">브랜드는 결국,<br>한 줄의 구조입니다.</p>
-    </section>
+    <div class="body">
+      <div class="rule"></div>
+      <p class="phil">피부의 결은, 결국 사람의 결입니다.</p>
 
-    <section class="sec career">
-      <h2 class="lab">CAREER</h2>
-      <ul>
-        <li><span>現</span>준브랜드컨설팅 대표</li>
-        <li><span>現</span>OO대학교 창업학과 겸임교수</li>
-        <li><span>前</span>브랜드 전략팀장 · 5년</li>
+      <h2 class="lab">SIGNATURE</h2>
+      <ul class="sig">
+        <li>1:1 퍼스널 스킨 케어</li>
+        <li>데일리 루틴 · 홈케어 설계</li>
+        <li>프라이빗 아틀리에 · 예약제</li>
       </ul>
-    </section>
 
-    <section class="sec contact">
-      <h2 class="lab">CONTACT</h2>
-      <dl>
+      <div class="hair"></div>
+      <dl class="contact">
         <div><dt>TEL</dt><dd><a href="tel:010-0000-0000">010-0000-0000</a></dd></div>
-        <div><dt>MAIL</dt><dd><a href="mailto:jun@example.com">jun@example.com</a></dd></div>
-        <div><dt>SNS</dt><dd>@jun.brand</dd></div>
+        <div><dt>INSTAGRAM</dt><dd>@seoyeon.atelier</dd></div>
+        <div><dt>LOCATION</dt><dd>서울 서촌 · 아틀리에</dd></div>
       </dl>
-    </section>
+    </div>
 
     <nav class="actions" aria-label="연락하기">
       <a href="tel:010-0000-0000"><span class="al"><b>01</b>전화하기</span><span class="ar">↗</span></a>
-      <a href="mailto:jun@example.com"><span class="al"><b>02</b>이메일 보내기</span><span class="ar">↗</span></a>
-      <button type="button" id="vcf"><span class="al"><b>03</b>연락처 저장 (.vcf)</span><span class="ar">↓</span></button>
+      <button type="button" id="vcf"><span class="al"><b>02</b>연락처 저장 (.vcf)</span><span class="ar">↓</span></button>
+      <a href="index.html#pricing"><span class="al"><b>03</b>이 톤으로 내 명함 만들기</span><span class="ar">→</span></a>
     </nav>
 
     <div class="qrow">
-      <div class="foot">JUN BRAND CONSULTING — SEOUL</div>
+      <div class="foot">ATELIER SEOYEON — SEOUL</div>
       <div class="qr"><img src="img/qr_A.svg" alt="A호 웹 명함 QR 코드 (가상 예시)"><span>SCAN</span></div>
     </div>
     <p class="cap"><b>MODEL CASE</b> · 가상 예시 (모두 예시 정보입니다)</p>
@@ -129,17 +124,17 @@ ul{list-style:none}
 
 <div class="after">
   <a href="index.html#lookbook">← 쇼룸에서 다른 시안 보기</a>
-  <a href="index.html#pricing">이 톤으로 내 명함 만들기 →</a>
+  <a href="index.html#order-form-guide">제작 신청 안내 →</a>
 </div>
 
 <script>
 document.getElementById('vcf').addEventListener('click', function () {
-  var v = ["BEGIN:VCARD","VERSION:3.0","N:이;준호;;;","FN:이준호","ORG:준브랜드컨설팅","TITLE:브랜드 전략 컨설턴트",
-    "TEL;TYPE=CELL:010-0000-0000","EMAIL:jun@example.com","URL:https://example.com/jun",
+  var v = ["BEGIN:VCARD","VERSION:3.0","N:김;서연;;;","FN:김서연","ORG:서연 아틀리에","TITLE:뷰티·퍼스널케어 스튜디오 원장",
+    "TEL;TYPE=CELL:010-0000-0000","EMAIL:hello@example.com","URL:https://example.com/seoyeon",
     "NOTE:밀착 명함 A호 데모 — 가상 예시","END:VCARD"].join("\r\n");
   var a = document.createElement("a");
   a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
-  a.download = "jun.vcf";
+  a.download = "seoyeon.vcf";
   document.body.appendChild(a); a.click(); a.remove();
 });
 </script>
