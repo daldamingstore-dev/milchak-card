@@ -95,7 +95,7 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .hero .frame:before,.hero .frame:after{content:"";position:absolute;width:14px;height:14px}
 .hero .frame:before{left:-1px;top:-1px;border-left:1px solid rgba(229,128,165,.85);border-top:1px solid rgba(229,128,165,.85)}
 .hero .frame:after{right:-1px;bottom:-1px;border-right:1px solid rgba(196,165,232,.7);border-bottom:1px solid rgba(196,165,232,.7)}
-.hero-inner{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:10px 20px 60px;min-height:calc(100vh - 100px);display:flex;flex-direction:column}
+.hero-inner{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:6px 20px 60px;min-height:calc(100vh - 100px);display:flex;flex-direction:column}
 .hero .micro{display:flex;align-items:center;gap:9px;line-height:1;white-space:nowrap}
 .hero .micro i{display:block;width:16px;height:1px;background:#E580A5;flex:0 0 16px}
 .hero .micro span{font-weight:700;font-size:9.8px;letter-spacing:.26em;color:#C4A5E8}
@@ -108,9 +108,9 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 4px 22px rgba(229,128,165,.26))}
 .hero .dot{color:#E580A5}
-.hero .sub{margin-top:6px;font-size:13.5px;line-height:1.6;color:rgba(250,246,249,.70)}
-.hero .sub b{font-weight:700;color:#FAF6F9}
-.hero .stage{position:relative;height:280px;margin:4px -20px 0}
+.hero .sub{margin-top:5px;font-size:15px;line-height:1.62;letter-spacing:-.01em;font-weight:600;color:#FBF7F2;word-break:keep-all}
+.hero .sub b{font-weight:800;background:linear-gradient(92deg,#FFECF4 0%,#F8C49C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .stage{position:relative;height:280px;margin:0 -20px 0}
 .hero .stage > *{position:absolute}
 .hero .halo{left:50%;top:0;width:272px;height:272px;transform:translateX(-50%);border-radius:50%;
   border:1px solid rgba(196,165,232,.20);
@@ -128,7 +128,7 @@ header.site{position:sticky;top:0;z-index:70;background:rgba(21,14,28,.94);backd
 .hero .phone img{display:block;width:100%;height:auto;border-radius:19px;filter:brightness(1.05) contrast(1.02)}
 .hero .stage-cap{left:0;right:0;bottom:2px;text-align:center;font-size:9.4px;font-weight:600;letter-spacing:.22em;
   color:rgba(196,165,232,.66);white-space:nowrap}
-.hero .cta{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.hero .cta{margin-top:auto;padding-top:0;display:flex;flex-direction:column;gap:6px}
 .hero .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:0;line-height:1;letter-spacing:-.01em;width:100%;border-radius:3px}
 .hero .btn svg{width:16px;height:16px;flex:0 0 16px}
 .hero .btn-primary{height:50px;font-weight:700;font-size:15px;color:#220F2C;border:0;
@@ -652,9 +652,16 @@ footer .fwrap{display:flex;justify-content:space-between;gap:20px;padding:34px 2
   font-size:12px;font-weight:600;letter-spacing:-.005em;line-height:1.2;color:#F1E6FA;white-space:nowrap}
 .hero .flag i{display:block;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#F4A2BF,#E580A5);flex:0 0 6px;box-shadow:0 0 0 3px rgba(229,128,165,.18)}
 .hero .flag b{font-weight:700;color:#FFC7DC}
-.hero .oneship{margin-top:9px;font-size:12.8px;line-height:1.55;letter-spacing:-.015em;color:rgba(250,246,249,.9);word-break:keep-all}
-.hero .oneship b{font-weight:700;color:#FFC7DC}
-@media (max-width:359px){.hero .oneship{font-size:12px}}
+.hero .oneship{margin-top:8px;font-size:15px;line-height:1.62;letter-spacing:-.015em;font-weight:600;color:#FBF7F2;word-break:keep-all}
+.hero .oneship b{font-weight:800;color:#FFB3D1;text-shadow:0 0 18px rgba(229,128,165,.35)}
+.hero .hchip{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:8px;padding:4px 12px 4px 10px;border-radius:999px;
+  border:1px solid rgba(247,201,164,.42);
+  background:linear-gradient(135deg,rgba(244,162,191,.14) 0%,rgba(247,201,164,.08) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px -14px rgba(0,0,0,.6);
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;line-height:1.2;color:#FFE1C7;white-space:nowrap}
+.hero .hchip i{display:block;width:5px;height:5px;flex:0 0 5px;transform:rotate(45deg);
+  background:linear-gradient(135deg,#F7C9A4 0%,#F4A2BF 100%);box-shadow:0 0 0 3px rgba(247,201,164,.12)}
+@media (max-width:359px){.hero .oneship,.hero .sub{font-size:13px}.hero .hchip{font-size:10.5px}}
 
 /* ---------- 받으시는 디지털 명함 3종 (컴팩트 클릭 카드 → 시트) ---------- */
 .items{padding:76px 0;background:var(--bg-alt);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
@@ -744,12 +751,32 @@ footer .fwrap{display:flex;justify-content:space-between;gap:20px;padding:34px 2
 .pain-box .ps-lab{color:var(--rose);position:relative;z-index:2}
 .solve-box .ps-lab{color:#FFD2E2}
 .ps-lab:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 5px}
-.pain-q{position:relative;z-index:2;margin-top:10px;font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1.6;color:var(--ink);word-break:keep-all}
-.solve-lead{position:relative;z-index:2;margin-top:11px;font-size:17px;font-weight:800;letter-spacing:-.035em;line-height:1.56;color:#FFFFFF;word-break:keep-all}
-.solve-lead b,.solve-q b{font-weight:800;background:linear-gradient(92deg,#FFE3EE 0%,#F7C9A4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.solve-lead b.big{font-family:'Hahm','Pre',serif;font-weight:600;font-size:1.14em;letter-spacing:-.02em;line-height:1.5;background:linear-gradient(92deg,#FFECF4 0%,#F8C49C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.solve-q{margin-top:15px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);position:relative;z-index:2;
-  font-size:16px;font-weight:600;letter-spacing:-.03em;line-height:1.68;color:#FFFFFF;word-break:keep-all}
+/* 고객의 고민 — 한 줄 3항목 */
+.pain-list{position:relative;z-index:2;margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.pain-item{font-size:18px;font-weight:700;line-height:1.42;letter-spacing:-.045em;color:var(--ink);word-break:keep-all}
+.pain-item b{font-weight:800;color:var(--rose)}
+/* 밀착 명함의 해결 — 큰 제목 2줄 + ✗/✓ 대비 리스트 */
+.solve-title{position:relative;z-index:2;margin-top:12px;font-size:25px;font-weight:800;letter-spacing:-.045em;line-height:1.4;color:#FFFFFF;word-break:keep-all}
+.solve-title span,.solve-title em{display:block}
+.solve-title span{white-space:nowrap}
+.solve-title em{font-style:normal;font-family:'Hahm','Pre',serif;font-weight:600;font-size:1.16em;letter-spacing:-.03em;line-height:1.4;
+  background:linear-gradient(92deg,#FFECF4 0%,#F8C49C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.vs-list{position:relative;z-index:2;margin:15px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.24);list-style:none;display:flex;flex-direction:column;gap:8px}
+.vs-row{display:flex;align-items:center;gap:11px;font-size:18px;line-height:1.4;letter-spacing:-.035em;word-break:keep-all}
+.vs-ic{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;line-height:1}
+.vs-row.no{color:rgba(255,255,255,.48);font-weight:600}
+.vs-row.no .vs-t{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(255,255,255,.52)}
+.vs-row.no .vs-ic{background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.2)}
+.vs-row.yes{font-weight:800;font-size:19.5px}
+.vs-row.yes .vs-ic{background:linear-gradient(135deg,#F7C9A4 0%,#F5A3BE 100%);color:#4E2763;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+.vs-row.yes .vs-t{background:linear-gradient(92deg,#FFE9F2 0%,#F8C49C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.solve-close{position:relative;z-index:2;margin-top:12px;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.5;color:rgba(255,255,255,.84)}
+/* 데스크톱(761px+)은 구분선 아래 ✗ / ✓ 2단 대비 */
+@media (min-width:761px){
+  .vs-list{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);column-gap:28px;align-items:center}
+  .vs-row.no{grid-column:1;grid-row:1 / span 3;align-self:center;padding-right:24px;border-right:1px solid rgba(255,255,255,.2)}
+  .vs-row.yes{grid-column:2}
+}
 /* 맨 하단 제작 신청 CTA — 글로시 로즈핑크 → 버건디 */
 .whyc-cta .btn-gloss{position:relative;overflow:hidden;border-color:rgba(255,255,255,.34);color:#FFFFFF;font-weight:800;letter-spacing:-.015em;
   text-shadow:0 1px 2px rgba(86,17,47,.55),0 0 1px rgba(86,17,47,.45);
@@ -839,9 +866,14 @@ footer .fwrap{display:flex;justify-content:space-between;gap:20px;padding:34px 2
   .pain-box .sleep i:nth-child(1){width:74px;height:42px;top:19px}
   .pain-box .sleep i:nth-child(2){width:74px;height:42px;top:8px;left:14px}
   .pain-box .sleep i:nth-child(3){width:74px;height:42px;top:14px;left:8px}
-  .pain-q{font-size:16px;line-height:1.62}
-  .solve-lead{font-size:16.5px;line-height:1.56}
-  .solve-q{font-size:16px;line-height:1.66;margin-top:13px;padding-top:12px}
+  .pain-list{gap:10px;margin-top:11px}
+  .pain-item{font-size:17px;letter-spacing:-.05em}
+  .solve-title{font-size:22px;margin-top:11px}
+  .vs-list{margin-top:13px;padding-top:12px;gap:8px}
+  .vs-row{font-size:16.5px;gap:10px}
+  .vs-row.yes{font-size:17.5px}
+  .vs-ic{flex-basis:24px;width:24px;height:24px;font-size:13px}
+  .solve-close{margin-top:11px;font-size:13px}
   .whyc-cta .btn{padding:14px 8px;font-size:13.5px}
   .items-grid{gap:9px;margin-top:22px}
   .it-card{padding:8px 8px 10px;border-radius:14px}
@@ -863,9 +895,11 @@ footer .fwrap{display:flex;justify-content:space-between;gap:20px;padding:34px 2
 @media (max-width:380px){
   .pain-box{padding:16px 10px 15px 11px}
   .solve-box{padding:16px 10px 17px 11px}
-  .pain-q{font-size:15px;letter-spacing:-.05em}
-  .solve-lead{font-size:15.5px}
-  .solve-q{font-size:15px}
+  .pain-item{font-size:15.5px;letter-spacing:-.05em}
+  .solve-title{font-size:19.5px}
+  .vs-row{font-size:15.5px}
+  .vs-row.yes{font-size:16.5px}
+  .solve-close{font-size:12.5px}
   .rc-t{font-size:13.6px}
 }
 </style>
@@ -908,9 +942,11 @@ footer .fwrap{display:flex;justify-content:space-between;gap:20px;padding:34px 2
 
     <p class="flag"><i aria-hidden="true"></i><span><b>종이 인쇄 X</b> · 카톡·링크로 보내는 디지털 명함 3종</span></p>
 
-    <p class="oneship"><b>내 업종</b>을 제대로 설명하고, <b>홍보·문의·예약</b>으로 이어지는 길을 열어 주는 단 하나의 명함.</p>
+    <p class="oneship">내 업종을 제대로 설명하고<br><b>홍보·문의·예약</b>으로 이어지는 단 하나의 명함.</p>
 
-    <p class="sub"><b>7년·1,500명</b> 컨설팅 데이터로<br>업종의 핵심 위치부터 진단해,<br>당신의 고객을 바로 데려오는 구조를 설계합니다.</p>
+    <p class="hchip"><i aria-hidden="true"></i><span>7년 · 1,500명 컨설팅 데이터</span></p>
+
+    <p class="sub">업종의 핵심 위치부터 진단해<br><b>고객을 데려오는 구조</b>를 설계합니다.</p>
 
     <section class="stage" aria-label="A~D호 룩북 시안 미리보기">
       <div class="halo" aria-hidden="true"></div>
@@ -1040,12 +1076,22 @@ footer .fwrap{display:flex;justify-content:space-between;gap:20px;padding:34px 2
       <div class="pain-box">
         <div class="sleep" aria-hidden="true"><i></i><i></i><i></i></div>
         <p class="ps-lab">고객의 고민</p>
-        <p class="pain-q">하는 건 많은데, 한눈에 보여 줄 방법은 없지.<br>예쁘고 비싸게 만든 명함은 가만히 잠자고 있고,<br>나눠 준 명함조차 연락은 안 오고… 도대체 뭐가 문제일까?</p>
+        <ul class="pain-list">
+          <li class="pain-item">“하는 건 많은데, <b>한눈에 보여 줄 게 없지.</b>”</li>
+          <li class="pain-item">“비싸게 만든 명함은 <b>서랍에서 잠만 자고…</b>”</li>
+          <li class="pain-item">“나눠 줘도 <b>연락은 왜 안 올까?</b>”</li>
+        </ul>
       </div>
       <div class="solve-box">
         <p class="ps-lab">밀착 명함의 해결</p>
-        <p class="solve-lead"><b>내 업종을 제대로 설명하고</b><br>홍보·문의·예약으로 이어지는 길을 열어 주는<br><b class="big">단 하나의 명함.</b></p>
-        <p class="solve-q">예쁜 틀에 이름만 바꿔 끼우는 명함이 아닙니다.<br>내 업종에 맞는 팔리는 한 줄 · 필수 버튼,<br>예약·문의 동선까지 <b>1:1로 밀착 설계</b>합니다.</p>
+        <p class="solve-title"><span>홍보·문의·예약으로 이어지는</span><em>단 하나의 명함.</em></p>
+        <ul class="vs-list">
+          <li class="vs-row no"><span class="vs-ic" aria-hidden="true">✗</span><span class="vs-t">예쁜 틀에 이름만 바꾸는 명함</span></li>
+          <li class="vs-row yes"><span class="vs-ic" aria-hidden="true">✓</span><span class="vs-t">팔리는 한 줄</span></li>
+          <li class="vs-row yes"><span class="vs-ic" aria-hidden="true">✓</span><span class="vs-t">업종별 필수 버튼</span></li>
+          <li class="vs-row yes"><span class="vs-ic" aria-hidden="true">✓</span><span class="vs-t">예약·문의 직결 동선</span></li>
+        </ul>
+        <p class="solve-close">1:1로 밀착 설계합니다.</p>
       </div>
     </div>
 
